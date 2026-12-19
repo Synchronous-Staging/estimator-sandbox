@@ -1,8 +1,8 @@
 {
  "version": "v3.86.1",
  "env": "sandbox",
- "built_at": "2026-12-19T14:38:25.698Z",
- "closure_sha256": "e150b4a6ce6478e4859a796c1bf85876f89c7f9d398237427a1e094d236cea53",
+ "built_at": "2026-12-19T16:36:00.587Z",
+ "closure_sha256": "541f4b0fc67ebfe497e92dde435ba700b6cf75a2893d9b0eef24e7caf34c8130",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -15,8 +15,8 @@
    "sha256": "9cdf5918d75e3c5e5a0cc9366f6d83725bbfbfd11b05391c99e9669dca5c477b"
   },
   "index.html": {
-   "bytes": 341727,
-   "sha256": "70bb0ae166807d5423dadccdfb534777fa831c2d12091ba3d1a2592302ac1558"
+   "bytes": 342326,
+   "sha256": "1b6540e6f46555e54a6dde38dbaab045c2e04658f7349984974f7732b596c5a2"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
@@ -26,9 +26,9 @@
    "bytes": 32820,
    "sha256": "35c3fc3fae30e9883d5fb85c9a8d76c344a0066617933aa62b3cdbb777c93950"
   },
-  "modules/automations-BEev-Ewu.js": {
-   "bytes": 106101,
-   "sha256": "7620fd1f0fdaa0baefbb4e1ad3c8933fbb86353b191db34163df9825aeafb120"
+  "modules/automations-Dga-3zV3.js": {
+   "bytes": 106428,
+   "sha256": "cd5faf2b9c6890aa2a7684db6995bc07350a3fd15a292417eaa5bc53a4446694"
   },
   "modules/automations-NZlKU6lE.css": {
    "bytes": 21603,
@@ -42,13 +42,13 @@
    "bytes": 11212,
    "sha256": "d032afe5f9184121acbcc1eec66c9c23f17df726e7e7df26361ed16da89bc6db"
   },
+  "modules/crm-BK6oH06L.js": {
+   "bytes": 873720,
+   "sha256": "52b0c46fbb6b936f293a4b1b6508e91f437dbb4744933ed198ebba73206a910d"
+  },
   "modules/crm-Bpkpdi12.css": {
    "bytes": 85973,
    "sha256": "c4bbcccf58692c6d6b6962b9b12cb2bffe62d87a7901b1c9509272798692ae74"
-  },
-  "modules/crm-Do1kJ_36.js": {
-   "bytes": 865508,
-   "sha256": "b886756fa5226f44eb6a9a534a39294447a4969d29b62615ce818c045480953f"
   },
   "modules/estimator-3a2d0e29.css": {
    "bytes": 26373,
@@ -66,9 +66,9 @@
    "bytes": 1866,
    "sha256": "771fed281eeb499b287144a060218555ecc0f4d7c4282eadc233e17dc6f7d11d"
   },
-  "modules/help-Zhji-54W.js": {
-   "bytes": 270506,
-   "sha256": "b9643c424ece75fbe56a0e3aad6d3363872f11dac6b53fcff8d09c4e2b6d174e"
+  "modules/help-BEpknrEm.js": {
+   "bytes": 270516,
+   "sha256": "5ea9df3c5c330c766f1d1a1b207c4334b70cda24ffdba8e490e4d08e06dfe0d5"
   },
   "modules/help-mFBB5h9M.css": {
    "bytes": 3059,
@@ -98,13 +98,29 @@
    "bytes": 105886,
    "sha256": "c8c59f105ad0a6f0d9a01e74383125a659165dec36893c4cb56009083f439d15"
   },
-  "modules/tasks-DSLilQ4Z.css": {
-   "bytes": 24730,
-   "sha256": "fcf9253c09eff67ef987fd5e3fc83b4e5a7f778e2af59dacf9df7c5d525c2bbe"
+  "modules/tasks-BIod31Wn.css": {
+   "bytes": 25650,
+   "sha256": "caf331f3fc4aa12ae14714740191620a56f4946e2be8285960c4bb5e1f4ca4eb"
   },
-  "modules/tasks-wsGSE77A.js": {
-   "bytes": 135460,
-   "sha256": "b6131484d960b6fc66eb36194bbc4820d2ea0b79b7c6ddf1ce201b0cb0d29a17"
+  "modules/tasks-BlD2d8dk.js": {
+   "bytes": 141722,
+   "sha256": "e3e10618ecd2b36840c5a4f5082fff960ace6ec21a865bb874b39d4eeb4ef300"
+  },
+  "modules/tasks-import-BJUqoBvS.js": {
+   "bytes": 19170,
+   "sha256": "8d8451eb5a9620a70b729be9f449d3b08a919f966d5eb2170e4850bbb2d39494"
+  },
+  "modules/tasks-import-gHrvj5vi.css": {
+   "bytes": 3426,
+   "sha256": "3ec9829fbfa059a51bf04970e11cddea6cf22d483422f4082993852cdfe4a5bf"
+  },
+  "modules/tasks-templates-D4hJlv0n.js": {
+   "bytes": 15189,
+   "sha256": "90ed9c72817075e0f3b1383038af84c1c5f44a1e8306103426955416dd8b56e8"
+  },
+  "modules/tasks-templates-DqpC3sVD.css": {
+   "bytes": 805,
+   "sha256": "6ad71dc0712a0d8bd67cbb109858b789c8f03307ae2128117e3d95cbcd0404f9"
   },
   "modules/tracker-28JL5vhF.js": {
    "bytes": 522165,
@@ -176,7 +192,7 @@
    "capability": "automations",
    "css": "modules/automations-NZlKU6lE.css",
    "id": "automations",
-   "js": "modules/automations-BEev-Ewu.js",
+   "js": "modules/automations-Dga-3zV3.js",
    "title": "Automations"
   },
   "charts": {
@@ -199,7 +215,7 @@
    "capability": "crm",
    "css": "modules/crm-Bpkpdi12.css",
    "id": "crm",
-   "js": "modules/crm-Do1kJ_36.js",
+   "js": "modules/crm-BK6oH06L.js",
    "title": "CRM",
    "widgets": true
   },
@@ -239,7 +255,7 @@
    "capability": null,
    "css": "modules/help-mFBB5h9M.css",
    "id": "help",
-   "js": "modules/help-Zhji-54W.js",
+   "js": "modules/help-BEpknrEm.js",
    "kind": "dialog",
    "title": "Help"
   },
@@ -280,14 +296,38 @@
   "tasks": {
    "budget": {
     "css": 26500,
-    "js": 146000
+    "js": 158000
    },
    "capability": "tasks",
-   "css": "modules/tasks-DSLilQ4Z.css",
+   "css": "modules/tasks-BIod31Wn.css",
    "id": "tasks",
-   "js": "modules/tasks-wsGSE77A.js",
+   "js": "modules/tasks-BlD2d8dk.js",
    "title": "Tasks",
    "widgets": true
+  },
+  "tasks-import": {
+   "budget": {
+    "css": 6000,
+    "js": 30000
+   },
+   "capability": "tasks",
+   "css": "modules/tasks-import-gHrvj5vi.css",
+   "id": "tasks-import",
+   "js": "modules/tasks-import-BJUqoBvS.js",
+   "kind": "dialog",
+   "title": "Import tasks from a CSV file"
+  },
+  "tasks-templates": {
+   "budget": {
+    "css": 2000,
+    "js": 16000
+   },
+   "capability": "tasks",
+   "css": "modules/tasks-templates-DqpC3sVD.css",
+   "id": "tasks-templates",
+   "js": "modules/tasks-templates-D4hJlv0n.js",
+   "kind": "dialog",
+   "title": "Tasks templates and links"
   },
   "tracker": {
    "budget": {

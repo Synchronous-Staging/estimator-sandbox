@@ -8,7 +8,7 @@ tool: automations
 views:
   - automations
 ask: a group admin
-reviewed: v3.60
+reviewed: v3.86.1
 sources:
   - src/modules/automations/screens/inbox.js
   - src/modules/automations/screens/runs.js
@@ -184,7 +184,7 @@ tool: automations
 views:
   - automations
 ask: a group admin
-reviewed: v3.73
+reviewed: v3.86.1
 sources:
   - src/modules/automations/index.js
   - src/modules/automations/screens/list.js
@@ -417,7 +417,7 @@ tool: crm
 views:
   - crm
 ask: a group admin
-reviewed: v3.81
+reviewed: v3.86.1
 sources:
   - src/modules/crm/screens/deal.js
   - src/modules/crm/screens/clients.js
@@ -535,7 +535,7 @@ tool: crm
 views:
   - crm
 ask: a group admin
-reviewed: v3.81
+reviewed: v3.86.1
 sources:
   - src/modules/crm/screens/deal.js
   - src/modules/crm/lib/drive.js
@@ -636,7 +636,7 @@ tool: crm
 views:
   - crm
 ask: a group admin
-reviewed: v3.81
+reviewed: v3.86.1
 sources:
   - src/modules/crm/screens/links.js
   - src/modules/crm/screens/deal.js
