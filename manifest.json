@@ -1,8 +1,8 @@
 {
  "version": "v3.86.1",
  "env": "sandbox",
- "built_at": "2026-12-19T20:11:34.861Z",
- "closure_sha256": "444fa261de30a8d7df457b99a9f20464a7593e7c506717cd7c71bc1cb3df611d",
+ "built_at": "2026-12-19T23:31:09.907Z",
+ "closure_sha256": "9b70adbd33ce94793265adcb89e5f974dccc552b76d32e0ffeb447525c481105",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -15,8 +15,8 @@
    "sha256": "9cdf5918d75e3c5e5a0cc9366f6d83725bbfbfd11b05391c99e9669dca5c477b"
   },
   "index.html": {
-   "bytes": 343181,
-   "sha256": "6a1874aeffb328798fa990a5e203a6ef89a95d1720431aeaad3fea2c46d4dae7"
+   "bytes": 343194,
+   "sha256": "a55f65c6f60790ff110e9fc5e102dc392fceee43a948b592951409b99a92736c"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
@@ -106,13 +106,13 @@
    "bytes": 25804,
    "sha256": "fb26e8f7adcd2fdaba8639dbe1db5e78cd74d7e339376ce01a9bf617fd90e461"
   },
-  "modules/tasks-calendar-8AiU4z-Q.css": {
-   "bytes": 7950,
-   "sha256": "7cb01e7bc40404810b1920c5691dc676efc99d3ba5f2487d6346c84de4c32109"
+  "modules/tasks-calendar-DvNLBLdj.js": {
+   "bytes": 20594,
+   "sha256": "8e4cbe7964c5c6403fc4af6513d81d9f21e8d65328d8bb10808b48884f9c143d"
   },
-  "modules/tasks-calendar-Cy-R9rLd.js": {
-   "bytes": 20471,
-   "sha256": "faa6b973713ec89211953525e517f892c3b395c578954e91bd0109c670ddad8e"
+  "modules/tasks-calendar-SW9jhd0N.css": {
+   "bytes": 8026,
+   "sha256": "2fd0e7f379e70d4cd79668ecf535965233e08dbb81a58be8c206d8d9ac739c9f"
   },
   "modules/tasks-dashboard-BtiNljbx.js": {
    "bytes": 12818,
@@ -130,13 +130,13 @@
    "bytes": 3426,
    "sha256": "3ec9829fbfa059a51bf04970e11cddea6cf22d483422f4082993852cdfe4a5bf"
   },
-  "modules/tasks-project-extras-C5h3dDGs.css": {
-   "bytes": 825,
-   "sha256": "a9f2dae1603c4ff5acf533d358c6c8e6a0269e96772d3e8e1a4f8964b47afffb"
+  "modules/tasks-project-extras-C4nSTJCI.js": {
+   "bytes": 4504,
+   "sha256": "7bd7d329f9b1bf100cc418d3fd2a619f2501c986e2aa021473590fdcd83ca954"
   },
-  "modules/tasks-project-extras-DKINq9MR.js": {
-   "bytes": 4440,
-   "sha256": "5f5127f5681db2969081948b36615f7fd5af1218f227be0ff4dd3ce16d8bbe9b"
+  "modules/tasks-project-extras-DwIsQyUh.css": {
+   "bytes": 855,
+   "sha256": "d6cdaca8277ea4a15bea451341dd5cba1d74618ac2852830e01e17d556c7741f"
   },
   "modules/tasks-templates-CZeIlk6M.js": {
    "bytes": 15262,
@@ -335,9 +335,9 @@
     "js": 23400
    },
    "capability": "tasks",
-   "css": "modules/tasks-calendar-8AiU4z-Q.css",
+   "css": "modules/tasks-calendar-SW9jhd0N.css",
    "id": "tasks-calendar",
-   "js": "modules/tasks-calendar-Cy-R9rLd.js",
+   "js": "modules/tasks-calendar-DvNLBLdj.js",
    "kind": "dialog",
    "title": "Tasks calendar"
   },
@@ -371,9 +371,9 @@
     "js": 5500
    },
    "capability": "tasks",
-   "css": "modules/tasks-project-extras-C5h3dDGs.css",
+   "css": "modules/tasks-project-extras-DwIsQyUh.css",
    "id": "tasks-project-extras",
-   "js": "modules/tasks-project-extras-DKINq9MR.js",
+   "js": "modules/tasks-project-extras-C4nSTJCI.js",
    "kind": "dialog",
    "title": "Tasks project overview extras"
   },
