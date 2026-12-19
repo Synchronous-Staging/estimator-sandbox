@@ -1,8 +1,8 @@
 {
  "version": "v3.86.1",
  "env": "sandbox",
- "built_at": "2026-12-19T12:55:27.101Z",
- "closure_sha256": "67eb16bb5ba9f3fa4ec0b207e961abceda6bd37d43b4ff90da0af3c4d184c956",
+ "built_at": "2026-12-19T14:38:25.698Z",
+ "closure_sha256": "e150b4a6ce6478e4859a796c1bf85876f89c7f9d398237427a1e094d236cea53",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -16,7 +16,7 @@
   },
   "index.html": {
    "bytes": 341727,
-   "sha256": "f7934a89add7cc7457240728d6968c49fa864c23f654e78699a94433b249c187"
+   "sha256": "70bb0ae166807d5423dadccdfb534777fa831c2d12091ba3d1a2592302ac1558"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
@@ -66,9 +66,9 @@
    "bytes": 1866,
    "sha256": "771fed281eeb499b287144a060218555ecc0f4d7c4282eadc233e17dc6f7d11d"
   },
-  "modules/help-BfWaAI-x.js": {
-   "bytes": 270128,
-   "sha256": "94d03fe2944bc63f0fff79103956cac7063dd6220fa2dbfda71a388e5f82c338"
+  "modules/help-Zhji-54W.js": {
+   "bytes": 270506,
+   "sha256": "b9643c424ece75fbe56a0e3aad6d3363872f11dac6b53fcff8d09c4e2b6d174e"
   },
   "modules/help-mFBB5h9M.css": {
    "bytes": 3059,
@@ -98,13 +98,13 @@
    "bytes": 105886,
    "sha256": "c8c59f105ad0a6f0d9a01e74383125a659165dec36893c4cb56009083f439d15"
   },
-  "modules/tasks-BTVhkQP6.css": {
-   "bytes": 23451,
-   "sha256": "c7733260989c697de1c175acc6af0653ac5c1fc1c695ec23921088484672077a"
+  "modules/tasks-DSLilQ4Z.css": {
+   "bytes": 24730,
+   "sha256": "fcf9253c09eff67ef987fd5e3fc83b4e5a7f778e2af59dacf9df7c5d525c2bbe"
   },
-  "modules/tasks-Df18BwaL.js": {
-   "bytes": 131533,
-   "sha256": "f548b7818218d956a06bc2aedabc574762811781ea65afc547756623860432a9"
+  "modules/tasks-wsGSE77A.js": {
+   "bytes": 135460,
+   "sha256": "b6131484d960b6fc66eb36194bbc4820d2ea0b79b7c6ddf1ce201b0cb0d29a17"
   },
   "modules/tracker-28JL5vhF.js": {
    "bytes": 522165,
@@ -239,7 +239,7 @@
    "capability": null,
    "css": "modules/help-mFBB5h9M.css",
    "id": "help",
-   "js": "modules/help-BfWaAI-x.js",
+   "js": "modules/help-Zhji-54W.js",
    "kind": "dialog",
    "title": "Help"
   },
@@ -283,9 +283,9 @@
     "js": 146000
    },
    "capability": "tasks",
-   "css": "modules/tasks-BTVhkQP6.css",
+   "css": "modules/tasks-DSLilQ4Z.css",
    "id": "tasks",
-   "js": "modules/tasks-Df18BwaL.js",
+   "js": "modules/tasks-wsGSE77A.js",
    "title": "Tasks",
    "widgets": true
   },

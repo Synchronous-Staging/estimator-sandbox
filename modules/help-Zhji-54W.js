@@ -3049,7 +3049,7 @@ removes it; a deleted task can be restored from its page.
 ## Overview
 
 The Overview holds the description, the linked opportunity (**Link an opportunity** or **Unlink**), the job number,
-dates, hours, the owner, the team, **Who can see it** and the members. **Activity** lists the project's changes.
+dates, hours, the owner, the team, the business unit, **Who can see it** and the members. **Activity** lists the project's changes.
 
 ## When someone else changed it
 
@@ -3092,7 +3092,8 @@ overdue. Archived projects are left out until you pick **Archived** in the statu
 
 Click **New project**. The quickest way is **From opportunity**: pick the opportunity and the name, job number, branch
 and owner fill from it, so nothing is typed twice. You can also make a project with no opportunity: give it a name and
-a branch. The business unit starts as your usual unit; change it if the project belongs to another. Click
+a branch, and choose its **Business unit** from the units you may make projects in (when you have only one it is
+already chosen; a Switchboards project is in Switchboards). Click
 **Make the project**, then add sections and tasks on its page (see [A project](?help=tasks-project)).
 
 ## Who sees what
@@ -3100,7 +3101,9 @@ a branch. The business unit starts as your usual unit; change it if the project 
 - A project **Open to the company** is seen by everyone with Tasks in its company and business unit.
 - A **Private** project is seen only by its owner, its members and Tasks approvers over its owner.
 - Some people see only the business units on their own seat. They see an open project in another unit when they own
-  it or are a member.
+  it or are a member. An open project with **No business unit** is seen by everyone with Tasks in its company.
+- Whoever can change a project can move it to another business unit on its Overview. Anyone working on one of its
+  tasks who could no longer see it is kept on as a member, so nobody loses a task.
 - With View you can read everything you can see but change nothing. With Edit you add tasks, sections and comments
   and change the tasks you are given or made. Approve also deletes and restores projects and manages teams.
 
