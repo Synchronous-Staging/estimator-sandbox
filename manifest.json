@@ -1,8 +1,8 @@
 {
- "version": "v3.59.1",
+ "version": "v3.86.1",
  "env": "sandbox",
- "built_at": "2026-11-26T02:48:20.853Z",
- "closure_sha256": "9304e04568f6e39caa0941865dae2c86328876a89480a55c25621c3f6e587396",
+ "built_at": "2026-12-19T08:35:41.520Z",
+ "closure_sha256": "4c90e77b5e78b1683ac9acdf661a70edb72c08f2383a4575fb78aee1f5a0bdaf",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -11,44 +11,52 @@
    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "consent.html": {
-   "bytes": 33675,
-   "sha256": "a78151349d4d75d6719f656597ae6d1c97f1c0a501dd377d0425ddb92acb5cb8"
+   "bytes": 33700,
+   "sha256": "9cdf5918d75e3c5e5a0cc9366f6d83725bbfbfd11b05391c99e9669dca5c477b"
   },
   "index.html": {
-   "bytes": 290276,
-   "sha256": "ae2d6b4b764d10cc23f51a36e3e4bc0d14cffa3744e859ee118b2ef9c9c04340"
+   "bytes": 340929,
+   "sha256": "c3683936f31ccc1cdc8a351c65cef9304963bd428e620cd31d457d3304f40733"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
    "sha256": "9b2bdae92e788e01bd47a88e9f0ef9a4d841b041c9c786377abbb03550f6c60b"
   },
-  "modules/assistant-X_kkwXp9.js": {
-   "bytes": 30943,
-   "sha256": "010fa0b80a7d26e058df9f3d8ea9c8817614e2a4efec56044a183495f074b8ea"
+  "modules/assistant-PzVYKXO-.js": {
+   "bytes": 32102,
+   "sha256": "652a5deaea41d9e613210cf81f5c73ea518d5dfb63bf391adc22fc4f2e44fd4b"
   },
-  "modules/automations-BbkdYALV.js": {
-   "bytes": 105021,
-   "sha256": "bcd6901ccd1b6a3db8ce42a2dbb0f110d18863a738616b95690e3841fef7fe00"
+  "modules/automations-BEev-Ewu.js": {
+   "bytes": 106101,
+   "sha256": "7620fd1f0fdaa0baefbb4e1ad3c8933fbb86353b191db34163df9825aeafb120"
   },
   "modules/automations-NZlKU6lE.css": {
    "bytes": 21603,
    "sha256": "e510fbfd92a20805aa0199cbcaf020968348a7bddcdc0c1061cf945ee15b0d73"
   },
-  "modules/crm-ClZjOsj2.css": {
-   "bytes": 78116,
-   "sha256": "ff95df42721ee24f47d268d355a49a29d0e78c1de5215b8d447e660b8de3d66b"
+  "modules/charts-BuU7Wh_j.js": {
+   "bytes": 74668,
+   "sha256": "085cc8970a92ed80177a0a00d470716a5190e09d0b312c4e16bf78a44c0e4d76"
   },
-  "modules/crm-aSiy2UTw.js": {
-   "bytes": 812203,
-   "sha256": "fe6a4431e5513151e8d1668b44b0637208331e3266640f86f2710ca2611bc0a5"
+  "modules/charts-qZkPfoX-.css": {
+   "bytes": 11212,
+   "sha256": "d032afe5f9184121acbcc1eec66c9c23f17df726e7e7df26361ed16da89bc6db"
   },
-  "modules/estimator-093f68a5.css": {
-   "bytes": 26160,
-   "sha256": "093f68a5cd508e8b29a148375f1da6b357aeab3d309905ba5c9ddb4c9c5b0d88"
+  "modules/crm-Bpkpdi12.css": {
+   "bytes": 85973,
+   "sha256": "c4bbcccf58692c6d6b6962b9b12cb2bffe62d87a7901b1c9509272798692ae74"
   },
-  "modules/estimator-5fe2840a.js": {
-   "bytes": 1170266,
-   "sha256": "5fe2840a62dda3c0a8cf3ef791f101b033d612153e1763b42ca9d7df261394be"
+  "modules/crm-Do1kJ_36.js": {
+   "bytes": 865508,
+   "sha256": "b886756fa5226f44eb6a9a534a39294447a4969d29b62615ce818c045480953f"
+  },
+  "modules/estimator-3a2d0e29.css": {
+   "bytes": 26373,
+   "sha256": "3a2d0e298ff400dfe9b3b9c1cc46ba0a6132cd2b05c4b66aaa081644b25d4c5f"
+  },
+  "modules/estimator-e2cebdd3.js": {
+   "bytes": 1230452,
+   "sha256": "e2cebdd3cd1a42ea8a608af01e05695c18fb11b0c706aec5cf8833e35a6a34ee"
   },
   "modules/hello-BoVXc-Gi.css": {
    "bytes": 112,
@@ -58,29 +66,45 @@
    "bytes": 1866,
    "sha256": "771fed281eeb499b287144a060218555ecc0f4d7c4282eadc233e17dc6f7d11d"
   },
-  "modules/help-CtOmXLxi.js": {
-   "bytes": 178547,
-   "sha256": "95a5e866cacfa846101947b2dead15e749f1f894acd94fa3dc7927293d770fd1"
+  "modules/help-DsQDKZwS.js": {
+   "bytes": 262644,
+   "sha256": "2bcd6f5b827a744d13d3d866ffe388ea34d228ba14f181869b508d09f2c1339f"
   },
   "modules/help-mFBB5h9M.css": {
    "bytes": 3059,
    "sha256": "871b92190ebf1d1c8a86ab70ae0902fb76708cc0b3ea800a6251053b631eb326"
   },
-  "modules/home-Bs1FtaYx.js": {
-   "bytes": 2351,
-   "sha256": "dd5756bccb857ff75d129d3eb3717934c4fb982064c73ffb7104509fc729fcbf"
+  "modules/home-FJs_DFgm.css": {
+   "bytes": 2460,
+   "sha256": "1f012a823c272d173a380cab12eda8f359c5863b03ea79e3294e0102a48638b0"
   },
-  "modules/home-BvvrWW5L.css": {
-   "bytes": 1131,
-   "sha256": "2de1ca3745b7ded7dbda9e0e7991d075f9da12d9568ba8e18dce23fbdc5fb350"
+  "modules/home-Nq6K0y7P.js": {
+   "bytes": 12313,
+   "sha256": "708a4d31d8a90f3595390c85ffab4edfc5582eb6724a97f365cc6f84f661379a"
   },
-  "modules/tracker-CH9HUR0r.css": {
-   "bytes": 21475,
-   "sha256": "e84e197cdc0a5e26399ae6bcd18fd200cafbf1c532465709ebd0b44ff997ee50"
+  "modules/reports-BSig1ZKS.css": {
+   "bytes": 8044,
+   "sha256": "66759e143384f69b52ef8e7d1cd8d09271062d63d722897b61c5c844df495834"
   },
-  "modules/tracker-Xkq9_k5o.js": {
-   "bytes": 449301,
-   "sha256": "8a3661554bff3d03007600cd58bf536d2beee67549c376f866c8a84358cc4e42"
+  "modules/reports-OBzOavSF.js": {
+   "bytes": 108500,
+   "sha256": "aeec18ff5c438eda0f260c370a6538b0650be8e624bdd07c75e78a4f2e921969"
+  },
+  "modules/settings-BV6Ys1xL.css": {
+   "bytes": 8628,
+   "sha256": "1ae1db234595792802ad2f6936396dec6fcc417ea91fd3fe4eca81c0792bdf57"
+  },
+  "modules/settings-f6dQe349.js": {
+   "bytes": 105886,
+   "sha256": "c8c59f105ad0a6f0d9a01e74383125a659165dec36893c4cb56009083f439d15"
+  },
+  "modules/tracker-28JL5vhF.js": {
+   "bytes": 522165,
+   "sha256": "ea6c91867b649153e745709f49451cf9f50bc66ab6c18dad357a3759604c3194"
+  },
+  "modules/tracker-DGdWduHp.css": {
+   "bytes": 22184,
+   "sha256": "01744172332a88ae8e3bb2e41c99a77726b5c346ba6ebebe6d2fa4d7d0f0261a"
   },
   "modules/tracker-budget-D13Rl9qU.js": {
    "bytes": 8000,
@@ -94,9 +118,9 @@
    "bytes": 6323,
    "sha256": "4be3959f9b4d55c0e6ba8d228fcf2834eb13a2f137e9539c086d55d6e0372933"
   },
-  "modules/tracker-financials-CCNsPwNx.js": {
-   "bytes": 16774,
-   "sha256": "c7764197046d48788e17dd31daad4bb933195de2ed8e4957314fe4c46c91b845"
+  "modules/tracker-financials-DiXwav-y.js": {
+   "bytes": 16933,
+   "sha256": "6394ed2dbba5dfc7223044192432aceb780473f1c5c3f0670bb9584e6a0ba1b5"
   },
   "modules/tracker-import-76UH20po.css": {
    "bytes": 898,
@@ -106,21 +130,21 @@
    "bytes": 10006,
    "sha256": "5292838e685d7e60345581cfc424de016609073695b259d2bcd817036b819ae3"
   },
-  "modules/tracker-invoicing-BdH4czbG.css": {
-   "bytes": 11267,
-   "sha256": "1c891571cf0d9ba277c480eea0d9f10994e26dcc23a0eb6f8c0d47e2db20510c"
+  "modules/tracker-invoicing-BYiL00I7.js": {
+   "bytes": 26381,
+   "sha256": "d1036f85b85f3a8234af8d644fee4266e4d9544aa0492c1bce72d2d4183a49c1"
   },
-  "modules/tracker-invoicing-CyY88CTd.js": {
-   "bytes": 23931,
-   "sha256": "1a0748d543e733eb83f53d024f2980c162d0e7d10adf1e2e6fc7e0f401e71fe5"
+  "modules/tracker-invoicing-C3EVN5j4.css": {
+   "bytes": 11660,
+   "sha256": "70498edd4cb742e0e92d7469eb4eb093cd578619d4b6340f67cbb2d0fa86e236"
   },
-  "modules/tracker-monthly-BpI4N7xv.css": {
-   "bytes": 1535,
-   "sha256": "c27717c12fbd4d490833b9a01daf8c2ee0368f334a9a60b41bbe3961699fe616"
+  "modules/tracker-monthly-CwKehBwr.css": {
+   "bytes": 7620,
+   "sha256": "90e2c15fab9a7ef50a59211a5aefa09e5deb1b017eb36d09d7196c40ce1dcbd8"
   },
-  "modules/tracker-monthly-Dhit_QoP.js": {
-   "bytes": 5963,
-   "sha256": "173fd32e45316a8bac2b5cde6d4f6cc4bd35ba8eac22529ae4a84b7580880d7c"
+  "modules/tracker-monthly-F0MwuliK.js": {
+   "bytes": 20416,
+   "sha256": "801099ce8f72ef6cde81af2e7957a31980f7b00f5a1fd8271633ea51cd6e5960"
   }
  },
  "modules": {
@@ -132,7 +156,7 @@
    "capability": null,
    "css": "modules/assistant-2fIZ4Dou.css",
    "id": "assistant",
-   "js": "modules/assistant-X_kkwXp9.js",
+   "js": "modules/assistant-PzVYKXO-.js",
    "kind": "dialog",
    "title": "Ask"
   },
@@ -144,8 +168,20 @@
    "capability": "automations",
    "css": "modules/automations-NZlKU6lE.css",
    "id": "automations",
-   "js": "modules/automations-BbkdYALV.js",
+   "js": "modules/automations-BEev-Ewu.js",
    "title": "Automations"
+  },
+  "charts": {
+   "budget": {
+    "css": 12000,
+    "js": 99000
+   },
+   "capability": null,
+   "css": "modules/charts-qZkPfoX-.css",
+   "id": "charts",
+   "js": "modules/charts-BuU7Wh_j.js",
+   "kind": "dialog",
+   "title": "Charts"
   },
   "crm": {
    "budget": {
@@ -153,9 +189,9 @@
     "js": 1000000
    },
    "capability": "crm",
-   "css": "modules/crm-ClZjOsj2.css",
+   "css": "modules/crm-Bpkpdi12.css",
    "id": "crm",
-   "js": "modules/crm-aSiy2UTw.js",
+   "js": "modules/crm-Do1kJ_36.js",
    "title": "CRM",
    "widgets": true
   },
@@ -165,15 +201,15 @@
     "js": 1250000
    },
    "capability": "estimating",
-   "css": "modules/estimator-093f68a5.css",
+   "css": "modules/estimator-3a2d0e29.css",
    "id": "estimator",
-   "js": "modules/estimator-5fe2840a.js",
+   "js": "modules/estimator-e2cebdd3.js",
    "title": "Estimator",
    "vendored": {
-    "built_at": "2026-11-26T02:48:19.334Z",
-    "source_commit": "ce8252c0516e0c64409f4a56427945c58d9f3720",
+    "built_at": "2026-11-27T11:40:27.949Z",
+    "source_commit": "3ac5ea3cebdc3a6ad609082940d00a8436b18e23",
     "source_repo": "Synchronous-Building-Automation/estimator",
-    "version": "0.9.0"
+    "version": "0.10.0"
    }
   },
   "hello": {
@@ -190,12 +226,12 @@
   "help": {
    "budget": {
     "css": 10000,
-    "js": 240000
+    "js": 264000
    },
    "capability": null,
    "css": "modules/help-mFBB5h9M.css",
    "id": "help",
-   "js": "modules/help-CtOmXLxi.js",
+   "js": "modules/help-DsQDKZwS.js",
    "kind": "dialog",
    "title": "Help"
   },
@@ -205,20 +241,43 @@
     "js": 60000
    },
    "capability": null,
-   "css": "modules/home-BvvrWW5L.css",
+   "css": "modules/home-FJs_DFgm.css",
    "id": "home",
-   "js": "modules/home-Bs1FtaYx.js",
+   "js": "modules/home-Nq6K0y7P.js",
    "title": "Home"
+  },
+  "reports": {
+   "budget": {
+    "css": 14000,
+    "js": 150000
+   },
+   "capability": "reports",
+   "css": "modules/reports-BSig1ZKS.css",
+   "id": "reports",
+   "js": "modules/reports-OBzOavSF.js",
+   "title": "Reports",
+   "widgets": true
+  },
+  "settings": {
+   "budget": {
+    "css": 14000,
+    "js": 120000
+   },
+   "capability": "manage",
+   "css": "modules/settings-BV6Ys1xL.css",
+   "id": "settings",
+   "js": "modules/settings-f6dQe349.js",
+   "title": "Settings"
   },
   "tracker": {
    "budget": {
     "css": 26000,
-    "js": 555000
+    "js": 635000
    },
    "capability": null,
-   "css": "modules/tracker-CH9HUR0r.css",
+   "css": "modules/tracker-DGdWduHp.css",
    "id": "tracker",
-   "js": "modules/tracker-Xkq9_k5o.js",
+   "js": "modules/tracker-28JL5vhF.js",
    "title": "Budget Tracker"
   },
   "tracker-budget": {
@@ -236,12 +295,12 @@
   "tracker-financials": {
    "budget": {
     "css": 6500,
-    "js": 17500
+    "js": 18000
    },
    "capability": "financials",
    "css": "modules/tracker-financials-4_2QG0V3.css",
    "id": "tracker-financials",
-   "js": "modules/tracker-financials-CCNsPwNx.js",
+   "js": "modules/tracker-financials-DiXwav-y.js",
    "kind": "view",
    "title": "Financials"
   },
@@ -259,25 +318,25 @@
   },
   "tracker-invoicing": {
    "budget": {
-    "css": 11500,
+    "css": 12000,
     "js": 27593
    },
    "capability": "invoicing",
-   "css": "modules/tracker-invoicing-BdH4czbG.css",
+   "css": "modules/tracker-invoicing-C3EVN5j4.css",
    "id": "tracker-invoicing",
-   "js": "modules/tracker-invoicing-CyY88CTd.js",
+   "js": "modules/tracker-invoicing-BYiL00I7.js",
    "kind": "view",
    "title": "Invoicing"
   },
   "tracker-monthly": {
    "budget": {
-    "css": 1800,
-    "js": 7100
+    "css": 8200,
+    "js": 22000
    },
    "capability": "monthly",
-   "css": "modules/tracker-monthly-BpI4N7xv.css",
+   "css": "modules/tracker-monthly-CwKehBwr.css",
    "id": "tracker-monthly",
-   "js": "modules/tracker-monthly-Dhit_QoP.js",
+   "js": "modules/tracker-monthly-F0MwuliK.js",
    "kind": "view",
    "title": "Monthly"
   }

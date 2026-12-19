@@ -1,4 +1,4 @@
-const we=`---
+const fe=`---
 keys:
   - automations/approvals
   - automations/runs
@@ -8,7 +8,7 @@ tool: automations
 views:
   - automations
 ask: a group admin
-reviewed: v3.59.1
+reviewed: v3.60
 sources:
   - src/modules/automations/screens/inbox.js
   - src/modules/automations/screens/runs.js
@@ -95,7 +95,7 @@ then **Would do** with "Sent a Chat message to ...", or the reason it was skippe
 - [An opportunity](?help=crm-deal)
 - [Notifications](?help=shell-notify)
 - [Chat messages from automations](?help=automations-chat)
-`,fe=`---
+`,be=`---
 keys:
 title: Chat messages from automations
 chain: Automations, Chat messages
@@ -103,7 +103,7 @@ tool: automations
 views:
   - automations
 ask: Tom
-reviewed: v3.59.1
+reviewed: v3.60
 sources:
   - src/modules/automations/screens/chat.js
   - src/modules/automations/screens/chat-fields.js
@@ -119,8 +119,8 @@ changes, a month is closed) and the CRM's alike.
 ## Adding the SyncOS app once
 
 SyncOS cannot start a direct chat with you by itself. To get direct messages, open Google Chat, choose **New chat**,
-then **Find apps**, search for **SyncOS**, open it and send **hi**. It answers with one line, and from then on SyncOS can
-reach you. Until you do, a message meant for you fails with "has not added the SyncOS app in Chat yet"; it shows in the
+type **SyncOS** in the box, choose **SyncOS** under **Apps** and send **hi** (it is not listed under Find apps). It
+answers with one line, and from then on SyncOS can reach you. Until you do, a message meant for you fails with "has not added the SyncOS app in Chat yet"; it shows in the
 run history, and a message to a space still goes.
 
 To use a space, add the SyncOS app to it in Google Chat (the space name, **Apps & integrations**, **Add apps**). The
@@ -174,7 +174,7 @@ SyncOS does not read replies in Chat.
 - [Automations](?help=automations)
 - [The invoicing schedule](?help=tracker-invoicing)
 - [Notifications](?help=shell-notify)
-`,be=`---
+`,ve=`---
 keys:
   - automations/list
   - automations/edit
@@ -184,7 +184,7 @@ tool: automations
 views:
   - automations
 ask: a group admin
-reviewed: v3.59.1
+reviewed: v3.73
 sources:
   - src/modules/automations/index.js
   - src/modules/automations/screens/list.js
@@ -266,6 +266,12 @@ The chips filter by app, each with a count. Each row has:
 - **Edit**, **Duplicate** (the copy starts off) and **Delete**, which cancels its queued and waiting runs; the run log
   keeps its history.
 
+## View only
+
+Once the Automations area is switched on (see [Permissions](?help=settings-permissions)), View on automations without
+Edit opens this tool read-only: the list says "View only", there is no New, Duplicate or Delete, switches are locked, every row
+offers **View**, the builder has no Save, and there is no Pause or Resume. Approvals that name you still work.
+
 ## Pausing everything
 
 The line under the heading says the engine is running and checks every minute. **Pause** stops every automation until
@@ -295,7 +301,7 @@ trigger or steps of an automation that is on asks first: **Cancel the runs and s
 - [Chat messages from automations](?help=automations-chat)
 - [Drive folders](?help=crm-drive)
 - [An opportunity](?help=crm-deal)
-`,ve=`---
+`,ke=`---
 keys:
   - crm/activities
   - crm/forecast
@@ -306,7 +312,7 @@ tool: crm
 views:
   - crm
 ask: a group admin
-reviewed: v3.52
+reviewed: v3.70
 sources:
   - src/modules/crm/screens/activities.js
   - src/modules/crm/screens/forecast.js
@@ -345,7 +351,7 @@ wins and losses. A Status filter is set aside here, because the report always co
 - [An opportunity](?help=crm-deal)
 - [Pivot and Graph](?help=crm-pivot)
 - [Notifications](?help=shell-notify)
-`,ke=`---
+`,Ae=`---
 keys:
   - crm/contacts
   - crm/company
@@ -402,7 +408,7 @@ quoted to. The deal then shows on each company's page.
 
 - [The CRM](?help=crm)
 - [An opportunity](?help=crm-deal)
-`,Te=`---
+`,je=`---
 keys:
   - crm/deal
 title: An opportunity
@@ -411,7 +417,7 @@ tool: crm
 views:
   - crm
 ask: a group admin
-reviewed: v3.52
+reviewed: v3.81
 sources:
   - src/modules/crm/screens/deal.js
   - src/modules/crm/screens/clients.js
@@ -441,6 +447,14 @@ and shows the job number (type it on the deal first). With estimates linked it a
 accepted, and when several clients were quoted it asks who awarded it: that client becomes primary and the others are
 marked Lost. After **Mark won**, a green banner names the next step: ask Claude: /sc-job-won.
 
+A deal won on or after 1 July 2026 that has no Ascora quote number, no Ascora job number and no job number says so
+under its Won badge: "This won deal has no Ascora quote or job number yet.", with the link
+**Link it on Links to check**, which opens [Links to check](?help=crm-links) at this deal to pick its Ascora quote. An
+earlier won deal with none of the three shows only the link **Link to an Ascora quote or job**. Marking a won deal Won
+without a job number is still allowed; it stays on Links to check until it is linked. A deal marked there as having no
+Ascora quote shows instead the muted line **Marked as having no Ascora quote**, with **Undo** for people who can list
+the deal on Links to check (not while viewing SyncOS as another person).
+
 **Lost** asks for a reason (some need a note, and Lost to competitor asks who won it) and the date lost. A lost deal is
 archived. Use Lost rather than Delete, so the deal still counts in the win/loss report; a deal loaded from Odoo, or a
 won deal, cannot be deleted. **Reopen** or **Restore** puts the deal back in the stage it was in.
@@ -460,6 +474,28 @@ business unit, the job type, the tags and the source here. The job type comes fr
 deal's branch (Switchboards uses ACT's); changing the branch clears a job type the new branch does not have. The summary
 also shows the weighted value, the time in stage, the site, the customer and contacts. A stale deal shows a banner with
 **Schedule an activity**.
+
+The tag **Strategic bid** marks a tender that is a deliberate long shot against an incumbent, bid for the maintenance
+that follows. Tag such a deal so the Conversion card on the Home can show the win rate with and without these bids;
+anyone who can edit the deal can add or remove it, and each change is on the timeline.
+
+## Project dates
+
+Under **Expected close**, the **Project dates** group holds four optional dates for the job itself:
+
+- **Equipment delivery to site**: when the hardware must be on site.
+- **Project start**, **Project duration (weeks)** and **Project completion**.
+
+The duration and the completion are linked to the start. With a start and a duration, the completion fills in (the
+start plus the weeks times 7 days; a half week counts as 4 days). Type a completion instead and the duration is worked
+out from the start, to the nearest half week. Move the start and the completion moves with it. Durations are in whole
+or half weeks, up to 520. A completion before the start is refused and the field goes back to what was saved.
+
+Empty a field to clear it. Clearing the duration keeps the completion; clearing the completion with a start set clears
+the duration too, since the two would otherwise fill each other straight back in. Without a start, the duration and the
+completion are kept as typed; set a start later and the completion stays while the duration is worked out from the two
+dates (with a duration already there, the start sets the completion instead). You can pick a date from the calendar or
+type it; nothing is saved until the year is complete. These dates do not change Kick-off or Mark won.
 
 ## Clients and related deals
 
@@ -486,11 +522,12 @@ The page is one column, with Won, Lost and + Activity in a bar at the bottom.
 
 ## Related
 
+- [Links to check](?help=crm-links)
 - [Drive folders](?help=crm-drive)
 - [Pipeline, List and Calendar](?help=crm-pipeline)
 - [Companies and people](?help=crm-contacts)
 - [The Estimator](?help=estimator)
-`,Ae=`---
+`,Te=`---
 keys:
 title: Drive folders
 chain: CRM, An opportunity, Drive folders
@@ -498,7 +535,7 @@ tool: crm
 views:
   - crm
 ask: a group admin
-reviewed: v3.56
+reviewed: v3.81
 sources:
   - src/modules/crm/screens/deal.js
   - src/modules/crm/lib/drive.js
@@ -536,7 +573,9 @@ An editor sees at most one button; a view-only member sees none.
   message says so and nothing is made twice.
 - **Add a package**: an open deal with a tender folder, for a job that is both mechanical and switchboard.
 - **Set up the Delivery folder now**: a won deal with no Delivery folder. It stays greyed out, "needs the job number",
-  until the Ascora job number is on the deal.
+  until the Ascora job number is on the deal. The job number may also arrive when someone confirms the deal's Ascora
+  quote on [Links to check](?help=crm-links); when the automation "Delivery folder when the job number arrives" is on,
+  the folder then waits for its approval as at Won.
 
 A lost deal offers nothing until it is reopened. A refusal shows its reason under the button.
 
@@ -588,7 +627,163 @@ into, and whether it sits under a site folder. The most specific rule wins.
 - [An opportunity](?help=crm-deal)
 - [CRM settings](?help=crm-settings)
 - [Automations](?help=automations)
-`,je=`---
+`,Se=`---
+keys:
+  - crm/links
+title: Links to check
+chain: CRM, Links to check
+tool: crm
+views:
+  - crm
+ask: a group admin
+reviewed: v3.81
+sources:
+  - src/modules/crm/screens/links.js
+  - src/modules/crm/screens/deal.js
+---
+# Links to check
+
+Links to check is a tab in the CRM, after Reports. It lists won and quoted deals not yet linked to an Ascora quote or
+job, so that each deal can be joined to the job it became. Each night SyncOS looks at the quotes in Ascora and
+suggests, for each such deal, up to three quotes it may have become. Nothing is linked until a person confirms it:
+check each suggestion before you confirm it.
+
+The list holds deals won on or after 1 July 2026, and open deals first quoted on or after that date, that have no
+Ascora quote number, no Ascora job number and no job number. A deal marked as having no Ascora quote leaves the list.
+At the top, **N left to check** counts them.
+
+## Who sees which deals
+
+Links to check uses your seats. You see a deal when your seats give you Edit on deals for it and you have CRM edit
+rights in its branch. With no such seat the tab says "Links to check uses your seats. None of your seats gives Edit on
+deals." Deals your seats allow but whose branch you cannot edit in the CRM are counted instead: "N deals are for
+someone with CRM edit rights in ACT." (or NSW, or Switchboards). Ask for a seat in
+[Permissions](?help=settings-permissions).
+
+## A suggestion
+
+Each deal shows its client and value, then its suggestions. Each suggestion is one line with the quote's number, name,
+dates and status, such as "Ascora quote Q..., Level 3 controls, quoted 2 Jul 2026, closed 14 Aug 2026, Won", and under it:
+
+- whether the quote's client is the deal's: **Same client** or **A different client name**;
+- how the quote's amount compares with the deal's value, never the amount itself: **Same amount as this deal**,
+  **Within 1 percent of this deal's value**, **Within 20 percent of this deal's value**,
+  **Differs from this deal's value by more than 20 percent**, or **This deal has no value**. Amounts are compared with
+  this deal's value as at last night;
+- why it was suggested: **same client and same amount**, **similar client and amount within 1 percent**,
+  **similar title and client**, or **Title match only, amount differs**;
+- the job it became: "Became job J... (on the tracker)", "(not on the tracker)", or
+  **No Ascora job found for this quote yet**.
+
+A quote already recorded on another deal is never suggested; the deal says "One quote is held by another deal" (or how
+many). A deal whose client changed since last night shows its new suggestions the night after.
+
+## Confirm, Enter a number, No Ascora quote
+
+- **Confirm** records the chosen quote and the job it became on the deal. On a won deal whose quote became a job of
+  its own, and when no other deal has that job number, it also sets the deal's job number. A quote that became a
+  section or variation of a job records the quote and that number only; the deal is joined to the job without taking
+  its job number.
+- **Enter a number** records a quote (Q and six digits) or an Ascora job (J and six or seven digits, with a section
+  after a dot) that you type, when the right one is not suggested.
+- **No Ascora quote** marks the deal as having no Ascora quote (some work is never quoted in Ascora), and it leaves the
+  list. **Undo** takes the mark away.
+
+The deal's history records who linked it, and by which quote or job. A number that is already on another deal is
+refused, and the message names that deal. Setting a job number on a won deal can start the CRM's automations on the
+job number, such as moving the tender folder into a new Delivery folder (it asks the owner or the deal's PM to approve
+first), when those automations are switched on.
+
+When the confirmed quote's client is the deal's own and the company has no Ascora customer number yet, the page asks
+"Also save this client's Ascora customer number, so its other deals match better?". Saving it needs the right to edit
+companies; nothing already saved is replaced.
+
+The buttons are hidden while you are viewing SyncOS as another person.
+
+## On the deal page
+
+A deal won on or after 1 July 2026 with no Ascora quote or job number says, under its Won badge, "This won deal has no
+Ascora quote or job number yet." with a link, **Link it on Links to check**, which opens the tab at that deal. An
+earlier won deal with none shows only the link **Link to an Ascora quote or job**. A deal marked as having no Ascora
+quote shows instead **Marked as having no Ascora quote**, with **Undo** for those who can list it on this tab.
+
+## Related
+
+- [An opportunity](?help=crm-deal)
+- [Data](?help=settings-data)
+- [Permissions](?help=settings-permissions)
+`,Ce=`---
+keys:
+  - crm/metrics
+title: Metrics
+chain: CRM, Metrics
+tool: crm
+views:
+  - crm
+  - admin
+ask: a group admin
+reviewed: v3.70
+sources:
+  - src/modules/crm/screens/metrics.js
+---
+# Metrics
+
+The Metrics tab is where an admin defines the sales cards people put on their Home: what to count, which deals, how
+to break it down, the usual period and the chart. Only admins see the tab. Anyone else who opens it is told it is for
+admins, and adds the cards shared with them from **Customise** on the Home.
+
+## The list
+
+Every metric you can see, with the source it counts, who it is shared with, whether it is on everyone's Home to start
+with, who made it and when it last changed. **New** starts a metric. **Edit**, **Duplicate** and **Delete** act on one
+row. Delete asks first, because it removes the card from everyone's Home. The two system metrics, Quotes sent and
+Conversion, cannot be changed or deleted: press **Duplicate** to start a draft from one.
+
+## What each source counts
+
+- **Quotes sent**: a quote is counted once, the first time its deal reaches Proposal Made or later; Budget Pricing
+  counts, On Hold does not. It is dated by that day, and the value is the deal's value today.
+- **Won and lost**: deals won or lost, on the day they closed. It is the same sum the Win/loss report does, so the two
+  agree for the same dates.
+- **Open pipeline**: open deals that are not archived, by their expected close date. Its periods look forward.
+- **New opportunities**: every deal, on the day it was created.
+
+## Making a metric
+
+The editor is one page in ten parts, with a live preview beside it that redraws a moment after each change:
+
+1. **Title** and a one-line description, shown when someone adds the card.
+2. **What to count**: one of the four sources.
+3. **Figures**: tick one to four. The first is the headline; use Up and Down to change the order.
+4. **Only include**: the CRM search bar, filters only. Status and period are left out, because the source and the
+  card's period decide those.
+5. **Also show**: up to two comparisons (below).
+6. **Break down by**: business unit, salesperson, branch, stage or lost reason, as the source allows.
+7. **Usual period**: where the card starts; each person can pick another on their own card.
+8. **Chart**: figures, table, bars or trend by month, and the sizes the card may take.
+9. **Whose figures**: each person sees their own (admins can switch), or everyone sees the whole team's figures.
+10. **Share with**: just me (a draft), a branch or everyone, and whether it goes on everyone's Home to start with.
+
+Press **Save**. If something cannot be saved, the reason shows beside the part it is about. Leaving with unsaved
+changes asks first.
+
+## With and without: comparisons
+
+A comparison shows the same figures again with extra filters, under each figure. Give it a label and its filters. The
+shipped Conversion card uses one: Excluding strategic bids: Tags, none of, Strategic bid. The same works for anything
+the filters can say, such as one branch, or without a repeat client.
+
+## Sharing, and the Home
+
+A draft is yours alone while you try it out. Shared with a branch or with everyone, anyone it reaches can add it from
+**Customise** on their Home, and with "Put it on everyone's Home to start with" it appears there until they remove it.
+
+## Related
+
+- [Home](?help=home)
+- [Activities, Forecast and Reports](?help=crm-activities)
+- [An opportunity](?help=crm-deal)
+`,Ee=`---
 keys:
   - crm/pipeline
   - crm/list
@@ -599,7 +794,7 @@ tool: crm
 views:
   - crm
 ask: a group admin
-reviewed: v3.52
+reviewed: v3.73
 sources:
   - src/modules/crm/screens/pipeline.js
   - src/modules/crm/screens/board.js
@@ -629,8 +824,12 @@ address or job number. **Filters** opens three columns:
   **Shared with** Just me, My branch or Everyone. You can delete your own favourites.
 
 **Add custom filter** builds rules of your own (a field, a test such as contains or between, and a value), matched all
-or any, with nested groups; its fields include Job type, Job number (exact), Outcome and Drive folder. **Modify** shows
-the whole search as rules you can edit or clear.
+or any, with nested groups; its fields include Job type, Job number (exact), Outcome, Drive folder and the project dates
+(Equipment delivery to site, Project start, Project duration (weeks) and Project completion). A date can be tested with
+is, before, after, between, within the last N days, in the period, **is blank** or **is not blank**, so you can find
+the deals still missing a project start, for example. Project duration (weeks) takes =, <, between and the rest, and
+**is blank** or **is not blank**; a deal with no duration matches none of the comparisons except **not =**. **Modify**
+shows the whole search as rules you can edit or clear.
 
 ## The Pipeline
 
@@ -651,7 +850,7 @@ stage weighting (your own weight per stage). These are saved for you alone; **Re
 ## The List
 
 A table of the matching deals, open ones by default, with the Job type column among the standard ones. Click a heading
-to sort; **Columns** picks the columns; **Export CSV** downloads the rows on screen. The strip above counts the rows
+to sort; **Columns** picks the columns (Delivery, Start, Weeks and Completion show the project dates); **Export CSV** downloads the rows on screen (logged first). The strip above counts the rows
 shown, open, stale and won. With a group-by, the rows fold into groups with a subtotal. Click a row to open the deal.
 
 ## The Calendar
@@ -677,7 +876,7 @@ cards and the Calendar an agenda by day.
 - [The CRM](?help=crm)
 - [An opportunity](?help=crm-deal)
 - [Pivot and Graph](?help=crm-pivot)
-`,Se=`---
+`,xe=`---
 keys:
   - crm/pivot
   - crm/graph
@@ -687,7 +886,7 @@ tool: crm
 views:
   - crm
 ask: a group admin
-reviewed: v3.52
+reviewed: v3.82a
 sources:
   - src/modules/crm/screens/pivot.js
   - src/modules/crm/screens/graph.js
@@ -696,13 +895,14 @@ sources:
 
 Pivot and Graph summarise the deals your search matches, so you can see the pipeline by month, stage, salesperson or
 branch without exporting it. Both use the same search bar as the other views, and the search's group-by sets the rows.
+[Reports has the seat-based version of this](#reports), where you can save, share, print and pin what you build.
 
 ## The Pivot
 
 Rows start as Created by month and columns as Stage. Click a header's + to split it by another field (up to three
 levels per axis), and its - to collapse it. **Measures** picks one or more figures: expected revenue, weighted revenue,
 count, average probability, average days to close or average days in stage. **Flip axes** swaps rows and columns;
-**Expand all** and **Collapse all** open or close every level; **Download CSV** saves the grid. Click a measure heading
+**Expand all** and **Collapse all** open or close every level; **Download CSV** saves the grid (logged first). Click a measure heading
 to sort by it. **Compare to** shows the previous period or previous year under each figure, and only works when the
 search has exactly one date period.
 
@@ -720,7 +920,7 @@ Click any figure in the Pivot, or a bar, point or slice in the Graph, to open th
 
 - [Pipeline, List and Calendar](?help=crm-pipeline)
 - [Activities, Forecast and Reports](?help=crm-activities)
-`,Ce=`---
+`,Oe=`---
 keys:
   - crm/settings
 title: CRM settings
@@ -730,7 +930,7 @@ views:
   - crm
   - admin
 ask: a group admin
-reviewed: v3.52
+reviewed: v3.81
 sources:
   - src/modules/crm/screens/settings.js
   - src/modules/crm/screens/drive-rules.js
@@ -768,7 +968,7 @@ a refusal shows its reason under the control.
 - [The CRM](?help=crm)
 - [Drive folders](?help=crm-drive)
 - [Automations](?help=automations)
-`,Ee=`---
+`,Me=`---
 keys:
 title: The CRM
 chain: CRM
@@ -776,7 +976,7 @@ tool: crm
 views:
   - crm
 ask: a group admin
-reviewed: v3.52
+reviewed: v3.81
 sources:
   - src/modules/crm/index.js
   - src/modules/crm/lib/consts.js
@@ -807,9 +1007,11 @@ filter.
 ## Finding your way around
 
 The tabs across the top are the views and pages: **Pipeline**, **List**, **Calendar**, **Pivot** and **Graph** are five
-views of the same deals; **Contacts**, **Activities**, **Forecast** and **Reports** are pages of their own; and
-**Settings** holds the Drive folder rules for everyone and the CRM settings for an admin. The word at the right of the
-search bar says **live** while colleagues' changes are arriving as they happen, and **reconnecting** when the
+views of the same deals; **Contacts**, **Activities**, **Forecast**, **Reports** and **Links to check** are pages of
+their own (see [Links to check](?help=crm-links)); and
+**Settings** holds the Drive folder rules for everyone and the CRM settings for an admin. An admin also has
+**Metrics**, where the sales cards on the Home are defined (see [Metrics](?help=crm-metrics)). The word at the right
+of the search bar says **live** while colleagues' changes are arriving as they happen, and **reconnecting** when the
 connection has dropped for a moment.
 
 ## The search bar every view shares
@@ -834,7 +1036,7 @@ labels and the shared Drive folder rules.
 - [An opportunity](?help=crm-deal)
 - [Companies and people](?help=crm-contacts)
 - [CRM settings](?help=crm-settings)
-`,Oe=`---
+`,Ie=`---
 keys:
   - estimator/e
 title: The estimate editor
@@ -843,7 +1045,7 @@ tool: estimator
 views:
   - estimating
 ask: a group admin
-reviewed: v3.58
+reviewed: v3.66
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -883,12 +1085,20 @@ choose **Add selected points**.
 Select a row, then use the tabs on the right: **Node info**, **Scope**, **BOM**, **Points**, **Summary**, **Packages**
 and **Boards**. Summary, Packages and Boards are about the whole job.
 
+- **Node info**: the everyday fields first; **More** opens the rest. **Cost lines** is a table, one row per line,
+  its description typed straight into the row, with a menu (**Edit details**, **Change part...**, **Move up**,
+  **Move down**, **Delete line**). **+ Add line** picks the kind; a labour line takes an optional description. A kit
+  labour line's note saying where its hours came from stays when you type a description (read only, **Note:** in its
+  details).
 - **Points**: **Add from library...** ticks points from any equipment type, and **Set wiring for all** gives every
-  point of one type the same wiring type. Each part of a point has **edit** (a unit cost by hand), **change** (pick a
-  price-book part instead: type its SKU or at least three letters of its name; the quantity per point stays) and
-  **remove**; **+ part** adds another price-book part to the point. A picked part shows "picked", prices and re-prices
+  point of one type the same wiring type. Each part is one slim line; point at the row for its buttons: the pencil
+  prices it by hand, swap picks another price-book part (type its SKU or three letters of its name), the cross removes
+  it and **+** adds one. A picked part prices and re-prices
   like any other part and lands in the BOM, and replacing an unmatched part clears its warning. Choosing another field
   connection still replaces all the point's parts (a notice says how many you had chosen; Undo brings them back).
+  The **Field connection** picker lists the active connections in the table's order; a renamed one shows under its new
+  name, and a point on a retired one shows it marked "(retired)" and keeps its parts
+  ([Field connection parts](?help=estimator-settings-connections)).
   The header names the equipment type the points came from and its version, for example "Type CHILLER-AIR-01 v2",
   with "(the standard type is now v3)" when an admin has saved the type since, and "(retired)" for a retired type.
   The estimate's points never change by themselves: a sent price never moves.
@@ -929,7 +1139,7 @@ it between Claude's changes they can edit it, and Claude and your Take back are 
 - [The Estimates list](?help=estimator)
 - [Library, materials and labour norms](?help=estimator-library)
 - [A job from an estimate](?help=tracker-import-estimate)
-`,xe=`---
+`,Re=`---
 keys:
   - estimator/handovers
 title: Hand-overs
@@ -938,7 +1148,7 @@ tool: estimator
 views:
   - estimating
 ask: a group admin
-reviewed: v3.58
+reviewed: v3.66
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -974,7 +1184,7 @@ tool: estimator
 views:
   - estimating
 ask: a group admin
-reviewed: v3.58
+reviewed: v3.66
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1042,7 +1252,101 @@ book arrives, ask an estimating admin and it is loaded for everyone.
 - [The estimate editor](?help=estimator-editor)
 - [The Estimates list](?help=estimator)
 - [Estimator settings](?help=estimator-settings)
-`,Ie=`---
+`,Pe=`---
+keys:
+  - estimator/settings/connections
+title: Field connection parts
+chain: Estimator, Settings, Field connection parts
+tool: estimator
+views:
+  - estimating_admin
+ask: an estimating admin
+reviewed: v3.66
+sources:
+  - modules/estimator/MODULE.json
+---
+# Field connection parts
+
+A field connection is what a point is wired to on site: a duct temperature sensor, a valve actuator, a relay in the
+panel. This table says which part each field connection gives a point, for each brand. Picking a field connection on a
+point, adding an equipment type and changing an estimate's brands all take their parts from here. Only an estimating
+admin changes it, in the Estimator's **Settings** under **Field connection parts**: the summary line counts the cells by
+status, and **Open** shows the whole table.
+
+## The table
+
+There are three groups: **Sensors** (a column for each sensor brand), **Valves and actuators** (a column for each valve
+brand) and **Panel and other** (one part, whatever the brand). The connection's name stays on the left and its buttons
+on the right while the brand columns scroll. Each cell shows its part or parts, the cost per point and a status:
+
+- **Mapped**: a person confirmed the part.
+- **Unconfirmed**: a part from the price books nobody has confirmed yet. A point still gets it.
+- **P.O.A.**: the part is right but the price book has no price for it.
+- **Unmatched**: no part is chosen. A sensor or valve point gets a placeholder with no price; a panel point gets none.
+- **No part**: nothing is needed, on purpose (a sensor the site already has, for example).
+- **Same as** a brand: the cell uses that brand's cell and follows it when it changes.
+
+A **book price changed** mark means the price book now holds another price for the part. Use the filter box (a name,
+a part or a SKU), the status chips, **Unmatched only** and **Show retired** to narrow the list. On a phone the table is a
+read-only list: editing needs a tablet or a desktop.
+
+## Fixing a part
+
+Click a cell (or move to it with the arrow keys and press Enter) to open its panel beside the table. Add a part from
+the price books with the same picker as the Points tab, set how many each point takes, or remove one.
+**Confirm as it is** marks an unconfirmed cell mapped. **Clear** makes it unmatched, **No part needed** says nothing is
+needed, **Same as** links it to another brand, and **Update to the book price** takes the current price. Nothing here
+types a price: every part comes from a price book. The panel says how many equipment types use the connection; for a panel or other
+connection, a type that holds its own fixed part does not follow the table.
+
+## Adding, renaming and retiring
+
+- **New connection** asks for a name and a kind (sensor, valve, panel or none), then a cell for each column. The name
+  is checked against every name ever used, retired and former names included.
+- **Rename** gives a connection a new name. Estimates and equipment types that use it show the new name at once and
+  nothing priced changes. A name once used stays with that connection: no other connection can take it.
+- **Retire** takes a connection out of the pickers. Estimates and types that use it keep their parts and still price,
+  and the point shows it as retired. **Restore** brings it back. Nothing is ever deleted.
+
+## Changing the kind
+
+**Change kind** moves a connection to another kind, for example a room sensor filed under none that should follow the
+sensor brands. The panel shows the cells the connection will have before you stage it, and you can change any of them.
+From panel or none to sensor, the Dwyer column takes the old part and the other brands are the same as Dwyer; from
+sensor to panel or none, the one part is the Dwyer part. To or from a valve nothing carries over: fix each cell. It is
+saved like any other change, with a note, and the panel lists the equipment types that use the connection.
+
+Nothing priced moves: a point keeps the parts it has. From then on a new pick, a kit and a brand change read the
+connection under its new kind, so a brand change now lists its points in the preview.
+
+## Saving and history
+
+Your changes wait in a bar at the foot. **Review and save** lists each change in words with a note box; **Discard**
+drops them. A save lands whole or not at all. If another admin, or Claude, saved since you opened the table, your save
+is refused and the table reloads, keeping the changes that still apply and listing the ones that do not: save again.
+
+**History** lists every save, newest first: who, when, from the screen or from Claude, the note and the rows it
+touched. Open one to see each cell before and after. A row's **History** lists its versions and its former names.
+
+## Priced estimates do not move
+
+An estimate keeps its own copy of every part with its price, so a change here never moves an estimate already priced,
+sent or handed over. The next pick, kit or brand change uses the table as it then stands, and a brand change still
+shows its preview first. An estimate already open keeps the table it loaded until it is opened again.
+
+## Asking Claude
+
+Anyone with the Estimator can ask Claude to read the table: the unmatched cells, or one connection in full with its
+history. An estimating admin can ask Claude to change it. Claude first shows every change it would make and saves
+nothing; it saves only after your yes, with a note saying why, and is refused if the table changed in between. The
+assistant behind **Ask** reads the table but does not change it.
+
+## Related
+
+- [Estimator settings](?help=estimator-settings)
+- [Equipment types](?help=estimator-settings-types)
+- [Using Claude with SyncOS](?help=shell-claude)
+`,Le=`---
 keys:
   - estimator/settings/types
 title: Equipment types
@@ -1051,7 +1355,7 @@ tool: estimator
 views:
   - estimating_admin
 ask: an estimating admin
-reviewed: v3.58
+reviewed: v3.66
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1064,8 +1368,9 @@ to an estimate, its points are copied into the estimate. Only an estimating admi
 
 ## The list
 
-The list shows every type with its code, name, group, application, points, version, status and who updated it last.
-Type in the filter box to narrow it. Retired types are listed last, under **Retired**. On a phone the list is read-only:
+The list shows every type with its code, name, group, application, points, version and status; point at the version
+to see who updated it last and when. The row's buttons stay in view on the right while the other columns scroll. Type
+in the filter box to narrow it. Retired types are listed last, under **Retired**. On a phone the list is read-only:
 open the Estimator on a tablet or a desktop to edit.
 
 - **New type** starts a blank type. The code is yours to choose (capital letters, digits and hyphens) and is for ever.
@@ -1084,7 +1389,13 @@ The editor reads top to bottom: **Identity**, **Labour and HLI** (the applicatio
 saved) and **History**.
 
 Each point's parts are either **By brand**, taken from the estimate's brands when the type is added, or fixed parts you
-choose with **Fix parts...** from the price books; **Back to by-brand** clears the fixed parts.
+choose with **Fix parts...** from the price books; **Back to by-brand** clears the fixed parts. A by-brand point, a
+panel or relay point included, takes its part from the
+[Field connection parts](?help=estimator-settings-connections) table when the type is added, so a fix there reaches new
+kits; fixed parts never follow the table. A point on a retired field connection is listed as a warning, not a problem:
+the type still saves, and the point's picker shows the connection as retired. Fixed parts show as the
+estimate's Points grid shows them, one slim line each, with the swap and remove buttons appearing when you point at the
+row (always on a touch screen) and **+** to add another.
 
 Write a one-line **Note** saying what changed and **Save**. Save waits while a problem is listed. If another admin saved
 the type since you opened it, your save is refused and the type reloads: make your change again.
@@ -1103,7 +1414,7 @@ New equipment added after a change takes the new version.
 
 - [Estimator settings](?help=estimator-settings)
 - [Library, materials and labour norms](?help=estimator-library)
-`,Re=`---
+`,We=`---
 keys:
   - estimator/settings
   - estimator/file
@@ -1113,7 +1424,7 @@ tool: estimator
 views:
   - estimating
 ask: a group admin
-reviewed: v3.58
+reviewed: v3.66
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1136,6 +1447,9 @@ to Re-price; an estimate already open keeps its own copies.
 - **Equipment types**: the standard types the equipment picker offers (a chiller, an AHU, a VAV). **New type**,
   **Duplicate**, **Edit**, **Retire** and **Restore**; every save is a version. See
   [Equipment types](?help=estimator-settings-types).
+- **Field connection parts**: the part each field connection gives a point, for each brand. A summary line, then
+  **Open** for the whole table: fix a part, add, rename and retire a connection; every save is kept. See
+  [Field connection parts](?help=estimator-settings-connections).
 - **Labour norms**: when they were last imported, by whom, and how many items. Read-only: the norms are loaded
   centrally.
 
@@ -1158,8 +1472,8 @@ Estimates list offers the copy it kept: **Open it** or **Discard**.
 
 - [The Estimates list](?help=estimator)
 - [Equipment types](?help=estimator-settings-types)
-- [Library, materials and labour norms](?help=estimator-library)
-`,Me=`---
+- [Field connection parts](?help=estimator-settings-connections)
+`,De=`---
 keys:
   - estimator
 title: Estimates
@@ -1168,7 +1482,7 @@ tool: estimator
 views:
   - estimating
 ask: a group admin
-reviewed: v3.58
+reviewed: v3.66
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1224,7 +1538,7 @@ server; it says so at the top.
 - [The estimate editor](?help=estimator-editor)
 - [Library, materials and labour norms](?help=estimator-library)
 - [A job from an estimate](?help=tracker-import-estimate)
-`,Le=`---
+`,Ne=`---
 keys:
   - home
 title: Home
@@ -1232,9 +1546,11 @@ chain: Home
 tool: home
 views:
 ask: a group admin
-reviewed: v3.52
+reviewed: v3.82a
 sources:
   - src/modules/home/index.js
+  - src/modules/home/layout.js
+  - src/modules/home/gallery.js
   - src/modules/crm/widgets.js
 ---
 # Home
@@ -1244,8 +1560,8 @@ the tools you have. Everyone can open it; it is first in the rail.
 
 ## Whose widgets you see
 
-Each tool can add widgets, and you see only those from tools your views open. Today the CRM adds four, so with the CRM
-view you see:
+Each tool can add widgets, and you see only those from tools your views open. With the CRM view you start with these
+four:
 
 - **My activities today**: how many of your activities are past their due date and how many are due today, then the
   next few due today. **Go to Activities** opens the full list.
@@ -1254,27 +1570,465 @@ view you see:
 - **Deals going stale**: your deals that have not moved recently. **Open in the List** shows them all.
 - **Won this month**: deals won this month, with last month beside it. **Open in the List** shows them.
 
-Without a tool that adds widgets, the Home says "Nothing to show yet: the tools you have do not add widgets".
+Then the two sales cards, **Quotes sent** and **Conversion** (below). Without a tool that adds widgets, the Home says
+"Nothing to show yet: the tools you have do not add widgets".
+
+## Arranging your Home
+
+Your Home is yours to arrange, and it follows you to any computer you sign in on. Press **Customise** at the top right.
+Each card then shows:
+
+- **Move earlier** and **Move later**, to change its place.
+- Its sizes (**S**, **M**, **L**, only the sizes that card can take), to make it smaller or larger.
+- **Remove**, to take it off your Home.
+
+**Add a card** lists every card you can have that is not on your Home, under headings such as Sales metrics, each with a
+line saying what it shows; choose one and it goes at the end. **Reset to default** puts your Home back to the standard
+layout, and each card back to its usual period. Press **Done** when you have finished.
+
+A panel you pin from Reports with **Pin to Home** appears here as a card too, with that report's figures as your own
+access allows (a Home holds up to 20 report panels); remove it like any other card.
+
+Every change is saved as you make it. If a save fails, the Home says so and puts the cards back as they were saved.
+When an admin shares a new card with everyone it is added to the end of your Home; if a card is deleted or no longer
+shared with you, it drops off.
+
+## Quotes sent and Conversion
+
+**Quotes sent** shows how many quotes went out in the period, their total value and their weighted value. A deal counts
+as quoted once, the first time it reaches Proposal Made or a later stage; Budget Pricing counts, On Hold does not. Value
+and weighted value are at today's figures, so they move as deals are won and lost.
+
+**Conversion** shows the win rate by number and by value (won, out of won and lost, by the closed date: the same sum as
+the Win/loss report), with and without deals tagged **Strategic bid**.
+
+On each card, pick the period: this financial year so far, the last 3, 6 or 12 months, or your own dates. The card
+remembers your choice. You see your own figures; admins can switch a card to everyone, a branch, a business unit or a
+person, and choose how it is broken down. Admins can define more cards in the CRM's Metrics tab and share them; you add
+a shared card from **Add a card**.
 
 ## When something changes
 
 If a group admin gives you a new view or takes one away, the Home redraws with the right widgets. A card that says it
-could not load does not stop the others; reload the page to try again. The layout is the same for everyone for now.
+could not load does not stop the others; reload the page to try again.
 
 ## Related
 
 - [The CRM](?help=crm)
+- [Metrics](?help=crm-metrics)
 - [Getting around](?help=shell-frame)
-`,Pe=`---
+`,Be=`---
+keys:
+  - reports/graph
+title: Connections
+chain: Reports
+tool: reports
+views:
+ask: a group admin
+reviewed: v3.86
+sources:
+  - src/modules/reports/connections.js
+  - src/modules/charts/graph.js
+---
+# Connections
+
+Connections shows how clients, contacts, deals, estimates, jobs, staff, named people and suppliers link up. Open it from
+**Connections** on My reports. It shows names and links only, never a figure, and only what your own access lets you see.
+
+## Finding a start
+
+Type at least 2 characters in **Find a client, deal, job, person or supplier**. **Kind** narrows the search to one kind
+of item. The first 20 matches are listed; type more to narrow it. Choose one to make it the start.
+
+## Exploring
+
+The start is drawn with everything linked to it. Click an item, or press Enter on it, to **Recentre** on it; the
+**Trail** keeps the items you have been through, and **Clear** starts again. **Show what connects** adds an item's own
+links to what is already drawn. A dashed line is a link matched by name or taken as typed, and its title says so.
+
+**Link kinds** asks only for the kinds of link you turn on, such as Deals, Jobs, Suppliers or People. **Show** only hides
+what is drawn and listed. **Layout** offers **Layers** or **Spread**. **List** shows the same links as tables, one row a
+link, with the same buttons.
+
+## Details
+
+Choose an item to see its **Details**. **Open** goes to the item's own screen for a deal, a client, a contact or an
+estimate; a job, a supplier, a staff member and a named person have no **Open** yet. **Report on this** starts a new
+report filtered on the item: from a client, its won, lost and delivered work; from a supplier, its cost by job; from a
+person, their hours by job. If SyncOS cannot tell which person to use, the report opens with no person filter and asks
+you to pick one. It is not offered while viewing as someone else.
+
+## The lists
+
+Under **Lists**, a client offers **People who worked on jobs for this client** and
+**Suppliers used on jobs for this client**; a person offers **Clients of jobs this person worked on or managed**; a
+supplier offers **Clients of jobs this supplier was used on**. Each row shows up to three jobs it came through; click
+one to recentre on it. A list shows up to 500 rows and has no figures: use **Report on this** for those.
+
+## What you can see
+
+Only what your access shows, so two people can see different links from the same start. Supplier names are as typed in
+Ascora, so one supplier can appear under two spellings; search for each. If your access covers job materials and hours
+but not invoicing, you may see suppliers and named people with no links.
+
+**People and supplier links last rebuilt** says when the nightly rebuild last ran. Deal, client and contact links are
+read live.
+
+## Limits and the keyboard
+
+At most 150 items and 400 links are held at once, and 200 links from one item; past that Connections says so. The
+drawing is one stop in the Tab order. The arrow keys go from item to item in the List view's order, Home and End go to
+the first and last, Enter recentres, Space opens the details and Escape goes back to the search box.
+
+Connections cannot be printed yet, the lists included: printing gives a blank page.
+
+A saved report that filters on a named person who is later removed keeps the filter but finds no hours: those hours are under Unmatched Ascora user.
+
+## Related
+
+- [Reports](?help=reports)
+- [Data](?help=settings-data)
+`,Fe=`---
+keys:
+  - reports
+title: Reports
+chain: Reports
+tool: reports
+views:
+ask: a group admin
+reviewed: v3.86
+sources:
+  - src/modules/reports/*.js
+  - src/modules/charts/*.js
+---
+# Reports
+
+Reports lets you build your own reports and dashboards from the figures already in SyncOS: jobs, quotes, deals, hours
+and more. You choose what to show, how to break it down and how it looks, then save it, share it, print it or pin it
+to your Home. Everything you see is worked out from your own access, so a report never shows you a figure you could
+not already see elsewhere.
+
+## My reports
+
+Reports opens on **My reports**: the reports you saved and the reports other people have shared with you. Each one
+says **Not shared** or **Shared with** and who. Click a report to open it, or start a new one.
+
+## Building a report
+
+A report is a page of one or more panels. Each panel has five choices:
+
+- **Figures**: what to count or add up, such as the number of jobs, the amount invoiced or the hours worked.
+- **Break down by**: up to two ways to split the figures, such as branch, month or salesperson.
+- **Only include**: narrow it down, for example one branch or one client.
+- **Period**: the dates the figures cover.
+- **Show as**: a table, a pivot, a chart or a single number.
+
+When a panel is broken down by job, or lists jobs, each job shows its name beside its number. You still filter on the
+job number.
+
+In **Only include**, pick the value from a list where there is one: a branch, a business unit, a client, a stage or a
+salesperson, for example. **is one of** lets you pick several. A yes or no field offers **Yes** and **No**, and a date
+field a date picker. A reference, a name, a job number or a tag is typed. If the list cannot be read, or has more than
+2000 values, the box asks you to type the value instead; **Try the list again** asks for a list that could not be read
+once more. **is one of** takes up to 200 values. A value saved earlier that is no longer in the list is kept and shown
+as it was saved.
+
+**Period** starts on **All dates**. Besides the financial year and the rolling months, you can pick **Month to date**,
+**Last month**, **Week to date** or **Last week**; a week runs Monday to Sunday. **Job months** and **General time**
+are kept by whole months, so they do not offer the two week periods. Choose **Custom dates** to pick a
+**From** and a **To** date of your own, up to five years apart; the panel says so if the dates are the wrong way round
+or too far apart. If your reports show deals by team, the two week periods are not available to you there (pick month
+or longer), and a custom period there is whole months, from the first of a month to the last. Jobs are read for all
+dates, so a jobs panel always shows All dates. The page has a **Period** of its own: left on **Each panel's own**, each
+panel keeps its period; set, it applies to every panel that can take it, and those panels say "The page's period
+applies".
+
+A panel can use at most 12 filters, counting the page's own. A chart's figures must share one unit: figures in
+different units, such as dollars and a count, are shown as a table, each in its own format. When a report has more
+groups than a panel can show, the panel shows the first ones and says so, and a downloaded file of it ends with a line
+saying so. Narrow the report to see the rest.
+
+Under a table or chart, **See the records** lists the records behind a figure. On a chart you can also click a bar,
+slice or point, or press Enter on it, to list its records. A list that shows cost figures asks first, because each
+record you see is recorded in your name.
+
+Some cells may read **withheld** or **fewer than 3**. That means part of the figure comes from records your access
+does not open, or a group is too small to show on its own. Where a total cannot be shown, the panel says "Totals are
+not shown for this report." If a period has nothing in it, the panel says "No records for this period".
+
+## Connections
+
+**Connections**, on My reports, shows how clients, deals, jobs, people and suppliers link up, with no figures. See
+[Connections](?help=reports-graph).
+
+## Saving and earlier versions
+
+Press Save to keep your report. Every save keeps the one before, so you can go back to an earlier version.
+**Duplicate** makes a copy you can change without touching the original.
+
+## Sharing
+
+**Share** lets you choose who else this report appears for: a person, a team, a branch or everyone. They see figures as
+their own access allows, never yours. The title, description and notes are your words and are shown to everyone you
+share with. Branch managers, finance staff and the leadership team can share to start with; ask a group admin if you
+need to.
+
+## Pin to Home, print and download
+
+**Pin to Home** puts a panel on your Home as a card. A Home holds up to 20 report panels. If a pinned card later says
+"This panel can no longer be shown here", open the report to see why.
+
+**Print** prints the report, or saves it as a PDF from your browser's print box. Printing a list of records is recorded
+in your name. **Download CSV** saves a panel's figures as a spreadsheet file.
+
+## Deleting a report
+
+Deleting a report moves it out of My reports. It can be restored for 30 days, after which it is gone. When someone
+leaves the company, their reports pass to a new owner after a week.
+
+**Give to** hands a report you own to someone else who has reports. You can keep up to 200 reports. A report someone
+gives you does not count towards your 200 until you save a change to it.
+
+## Related
+
+- [Connections](?help=reports-graph)
+- [Home](?help=home)
+- [Pivot and Graph in the CRM](?help=crm-pivot)
+`,qe=`---
+keys:
+  - settings/data
+title: Data
+chain: Settings, Data
+tool: settings
+views:
+ask: a holder of the manage right
+reviewed: v3.85
+sources:
+  - src/modules/settings/index.js
+  - src/modules/settings/data/*
+---
+# Data
+
+The Data tab shows how well SyncOS can join up each job's records for reports: the tracker job, the CRM deal that won
+it, the estimate it was priced from and its job in Ascora. Each job's set of records is its **job links**. Where SyncOS
+cannot be sure that two records belong together, or finds one with nothing to join to, it lists them under
+**Job link issues**. Only people whose seats give them the **manage** right see the tab's figures. (Linking a won deal
+to its Ascora quote is done on [Links to check](?help=crm-links) in the CRM, not here.)
+
+Reports, and Claude's report answers, follow the job links: a job with no linked deal shows no deal value, so fixing a
+job link issue makes the next reports right. Nothing on this tab changes a record: each fix is made on its own screen.
+
+If your access comes only from what you had before the permission sets (the carry-over), the tab says "Reports use
+your seats. None of your seats gives the manage right, so the Data panel is empty." Reports use seats only; ask for a
+seat in [Permissions](?help=settings-permissions).
+
+## The counts
+
+At the top: how many jobs are in the list of job links, when the last good build was, and four counts:
+**Jobs in the tracker**, **Linked to a CRM deal**, **Linked to an estimate** and **Linked to an Ascora job**.
+
+The job links are rebuilt every night. **Refresh job links** rebuilds them at once, for example after you have fixed a
+few job link issues; it can run once a minute, and it is off while you are viewing SyncOS as another person. Won Ascora
+quotes are matched to their jobs each night: Refresh does not match them again.
+
+The nightly Ascora run also adds a new Ascora section on a job already in the invoicing schedule, marked Check
+forecast, and posts what it added in the Alerts space ([the job window](?help=tracker-job)).
+
+A rebuild that finds more than 5 percent fewer jobs, or fewer of any one count, than the last good build is not
+applied: the last good job links are kept and the rebuild shows as **Not applied: too big a drop**, so a bad night in
+another system cannot quietly empty the reports. If the drop is expected (several duplicate jobs merged, say), ask the
+system administrator to accept it.
+
+**Recent rebuilds** lists the last ten: when each ran, how it was started (**Nightly**, **Refresh button**,
+**Release** or **System administrator**), what came of it and how many jobs it linked. It never names who pressed the
+button.
+
+## Job link issues
+
+First a table of every kind with **What to check** and **How many**, then the issues themselves, which you can narrow
+to one kind. Each line gives what to check and the reason where there is one, the company, the job number, the tracker
+job, the CRM deal, the estimate and, under **Ascora**, the Ascora job (Job J...) and or the Ascora quote (Quote Q...).
+You see a line only when you can open every record it names; otherwise only the counts by kind. The kinds, and where
+each is fixed:
+
+- **Won deal with no job**: a won deal is not linked to a job. The deal has no job number and is not linked to a job;
+  or the job number is not in the tracker; or the deal has no Ascora quote or job number: link it on Links to check in
+  the CRM. Give the deal its job number in the CRM, or add the job to the tracker.
+- **Won Ascora quote with no job**: a quote won in Ascora since 1 July 2026 that SyncOS cannot match to the job it
+  became: more than one Ascora job could have come from this quote, or no Ascora job was found for this quote; or the
+  quote now points to a different Ascora job and the first link is kept. Check the quote and its job in Ascora.
+- **Job with no CRM deal**: a live tracker job that no deal names. Set the job number on its deal in the CRM.
+- **Job not found in Ascora**: no Ascora job has the number in the job's company. Check the number in Ascora.
+- **Ascora job not in the tracker**: a recent Ascora job that is neither in the tracker nor on a won deal.
+- **Deal linked to two jobs**: a follow-on deal with no job number of its own is linked to two jobs. Give it its own
+  number.
+- **Job numbers disagree**: the deal names another Ascora job, or the estimate another job number or tracker job, or
+  the deal's Ascora quote and Ascora job number lead to different jobs. The deal's job number is the one used; correct
+  the other.
+- **Estimate not clear**: the accepted estimate no longer exists, more than one estimate has the job number, or the
+  chosen revision is missing. Accept the right estimate on the deal, or archive the old one.
+- **Two tracker jobs with one number**: two tracker jobs read as the same number. Neither is linked until one is
+  renumbered.
+- **Ascora number in both companies**: ACT and NSW each have an Ascora job with the number.
+- **Deal and job in different companies**: the deal's company is not the job's.
+- **Customer not found in the CRM**: the job has no customer, or no CRM company has its name. Add the name to the
+  company in the CRM.
+- **Customer matches several CRM companies**: the name fits more than one company.
+- **Ascora customer numbers disagree**: links people confirmed would give a CRM company two Ascora customer numbers in
+  one branch (ACT or NSW), or a number another company already has. Nothing is overwritten; check the company's Ascora customer number in the CRM.
+- **Job with no business unit**: the job's type has no business unit, so reports show it as unassigned.
+- **PM name not matched to a person**: the job has no PM, or no person in Permissions has the PM's name.
+
+After a fix, refresh (or wait for the night) and the line goes.
+
+## Labour feed
+
+The Labour feed block shows each night's read of Ascora timesheets: hours on jobs by entry, and general time as one
+total per branch and month. A System admin with Edit on users links each Ascora user to a member, or to a named
+person. A named person is someone with no sign-in, such as field staff: their hours show under their name in reports,
+and they cannot open SyncOS or see anything. Names are typed or pasted here, in Latin letters; SyncOS never reads a
+name from Ascora. A suggestion is only a name match: tick the ones you have checked, then Confirm ticked. The paste
+box takes one line per person (Ascora user id, name). Both show a preview before anything is saved; its name check is
+advice, and a name you changed to tell two people apart will not match. Until a user is linked, their hours count
+under Unmatched Ascora user. If Ascora's name for a user changes, their hours go back under Unmatched Ascora user
+until you link them again.
+When that happens, the Ascora users block lists those Ascora users and offers Preview linking them again; check the preview, then Apply.
+Retire a named person who has left: their hours keep the name. Remove erases the name from SyncOS's live data, and
+those hours go back under Unmatched Ascora user; backups keep the name until they age out. People who can read both
+general time and hours by person and day can often tell which named person was away on a given day. View as cannot
+show what a member with no seat sees of their own hours.
+Previews are kept for 30 days, then deleted; the record of each link made or removed is kept.
+
+## Saved reports
+
+Below the job links, **Saved reports** counts the reports people have saved in [Reports](?help=reports): **Reports**,
+**Shared**, **Not shared**, **Deleted, still restorable** and **Waiting for a new owner**, with one line for each person
+who has left and still owns reports, by the first part of their e-mail address. A leaver's reports move to the person
+they reported to after seven nights; a line stays here while nobody can take them. Counts only: nobody can open another
+person's report from here, and each look at this panel is recorded in your name. It is not shown while you are viewing
+SyncOS as another person.
+
+## Related
+
+- [Permissions](?help=settings-permissions)
+- [Links to check](?help=crm-links)
+- [Using Claude with SyncOS](?help=shell-claude)
+- [Reports](?help=reports)
+`,Ue=`---
+keys:
+  - settings/permissions
+title: Permissions
+chain: Settings, Permissions
+tool: settings
+views:
+ask: a holder of Approve on Users and permissions
+reviewed: v3.83.2
+sources:
+  - src/modules/settings/index.js
+  - src/modules/settings/permissions/*.js
+---
+# Permissions
+
+Permissions is where who can see and change what in SyncOS is kept, as data you can edit: no release is needed to
+change a grant, add a set or move a person. Only people who hold the **manage** right see Settings in the rail.
+
+Each part of SyncOS is switched over to the new rules one area at a time, on the **Areas** tab. An area in **legacy**
+mode follows today's rules; an area switched to **enforced** follows the matrix. Everyone keeps the access they have
+today through their **carry-over** (everything their role, scope and views allow now) until it is ended, and the Shadow
+tab shows what would change for each person, and when.
+
+## Sets, levels, figures and records
+
+A **set** is a standard bundle of access (System admin, Leadership, Finance, Branch or BU manager, Sales, Estimator,
+Project manager, Office admin, Staff), or one you add. A person holds one or more sets as **seats**; their access is
+everything their seats allow together. Nothing is ever taken away by another set.
+
+Each set gives a **level** on each area: **None** (not seen), **View** (read it), **Edit** (change it) or **Approve**
+(the area's sign-off step, such as marking a deal Won or setting a line Invoiced; the Areas tab says what it means for
+each area). Rights, such as Export, are simply **Yes** or **No**.
+
+**Figures** come in four tiers: Tier 1 hours, dates, statuses and quantities; Tier 2 sell prices, quote values, revenue
+and claims; Tier 3 cost, margin, markup and budgets of cost; Tier 4 pay. A set holds each tier as **No**, **Own only**
+(on their own records) or **Yes**. A figure someone may not see shows as "Hidden", never as nought. A tier override
+changes one set's tier inside one area only.
+
+**Records**: the company (own or both), the business units (own or all), and which records they view and which they
+edit (own, team or all; edit can never be wider than view). Other company and Inter-company jobs give View only.
+
+## Making a change
+
+Click cells in **Sets**, or change a person in **People** or a figure in **Figures**. Changed cells are marked. Write a
+reason (it is kept in the change log), press **Preview** to see who gains and who loses, then **Save**.
+
+- **Widening needs Approve.** A change that gives anyone more (a higher level, a tier opened, a wider scope, a seat, a
+  carry-over turned back on) applies at once only if you hold Approve on Users and permissions. Otherwise it is sent as a
+  **request**, listed at the top of the **Changes** tab, for someone else with Approve to approve or reject. Nobody can
+  decide their own request. A change that only narrows access applies when you save.
+- Ending a person's carry-over shows its preview first, and the red line on their row lists what they would lose.
+- Preview needs the view-as right. Without it, Save still works and tells you what the change did.
+
+## Export, and the Budget and Monthly figures
+
+**Export is a record, not a wall.** Anything a person can see on screen they can copy; no system can stop that. The
+Export right controls the export buttons and the files SyncOS builds. Tracker and CRM CSVs are logged first (not the
+Monthly Print or the Estimator). In legacy mode a CSV that cannot be logged (no answer in 8 seconds, or over 60 an
+hour) is still built; enforced, it is not, and a person without the right gets "Nothing was exported" and no file.
+
+**Budget and Monthly are one shared file today.** Until they are served company by company, a manager of one company
+who can open them could fetch the other company's budget lines. The screens show only their own company, but treat
+those two areas as group-wide when you give them.
+
+## The other tabs
+
+**Changes** is the full log, before and after side by side; **Cost views** lists who looked at cost detail of a deal or
+estimate, readable by Leadership and Finance.
+
+## Switching an area
+
+**Areas** lists each area's mode and what it decides. The nine areas that can be switched today are Users and
+permissions, Shared lists, Announce releases, Automations, the Staff list, the assistant, Claude making changes, Export
+and the audit log. Manage and view-as have no switch (the matrix always decides them), and "See which permission sets
+people hold" follows the Staff list's switch.
+
+Press **Switch to enforced** (you need Approve on Users and permissions). The preview comes first: how many people gain
+and lose something, each person's gains and losses in plain words, how many people would still be able to do each thing
+afterwards, and any warning. Write a reason. If the switch takes something from anyone, tick the box that says you
+understand, then press **Switch**. SyncOS refuses a switch that would leave nobody able to do something.
+
+**Switch back to legacy** is always allowed and is never refused for what it changes; it needs a reason, not the tick.
+
+## The Shadow tab
+
+**Shadow** compares today with the matrix, person by person. A loss in an area that is already enforced **ends today**
+if that person's carry-over is ended; any other loss **ends when its area is switched**. The two columns show which is
+which, and list the powers lost in plain words. The table of losses by gate shows how many people would still hold each
+power without a carry-over, with a warning when only one person or nobody would; SyncOS will not let you take away the
+last one. **Used lately** says whether the person actually used the power in the last 90 days, where there is a record.
+A flag marks anyone whose seats give more than their members row, or the reverse.
+
+Ending a carry-over takes away only the platform powers listed there. It removes nothing in the tracker, the CRM, the
+estimator or the finance tabs: those still follow the person's role, scope and views until their own phases, so a
+group admin whose carry-over is ended is still an admin there. To take that away, change their role in Users.
+
+Reports use seats only, never a carry-over: Claude's report answers and the **Data** tab in Settings follow a
+person's seats, so someone with no seat sees no reports until they are given one ([Data](?help=settings-data)).
+
+## Related
+
+- [Getting around](?help=shell-frame)
+- [Users](?help=shell-users)
+- [Data](?help=settings-data)
+`,Ye=`---
 keys:
 title: Your account
 chain: The platform, Your account
 tool: shell
 views:
 ask: a group admin
-reviewed: v3.55
+reviewed: v3.81
 sources:
   - src/shell/header.js
+  - src/shell/my-hours.js
   - src/shell/theme.js
   - src/shell/identity.js
 ---
@@ -1294,6 +2048,20 @@ group admin sets your level in [Users](?help=shell-users); if it is wrong, ask o
 disconnect one. See [Connected apps](?help=shell-apps). **sign out** ends your session on this browser and returns you
 to the sign-in card, which says "You signed out."
 
+## Staff list and shared lists
+
+Once the Staff list area is switched on (see [Permissions](?help=settings-permissions)), **staff list** on the chip
+opens a read-only list of your colleagues' names and companies. If you hold the right to see permission sets, it also
+shows each person's email, who they report to, their PM name and the permission sets they hold. It is offered only when
+it would show more than your own row.
+
+Once the Shared lists area is switched on, **shared lists** on the chip opens the job types, PM list and statuses for
+anyone with Edit on shared lists, without the Users panel. See [Lists](?help=shell-users-lists).
+
+## My hours on jobs
+
+My hours on jobs shows your own hours on jobs from Ascora timesheets, by week and job. General time and leave are not shown, and it is not offered in view as.
+
 ## Light and dark
 
 The half-filled circle at the end of the header switches between the light and dark themes. The app starts from your
@@ -1308,7 +2076,7 @@ If you sign out in another tab, or your sign-in expires, this tab stops and show
 
 - [Getting started](?help=start)
 - [Connected apps](?help=shell-apps)
-`,Be=`---
+`,He=`---
 keys:
   - shell/apps
 title: Connected apps
@@ -1316,7 +2084,7 @@ chain: The platform, Connected apps
 tool: shell
 views:
 ask: a group admin
-reviewed: v3.55
+reviewed: v3.82a
 sources:
   - src/shell/header.js
 ---
@@ -1331,6 +2099,9 @@ Each row is one app with the date and time you connected it (Sydney time). These
 your access and nothing more: if you cannot see or change something, neither can they. "No app is connected." means
 you have not connected any.
 
+Your saved reports in Reports are not open to a connected app: it can ask for figures as you, but it cannot open,
+change or share a report you saved.
+
 ## Disconnecting
 
 Press **Disconnect** on the row. The app is cut off within a minute and its sign-in is ended; "Disconnected." confirms
@@ -1341,7 +2112,7 @@ app itself.
 
 - [Using Claude with SyncOS](?help=shell-claude)
 - [Your account](?help=shell-account)
-`,De=`---
+`,Ge=`---
 keys:
   - shell/assistant
 title: Asking the assistant
@@ -1349,7 +2120,7 @@ chain: The platform, Asking the assistant
 tool: shell
 views:
 ask: a group admin
-reviewed: v3.55
+reviewed: v3.85
 sources:
   - src/shell/assistant.js
   - src/shell/header.js
@@ -1374,8 +2145,25 @@ the switch shows the next time you load the app. On a phone the panel fills the 
   link that opens the page on top of the panel. A link to a screen closes the panel and takes you there.
 - About your own data: "which of my jobs have no claim this month", "what stage is this deal at". It reads the tracker,
   the Estimator and the CRM as you can, through your own access.
-- For a change: "move this deal to the next stage", "start a new revision of this estimate". It drafts the change and
-  shows it to you as a card. It never makes the change itself.
+- For a change: "move this deal to the next stage", "start a new revision of this estimate", "delete the controller
+  line on the chiller item". It can draft any change to an estimate that you can make in the editor, and shows it to
+  you as a card, every line and item that would change or be removed listed. It never makes the change itself.
+- The Monthly tracker: it can read the whole Monthly table, and propose changes to the opening backlog, new orders, the
+  revenue forecast and plan, and clearing a typed figure where that is allowed. The rules are the screen's: your role
+  and your branch, and a revenue actual is an admin's alone. Nothing saves until you press **Apply** on its card
+  ([The Monthly tracker](?help=tracker-monthly)).
+- The field connection parts: it can read the table (the part each field connection gives a point, per brand) but
+  never changes it; an estimating admin changes it on the screen or through Claude
+  ([Field connection parts](?help=estimator-settings-connections)).
+- Material cost from Ascora: with the Invoicing view it can read a job's supplier invoices and open orders, a branch's
+  jobs largest first, and the stock lines by supplier and month, as the Invoicing screen shows them. It only reads
+  them; ACT and NSW are never added together ([Invoicing](?help=tracker-invoicing)).
+- Send to tracker: it can check whether an estimate is ready to send and show what the send would write, but never
+  sends it. Repricing an estimate or changing its brands is done on the screen or through Claude.
+- Feeds and copies from elsewhere: for now, applying a board's feed and copying an item or the circuit map from another
+  estimate or an older revision are done on the screen or through the Claude connector, not from a card.
+- The library and revisions: saving an item to your library, importing a library, changing your own kits and deleting
+  a revision are done through the Claude connector, not from a card.
 
 Type in the box at the foot and press Enter, or **Send**. Shift and Enter starts a new line. A message can be up to
 4,000 characters. While it works, a line above the box says what it is reading, such as "Reading the tracker", and
@@ -1384,8 +2172,8 @@ Type in the box at the foot and press Enter, or **Send**. Shift and Enter starts
 ## The card, and Apply
 
 When you ask for a change, the assistant shows a card headed Tracker change, Estimate change or CRM change: what would
-change (for many CRM changes, each field before and after) and the time to apply it by, fifteen minutes after it was
-drawn.
+change (for many CRM changes, each field before and after; a project date that moves with another, such as the
+completion after a new start, is listed too) and the time to apply it by, fifteen minutes after it was drawn.
 Nothing has changed yet. You can keep asking while a card is open.
 
 - **Apply** makes the change, in your name, through the same checks as the screen. The card says what it promises: a
@@ -1400,6 +2188,12 @@ is not known whether the change was saved. A tracker card then offers **Check**,
 makes the change twice; for any other card, look at the screen before you ask again. Each card you apply or discard,
 and each tracker change made from a card, is in the Audit log under your name, marked "via assistant".
 
+## Reading only
+
+Once its areas are switched on (see [Permissions](?help=settings-permissions)), without the right to let Claude make
+changes the assistant reads only: no change card, and **Apply** is refused with "your access lets Claude read but not
+make changes; make this change on the screen, or ask for the right". The same holds through the connector.
+
 ## Your monthly allowance
 
 Each person has a monthly allowance of assistant use, in dollars, set by a group admin. The line at the foot of the
@@ -1412,8 +2206,10 @@ what it said so far stands and no card is drawn.
 
 - It never makes a change on its own. Only your Apply does.
 - It never sees past your access: your level, your branch scope and your views bound it, as they bound you.
-- It never acts as anyone but you. It cannot send an email, delete a record or change who has access, and it does not
-  change the Budget, Monthly or OPEX figures.
+- It never acts as anyone but you. It cannot send an email, delete an estimate, a deal or any other record, or change
+  who has access, and it does not change the Budget or OPEX figures.
+- It does not answer report questions or record a deal's Ascora quote and job: ask Claude through the connector for
+  those ([Using Claude with SyncOS](?help=shell-claude)), or use [Links to check](?help=crm-links) in the CRM.
 
 If an answer looks wrong, check the screen it names. The assistant can be mistaken; the platform's own figures are the
 record.
@@ -1431,18 +2227,25 @@ removed. Nobody else can read your conversations, group admins included.
 - [Using help](?help=shell-help)
 - [Using Claude with SyncOS](?help=shell-claude)
 - [Users: the Audit log](?help=shell-users)
-`,We=`---
+`,Je=`---
 keys:
 title: Using Claude with SyncOS
 chain: The platform, Using Claude
 tool: shell
 views:
 ask: a group admin
-reviewed: v3.55
+reviewed: v3.85
 sources:
   - src/shell/header.js
   - src/consent/*
   - supabase/functions/mcp/tools/manifest.ts
+  - supabase/functions/mcp/tools/tracker/add.ts
+  - supabase/functions/mcp/tools/tracker/materials.ts
+  - supabase/functions/mcp/tools/estimator/edit.ts
+  - supabase/functions/mcp/tools/estimator/parity.ts
+  - supabase/functions/mcp/tools/estimator/revision-tools.ts
+  - supabase/functions/mcp/tools/report/*
+  - supabase/functions/mcp/tools/crm/link-ascora.ts
 ---
 # Using Claude with SyncOS
 
@@ -1468,21 +2271,135 @@ shared: close it.
 ## What Claude can read
 
 With your views, Claude can read the tracker (jobs, the invoicing schedule, budgets and financials for the entities
-your scope covers), the Estimator (estimates, the library, materials and labour norms) and the CRM (deals, companies,
-people, the pipeline). Anything your views or scope hide is hidden from Claude too.
+your scope covers, and the Monthly table with each figure marked typed, automatic or default), the Estimator
+(estimates, the library, materials and labour norms) and the CRM (deals, companies, people, the pipeline). Anything
+your views or scope hide is hidden from Claude too.
+
+In an estimate, Claude sees what the editor shows: an item's own fields (its colour, package, tags, board, BMS mode,
+control, electrical data and scope text, and where each is inherited from), the full issues list with warnings and
+notes, the bill of materials of the estimate or of one item, and a board's feed plan, each row with what the feed would
+write and why.
+
+With the Invoicing view, Claude can also read each job's **material cost from Ascora**, as the Invoicing screen shows
+it: every supplier invoice on a job on the invoicing schedule, for the job's whole life, with what is not yet
+accepted and what is still committed on open orders shown apart; a branch's jobs, largest first; and the stock lines
+(supplier invoices with no job) by supplier and month. The figure includes subcontractors and inter-company charges,
+and Claude never adds ACT and NSW together. It is read nightly, so every answer says when it was read. Claude only
+reads it: anything wrong is fixed in Ascora ([Invoicing](?help=tracker-invoicing)).
+
+## Asking for a report
+
+Claude can answer report questions for you: totals such as "won deal value by business unit this financial year",
+"quotes sent by month for the last six months" or "invoiced to date on my jobs". It uses two connector tools, which
+you may see named as Claude works: **What I can report on** lists what your seats let you report on (the sources,
+the figures, what each can be grouped and filtered by, and the periods), and **Run a report** gives totals of up to six
+figures from one source, grouped by up to two things (or by day, week, month, quarter or financial year), with up to
+twelve filters and a period; or, when you ask for a list, the records themselves. Every answer says when the
+**job links** were last built (each job's deal, estimate, tracker line and Ascora job, rebuilt every night; see
+[Data](?help=settings-data)).
+
+Report answers follow your **seats** in Permissions, not the access you had before the permission sets. With no seat
+that covers a report, Claude gets no answer for it. A figure you may not see behind every record of a group shows as
+withheld, and the answer says so. If you see only your own deals, groups of fewer than three deals are shown together as
+**other**, and reports by day or week, or filtered on one client or salesperson, are not offered.
+
+Estimated cost totals come only as the whole figure or by company (ACT or NSW), for all dates and with no filter.
+Claude does not total cost by PM, business unit or job type; for that, ask it for a list of jobs, below. It makes that
+list only when you ask for one.
+
+A list of jobs that shows the estimated cost is a list of cost views: Claude asks for it in a way that records each
+estimate you see, as opening the estimate would, at most two hundred rows at a time, and tells you how many it
+recorded. There is a daily limit on these; when it is reached, the rest of the list shows no cost. Claude only reads
+reports: it cannot change anything through them, and it cannot export a report (an export is made from SyncOS, by a
+holder of the export right).
+
+Claude cannot answer how many deals are left on [Links to check](?help=crm-links): that count is not a report. Open
+the tab in the CRM, where the count is at the top.
+
+Hours on jobs can be reported by person. Please do not ask Claude for hours by person in a session whose record is
+kept, such as a Claude Code session on the company brain. Reports of hours by person name field staff as well as
+members. If you ask Claude for one, those names are in that session and its record. General time is answered by branch
+and month only.
 
 ## What Claude can change
 
-- **Estimates**: it can start a draft estimate, edit an estimate you can edit, import a schedule into one and start a
-  new revision.
+- **Estimates**: it can start a draft estimate, import a schedule into one, start a new revision, and make any change to
+  a draft or issued estimate that you can make in the editor: add, delete, rename, move, copy or exclude an item; delete
+  a cost line, change its part to another price book part, or set its quantity, unit cost, markup, hours, rate class or
+  description;
+  add, edit and delete points and their parts, and tick options; change the markups, PM, rate classes, sections,
+  packages, allowances, tags, boards and the circuit map; set up the BMS controllers and allocate equipment to them
+  (see **Controllers** below). Each change follows the editor's own rules: a unit cost typed
+  by Claude is marked typed by hand, exactly as when you type it. A labour line's description works as in the editor:
+  Claude can type one or add a labour line with one, and a note on the line saying where its hours came from stays
+  after it, as when you type it yourself. When Claude reads an estimate it sees the description and that note apart.
+- **Feeds, copies and revisions**: on an estimate it can edit, Claude can apply a board's feed as the **Feed** dialog
+  does (every row at its default, or only the rows you name; an item edited by hand is replaced only when you ask), copy
+  the circuit map from another estimate you can see, and copy an item from another estimate or an older revision,
+  bringing its rate classes across as a paste does. It can also reprice an estimate from the current price books and
+  labour rates, or change its brands, each as a new revision, as the **Revisions** panel does, and delete a draft's
+  latest revision (not the only one, nor if it or the one before went to the tracker or is pinned or won on a deal;
+  the Audit log keeps it). For now the **Ask** assistant offers none of these: they are done through Claude or on the
+  screen. If the library, the price books or the estimate copied from changes between the preview and your yes,
+  nothing is saved and Claude must show you a new preview. Claude can check whether an estimate is ready to
+  send to the tracker and show what the send would write, but it never sends one: you send it from the estimate yourself.
+- **The Monthly tracker**: for the entities your scope covers, it can set the opening backlog, a month's new orders,
+  plan or forecast, and a closed month's revenue actual, or clear a typed figure so the automatic one returns. It
+  keeps the screen's rules (an open month's actual fills only at close; a closed month's actual is an admin's
+  correction) and is stricter than the screen in three ways: it does not change a closed month's plan or forecast
+  (they are history); only an admin can set the opening backlog through it; and only an admin can change a closed
+  month's bookings through it. The preview lists
+  first the figures someone typed that it would replace, then the automatic figures it would set aside, then closed
+  months, then how the backlog moves ([The Monthly tracker](?help=tracker-monthly)).
+  It can also change the plan's **new orders**, an open month's **forecast** cost of sales, operating expenses and
+  other income (clear one for the run rate), and, for finance only (an admin with group scope and Financials), the
+  plan's **cost of sales**, **operating expenses** and **other income** for any month, and a closed month's plan
+  revenue and new orders. **Loading a budget**: ask Claude to load the FY budget for one entity at a time, with a short
+  name (for example "FY27 budget v1"). It prepares one change list (three lines by twelve months), names the budget on
+  every figure, and previews the closed months it changes, any figure it replaces and the year's plan net profit.
+  Nothing is written until you say yes.
+- **Lines in the invoicing schedule**: on a job already in the schedule, it can add a section or variation, or add a
+  month to a line or to every section of a job, for example "add V01 and V02 to the Civic Library job" or "add March
+  2027 to every section of the Civic Library job". With no months given, the value is spread across the job's remaining
+  open months and the line is marked Check forecast ([the job window](?help=tracker-job)). An admin, or an editor in
+  their own branch, can do it.
+- **Field connection parts**: anyone with the Estimator can have Claude read the table. For an estimating admin, Claude
+  can fix a cell's parts from the price books, rename, add, retire or restore a connection, or change its kind, with a
+  note saying why; it never types a price ([Field connection parts](?help=estimator-settings-connections)).
 - **The CRM**: on deals your branch lets you edit, it can add a deal, change its details, move it to another stage, add
   a note and plan an activity. It can add or change a company or a person. It never sends an email or an invite.
+- **Ascora quote and job on a deal**: with **Record the Ascora quote and job of a CRM deal** it records a deal's Ascora
+  quote number and Ascora job number, as **Confirm** and **Enter a number** do on [Links to check](?help=crm-links), and
+  on a won deal whose job is a job of its own it can set the job number too. It first answers what it would change and
+  changes nothing; it records only when you say yes. A number already on another deal is refused. Setting a job number
+  can start the CRM's automations on it, such as the Delivery folder (when that automation is on), and Claude says so
+  first.
+
+## Controllers
+
+Claude can set up the BMS controllers of an estimate and allocate equipment to them, as **Points**, **By controller**
+does: add, rename, change or delete a controller (its location, section, family, spare, DI farm, lock and note), change
+the control defaults, and set an item's control to its own controller, a shared controller, no controller I/O, or
+inherit. It names a controller by its name, so a controller it adds can be used straight away in the same change.
+Claude can also read the allocation as the screen shows it: each controller with its equipment, I/O and sized hardware,
+the items on their own controller, and **the equipment not yet allocated**.
+
+For example: "add controllers MSSB-RL-01, MSSB-RL-02, MSSB-GL-02 and MSSB-GL-03, put the roof fans on MSSB-RL-01 and
+MSSB-RL-02, the ground floor FCUs on MSSB-GL-02 and MSSB-GL-03, and leave the AHUs on their own controllers". Claude
+shows one preview: the controllers it adds, each item whose control changes (before and after), and each controller's
+I/O and hardware before and after, with the totals. Nothing is saved until you say yes. Deleting a controller moves its
+equipment to another controller you name, or leaves it unallocated, and the preview names every item that moves; any
+hand-typed lines on the controller go with it, and the preview says how many. A locked controller keeps its hardware,
+and the preview says so.
 
 ## Preview, then yes
 
 Before Claude changes a figure in the tracker it shows you a preview of exactly what would change, with each value
 before and after, and nothing is written. Only when you say yes in the chat does it make the change, and it refuses if
-someone else changed those figures in the meantime. Some CRM steps work the same way: closing a deal as won or lost,
+someone else changed those figures in the meantime. An estimate works the same way: Claude first shows the totals before
+and after and every item, line and point that would change or be removed, and saves nothing. The save that follows your
+yes is tied to that preview: it can save only the changes the preview showed, and it is refused if the estimate was saved
+in between. Controller hardware is re-sized as on the screen, so the totals shown are the ones saved. Some CRM steps work the same way: closing a deal as won or lost,
 setting or clearing its job number, asking SyncOS for a deal's tender folder or another package folder in Drive, and
 telling SyncOS which Drive folder belongs to a deal. Claude itself never moves, shares or deletes a Drive folder. Every
 change Claude makes to the tracker is in the Audit log under your name with "via Claude". The assistant behind the
@@ -1492,8 +2409,16 @@ change Claude makes to the tracker is in the Audit log under your name with "via
 ## What Claude never does
 
 - It never acts as anyone but you, and never goes past your level, scope or views.
+- It never deletes an estimate, and never edits an estimate that is won, lost or archived, an older revision, or one
+  another person has open. An estimate open in your own browser it edits only after you press **Hand to Claude**
+  there ([The estimate editor](?help=estimator-editor)).
+- In the library it writes only your own folders (My kits, the default, and below), never a shared or another
+  person's kit (an admin's new skeleton circuit kit aside); an imported kit that would replace one outside them is
+  skipped, and the preview says so. It never changes the price books, labour norms or equipment types. It re-sizes
+  controller hardware as the screen does after each change; a controller you lock keeps its hardware lines.
 - It does not change who has access to SyncOS.
-- It does not write the Budget, Monthly or OPEX figures.
+- It does not write the Budget or OPEX figures.
+- It does not export reports, and its report answers never change the job links.
 
 ## Disconnecting
 
@@ -1505,7 +2430,8 @@ minute. You can connect again at any time.
 - [Connected apps](?help=shell-apps)
 - [Your account](?help=shell-account)
 - [Users: the Audit log](?help=shell-users)
-`,Fe=`---
+- [Data](?help=settings-data)
+`,$e=`---
 keys:
   - shell/feedback
 title: Feedback
@@ -1513,7 +2439,7 @@ chain: The platform, Feedback
 tool: shell
 views:
 ask: a group admin
-reviewed: v3.55
+reviewed: v3.81
 sources:
   - src/shell/feedback.js
   - src/shell/header.js
@@ -1547,7 +2473,8 @@ whoever picks it up can find the place without asking.
 - **done**: built and shipped.
 - **declined**: not going to be built. The reason is recorded and shown in What's new.
 
-Only a group admin can change a status; everyone else sees it as a label.
+Only a group admin can change a status; everyone else sees it as a label. Once the Users and permissions area is switched
+on, that is anyone with the manage right and Edit on Users and permissions instead.
 
 ## How it reaches a release
 
@@ -1559,14 +2486,14 @@ just disappears.
 
 - [What's new](?help=shell-whatsnew)
 - [Using help](?help=shell-help)
-`,Ne=`---
+`,ze=`---
 keys:
 title: Getting around
 chain: The platform, Getting around
 tool: shell
 views:
 ask: a group admin
-reviewed: v3.55
+reviewed: v3.83.2
 sources:
   - src/shell/rail.js
   - src/shell/registry.js
@@ -1581,7 +2508,8 @@ below. Once you know the frame you can find any tool and any tab.
 
 The rail lists the tools your access opens, in groups that follow the work: Win work (the Estimator and the CRM), Money
 and insight (the Budget Tracker) and Run the business (Automations). A group with none of your tools is not shown. The
-Home sits first, on its own. Click a tool to open it; the one you are in is marked.
+Home sits first, on its own. Reports is listed under Other tools when your access opens it, and so is Settings
+(Permissions), only for a holder of the manage right. Click a tool to open it; the one you are in is marked.
 
 **Collapse** shrinks the rail to a column of two-letter tiles (hover a tile for the tool's name); **Expand** opens it
 again. The rail remembers your choice on this browser. If you have never chosen, it starts collapsed on a narrower
@@ -1627,14 +2555,14 @@ The rest of the app keeps working in each case, and the **?** still opens help f
 - [Using help](?help=shell-help)
 - [Feedback](?help=shell-feedback)
 - [Asking the assistant](?help=shell-assistant)
-`,qe=`---
+`,Xe=`---
 keys:
 title: Using help
 chain: The platform, Using help
 tool: shell
 views:
 ask: a group admin
-reviewed: v3.55
+reviewed: v3.73
 sources:
   - src/shell/help.js
   - src/modules/help/index.js
@@ -1690,7 +2618,7 @@ corrected page ships in the next release.
 - [Feedback](?help=shell-feedback)
 - [Getting started](?help=start)
 - [Asking the assistant](?help=shell-assistant)
-`,Ue=`---
+`,Ve=`---
 keys:
   - shell/notify
 title: Notifications
@@ -1735,7 +2663,7 @@ copy of the app.
 
 - [Approvals and the run log](?help=automations-approvals)
 - [Automations](?help=automations)
-`,Ge=`---
+`,Qe=`---
 keys:
 title: Lists
 chain: The platform, Users, Lists
@@ -1743,7 +2671,7 @@ tool: shell
 views:
   - group-admin
 ask: a group admin
-reviewed: v3.57
+reviewed: v3.78
 sources:
   - src/shell/users.js
   - src/modules/tracker/dialogs/lookups.js
@@ -1755,6 +2683,11 @@ The Lists are the values the Budget Tracker's pickers offer: job types, PMs, and
 Users panel, below the roster (and below the Assistant block, when there is one), when you open **Users** from the
 Budget Tracker. Only a group admin has the Users button.
 With the Financials view the panel also holds the P&L account map.
+
+Once the Shared lists area is switched on (see [Permissions](?help=settings-permissions)), anyone with Edit on shared
+lists can open them from **shared lists** on the chip, from the Budget Tracker, without the Users panel. Renaming,
+retiring and the usage counts need Edit on shared lists for both companies, because the lists are shared across both
+branches; adding still works with one company.
 
 ## The four lists
 
@@ -1814,7 +2747,7 @@ old one; never delete it.
 - [Job statuses and claim statuses](?help=tracker-statuses)
 - [The job window](?help=tracker-job)
 - [Financials settings: departments](?help=tracker-financials-settings)
-`,Ye=`---
+`,Ke=`---
 keys:
   - shell/users
 title: Users
@@ -1823,7 +2756,7 @@ tool: shell
 views:
   - group-admin
 ask: a group admin
-reviewed: v3.55
+reviewed: v3.78
 sources:
   - src/shell/users.js
   - src/shell/audit.js
@@ -1833,7 +2766,10 @@ sources:
 
 The Users panel is the access list for the whole platform: who can sign in, what they may change, which branch they
 cover and which tools and tabs they see. Only a group admin (an admin with group scope) has the **Users** button in the
-header.
+header. Once the Users and permissions area is switched on (see [Permissions](?help=settings-permissions)), the button
+follows the matrix instead: View on Users and permissions with the manage right opens the panel read-only, Edit lets you
+change the list, and only someone with Approve can widen a person's access (a higher level, a wider scope or another
+view). Anyone else who tries is told to ask them.
 
 ## The roster
 
@@ -1881,6 +2817,11 @@ You see counts and money only: nobody can read another person's conversations, g
 **Check key** checks that the platform's key for the assistant works, without spending anything. Every change shows
 "Saved." or "Not saved:" with the reason.
 
+## Requests, last 30 days
+
+For someone with the manage right, the panel lists how many requests each person made through Claude and the assistant
+in the last 30 days, and the last day they did. It counts requests only; it never shows what was asked.
+
 ## The Audit log
 
 At the foot, **Load audit log** shows who changed what across the tracker: invoicing lines, jobs, periods, users,
@@ -1900,7 +2841,7 @@ that the tracker's pickers offer, and the Financials account map. They have thei
 - [Your account](?help=shell-account)
 - [Getting started](?help=start)
 - [Asking the assistant](?help=shell-assistant)
-`,He=`---
+`,Ze=`---
 keys:
   - shell/whatsnew
 title: What's new
@@ -1939,14 +2880,14 @@ something you need is missing from the list, add it through [Feedback](?help=she
 ## Related
 
 - [Feedback](?help=shell-feedback)
-`,$e=`---
+`,en=`---
 keys:
 title: Getting started
 chain: The platform, Getting started
 tool: shell
 views:
 ask: a group admin
-reviewed: v3.55
+reviewed: v3.82a
 sources:
   - src/shell/signin.js
   - src/shell/identity.js
@@ -2001,7 +2942,7 @@ another person's name.
 - [Your account: the chip and signing out](?help=shell-account)
 - [Users: who has access](?help=shell-users)
 - [Using help](?help=shell-help)
-`,Je=`---
+`,nn=`---
 keys:
   - tracker/add-job
 title: Adding a job
@@ -2010,7 +2951,7 @@ tool: tracker
 views:
   - invoicing
 ask: a finance admin
-reviewed: v3.52
+reviewed: v3.64
 sources:
   - src/modules/tracker/dialogs/wizard.js
   - src/modules/tracker-invoicing/index.js
@@ -2039,8 +2980,8 @@ them. If you do not see the button, ask a finance admin.
   the contract into parts you claim separately.
 - **Base scope quoted $**: required for a single-section job, because it is the only place its value lives. A sectioned
   job holds its value in the sections instead, and you can give a **Job value $** for the sections to add up to.
-- **PO value $** and **PO month** (optional): the customer's order value and the month it arrived. They feed new orders
-  received on the Monthly tracker.
+- **PO value $** and **PO month** (optional): the customer's order value and the month it arrived, kept on the job.
+  The Monthly tracker's new orders come from Ascora each night (or are typed there); they are not read from here.
 - **Status**: the job's status from the list.
 
 ## Step 2: Sections (sectioned jobs only)
@@ -2082,7 +3023,7 @@ check the months.
 - [A job from an estimate](?help=tracker-import-estimate)
 - [Importing jobs from a file](?help=tracker-import-jobs)
 - [The invoicing schedule](?help=tracker-invoicing)
-`,Xe=`---
+`,tn=`---
 keys:
   - tracker/budget
 title: Budget and OPEX
@@ -2172,7 +3113,7 @@ phone the tables become read-only cards.
 - [The Monthly tracker](?help=tracker-monthly)
 - [The Budget Tracker](?help=tracker)
 - [Financials: the P&L](?help=tracker-financials)
-`,ze=`---
+`,an=`---
 keys:
   - tracker/conflict
 title: Someone else saved
@@ -2180,7 +3121,7 @@ chain: Budget Tracker, Someone else saved
 tool: tracker
 views:
 ask: a finance admin
-reviewed: v3.52
+reviewed: v3.78
 sources:
   - src/modules/tracker/dialogs/conflict.js
   - src/modules/tracker/saves-vs.js
@@ -2225,7 +3166,7 @@ If the list is empty, nothing of yours is outstanding: reload the page to see th
 - [Budget and OPEX](?help=tracker-budget)
 - [The Monthly tracker](?help=tracker-monthly)
 - [The Budget Tracker: saving and the sync chip](?help=tracker)
-`,Ve=`---
+`,on=`---
 keys:
   - tracker/financials/import
 title: Importing a month
@@ -2235,7 +3176,7 @@ views:
   - financials
   - admin
 ask: a finance admin
-reviewed: v3.57
+reviewed: v3.62a
 sources:
   - src/modules/tracker-financials/index.js
   - src/modules/tracker/fin-data.js
@@ -2261,14 +3202,20 @@ Then press the button, which says how many months it will import and into which 
 ## What it replaces
 
 Importing an open month again replaces that month's figures with the new file, as a new version; the Month panel shows
-the last import. A closed month is refused, and the rest of the file still lands. To replace a closed month, reopen it
-first. Each month is imported on its own, so one refusal never undoes the others.
+the last import. A closed month is never replaced: it is **checked against Xero, not imported**. The file's figures for
+it are validated as an import would be and kept as a check, and the Month panel says whether Xero now differs from the
+figures stored at the close, section by section. The Monthly tab shows the same for revenue. The stored figure stands;
+to take the new one, reopen the month, import it again and close it. Each month is imported or checked on its own, so
+one refusal never undoes the others.
+
+At each month end, export the financial year to date rather than the single month: the new month is imported and every
+earlier closed month is checked in the same step.
 
 ## Related
 
 - [Financials: the P&L and its tiles](?help=tracker-financials)
 - [Financials settings](?help=tracker-financials-settings)
-`,Qe=`---
+`,sn=`---
 keys:
   - tracker/financials/settings
 title: Settings
@@ -2278,7 +3225,7 @@ views:
   - financials
   - group-admin
 ask: a group admin
-reviewed: v3.57
+reviewed: v3.62a
 sources:
   - src/modules/tracker-financials/index.js
   - src/modules/tracker/fin-data.js
@@ -2360,7 +3307,7 @@ On a phone these settings are read-only; save changes from a laptop.
 - [On track](?help=tracker-invoicing-ontrack)
 - [Financials: the P&L and its tiles](?help=tracker-financials)
 - [Lists: job types](?help=shell-users-lists)
-`,Ke=`---
+`,rn=`---
 keys:
   - tracker/financials
 title: Financials: the P&L and its tiles
@@ -2369,7 +3316,7 @@ tool: tracker
 views:
   - financials
 ask: a group admin
-reviewed: v3.57
+reviewed: v3.68
 sources:
   - src/modules/tracker-financials/index.js
   - src/modules/tracker/fin-data.js
@@ -2379,6 +3326,9 @@ sources:
 Financials is the management P&L, built from the Xero Profit and Loss each entity imports month by month. It shows every
 imported month side by side, the year to date against the budget, and the tiles that say how the business is running:
 revenue, margin, overheads, EBIT, and behind them the run-rates and break-even.
+
+The cost plan (cost of sales, operating expenses and other income by month) lives with the Monthly report, not with
+this budget line: see [The Monthly tracker](?help=tracker-monthly).
 
 ## Choosing what you see
 
@@ -2436,6 +3386,11 @@ admin closes the month here with the Close button that names it, and reopens it 
 **Unmapped accounts** lists any Xero account the P&L does not yet know where to put. They count inside their Xero
 section, so net profit still ties, but a month cannot be closed until they are mapped in Users, then Lists, P&L accounts.
 
+When a closed month has been checked against a later Xero export ([Importing a month](?help=tracker-financials-import)),
+the panel says when, and whether Xero now differs from the figures stored at the close, section by section. The
+panel's first line counts the closed months that differ. The stored figures stand: reopen, import and close to take the
+new ones.
+
 ## Admin
 
 The Xero import and the reference figures are done by a group admin. A group admin also sees **P&L** and **Admin** in
@@ -2450,7 +3405,7 @@ On a phone the Financials tab is read-only.
 - [Financials settings](?help=tracker-financials-settings)
 - [On track](?help=tracker-invoicing-ontrack)
 - [Lists: P&L accounts](?help=shell-users-lists)
-`,Ze=`---
+`,hn=`---
 keys:
   - tracker/import-estimate
 title: A job from an estimate
@@ -2459,7 +3414,7 @@ tool: tracker
 views:
   - invoicing
 ask: a finance admin
-reviewed: v3.57
+reviewed: v3.62a
 sources:
   - src/modules/tracker-import/index.js
   - src/modules/tracker/deps.js
@@ -2534,7 +3489,7 @@ importing again. Never import twice while it is unsure.
 - [Adding a job by hand](?help=tracker-add-job)
 - [The job window](?help=tracker-job)
 - [Lists: PMs and job types](?help=shell-users-lists)
-`,en=`---
+`,dn=`---
 keys:
   - tracker/import-jobs
 title: Importing jobs from a file
@@ -2544,7 +3499,7 @@ views:
   - invoicing
   - admin
 ask: a finance admin
-reviewed: v3.52
+reviewed: v3.68
 sources:
   - src/modules/tracker/dialogs/import-jobs.js
   - src/modules/tracker/dialogs/import-calc.js
@@ -2584,7 +3539,7 @@ typed on it, is not removed until that is put back; the window says which and wh
 - [Adding a job by hand](?help=tracker-add-job)
 - [The invoicing schedule](?help=tracker-invoicing)
 - [Lists: PMs and job types](?help=shell-users-lists)
-`,nn=`---
+`,ln=`---
 keys:
   - tracker/invoicing/ontrack
 title: On track
@@ -2593,7 +3548,7 @@ tool: tracker
 views:
   - invoicing
 ask: a finance admin
-reviewed: v3.59.1
+reviewed: v3.85.1
 sources:
   - src/modules/tracker-invoicing/ontrack.js
   - src/modules/tracker/inv-model.js
@@ -2635,7 +3590,7 @@ department, a Workshop stock row when stock has been bought against no job, and 
 - **Allocated overhead**: the branch's monthly overhead times that share (and times the part of the month elapsed in the
   Actual table). The overhead comes from Settings; if none is typed there, the tracker uses the branch's average from its
   closed months, and the heading says which.
-- **Materials** and **Subbies**: from the job lines (estimated in Forecast, actual in Actual). Workshop stock counts as
+- **Materials** and **Subbies**: from the job lines (estimated in Forecast, actual in Actual: the typed Act mat and Act sub, not the Ascora figures). Workshop stock counts as
   materials for the month it was bought.
 - **Gross margin** and **GM %**: revenue less labour, materials and subbies, before any overhead, and that margin as a
   percentage of revenue. With no revenue there is no percentage.
@@ -2672,8 +3627,9 @@ department line.
 
 ## Why a job sits in Unassigned
 
-A line reports under its own job type, and each job type belongs to a department in Settings. A line shows in Unassigned
-when it has no job type, when its type is Projects (a parent-only type: the sections carry the work), or when its type
+A line reports under its own job type, and each job type belongs to a department in Settings. A section with no job
+type of its own (or only the setup wizard's section kind) reports under its project's type, as the invoicing schedule's
+Job type filter counts it. A line shows in Unassigned when it has no job type, when its type is Projects (a parent-only type: the sections carry the work), or when its type
 has not been placed in a department yet. The note under the tables lists those lines. To fix it, set the job's type in
 Ascora (a job only in the tracker takes it in its job window), or ask a group admin to place the type in a department.
 
@@ -2694,7 +3650,7 @@ tables.
 - [The invoicing schedule](?help=tracker-invoicing)
 - [Labour hours and the branch rate](?help=tracker-labour)
 - [Financials settings: departments and overhead](?help=tracker-financials-settings)
-`,tn=`---
+`,cn=`---
 keys:
   - tracker/invoicing/stock
 title: Stock materials
@@ -2703,10 +3659,11 @@ tool: tracker
 views:
   - invoicing
 ask: a finance admin
-reviewed: v3.57
+reviewed: v3.85.1
 sources:
   - src/modules/tracker-invoicing/stock.js
   - src/modules/tracker/inv-model.js
+  - src/modules/tracker/inv-extras.js
 ---
 # Stock materials
 
@@ -2726,16 +3683,49 @@ new supplier's name to add it to the list.
 An empty cell is blank and stays out of the totals; a typed nought is a real nought and is kept. A view only member sees
 the figures without boxes.
 
+## The Ascora figures
+
+Beside the typed figures, each month has an **Ascora** column, read from Ascora every night. It is every supplier invoice
+line in Ascora that has no job number on it, for that supplier and month, from 1 July 2026. Every such line counts, so a
+supplier invoice someone forgot to put a job number on shows here as stock. Put the job number on the invoice in Ascora
+and the line moves to that job after the next nightly run. Stock figures are fixed in Ascora, not here.
+
+- The figure counts accepted invoices only, with credits taken off. Invoices not yet accepted in Ascora are not in the
+  figure: hover a figure to see the not yet accepted part and how many invoice lines are behind it.
+- Select a figure to list the invoices behind it: the date, the invoice number, the description and the amount, with
+  credits and invoices not yet accepted marked. **Close** puts the list away.
+- **FY Ascora** adds up the financial year for the supplier, and the Total row adds up every supplier, as the typed
+  columns do.
+- A supplier with Ascora stock lines in the year gets a row even when nobody has typed anything for it. Such a row is in
+  italics and comes from Ascora alone: nothing is added to the supplier list or saved until you type into it. Typing
+  into it starts a typed row when the supplier is already on the supplier list; when it is not, the save is refused
+  ("Not saved") until an admin adds the supplier with **+ Add supplier...** first.
+- A supplier is matched to its typed row by name, ignoring capitals and extra spaces, so one supplier never has two rows.
+- Lines with no supplier on the invoice share one row at the bottom, **No supplier on the invoice**. It cannot be typed
+  into.
+- Each branch shows its own figures; ACT and NSW are never added together.
+
+Everyone who can see this tab sees the Ascora figures.
+
+## When the figures are not there
+
+The caption under the table says where the Ascora figures start and when they were last read (as at). When the last
+nightly read is more than 36 hours old, the as at date is marked in amber: the figures may be out of date. Before the
+feed has run for the first time the Ascora cells show a dash and the tooltip says the feed has not loaded yet. When the
+figures cannot be read they show **unavailable**: they are missing, not zero. Reload the page to try again.
+
 ## How it counts
 
-The heading shows the month to date actual and the year's ordered and actual totals. The current month's actual spend
-counts as materials on the On track tab, in its own Workshop stock row.
+The heading shows the month to date actual and the year's ordered and actual totals, from the typed figures. The current
+month's typed actual spend counts as materials on the On track tab, in its own Workshop stock row. The Ascora figures sit
+beside the typed ones and change nothing else: not the typed cells, not the totals of the typed columns and not On
+track. A later release will use the Ascora figure as the Actual, once finance has compared the two for a month.
 
 ## Related
 
 - [On track](?help=tracker-invoicing-ontrack)
 - [The invoicing schedule](?help=tracker-invoicing)
-`,an=`---
+`,un=`---
 keys:
   - tracker/invoicing
 title: The invoicing schedule
@@ -2744,7 +3734,7 @@ tool: tracker
 views:
   - invoicing
 ask: a finance admin
-reviewed: v3.59
+reviewed: v3.85.1
 sources:
   - src/modules/tracker-invoicing/index.js
   - src/modules/tracker-invoicing/schedule.js
@@ -2752,6 +3742,8 @@ sources:
   - src/modules/tracker-invoicing/cards.js
   - src/modules/tracker/columns.js
   - src/modules/tracker/exports.js
+  - src/modules/tracker/inv-materials.js
+  - src/modules/tracker/inv-fcheck.js
 ---
 # The invoicing schedule
 
@@ -2786,14 +3778,77 @@ can do. Job, Quoted and Invoiced stay frozen on the left while the months scroll
 section label. Each active filter shows as a chip you can remove with its cross. A project shows if it or any of its
 lines matches, and then all its lines show for context.
 
+The **Job type** filter counts each section under its own job type: a project whose sections carry different types
+shows under each of them, with only the matching sections' figures in the row and the totals. A section with no type
+of its own counts under its project's type. Picking every type in turn adds up to the unfiltered total exactly. So do
+the variance totals (Claim var, Mat. var, Lab. var): each adds up the lines that have both an estimate and an actual,
+and a collapsed project shows its lines' variances added together.
+
 ## Choosing columns
 
 The drawer's Columns section has **View**, a set of presets: PM view, Admin claim view, Cost view and Everything. Tick or
 untick single columns below it, and the view becomes Custom. The chips beside the search (Claim, Materials, Labour,
-Subbies, Margin) switch a whole group on or off. With several months on screen, Forecast is always shown and cannot be
+Subbies, Margin) switch a whole group on or off. The Ascora columns are listed under **From Ascora (read-only)**; choosing a View puts them back to their defaults. With several months on screen, Forecast is always shown and cannot be
 unticked. **Reset my view** puts every display choice back to its default.
 
 Your columns, sort, filters and months follow you to any device you sign in on.
+
+## Material cost from Ascora
+
+Each job on the invoicing schedule shows its material cost read from Ascora. **Material actual (Ascora)** is every
+supplier invoice in Ascora tagged to the job, for the job's whole life, with credits taken off. It is on by default.
+Two more columns are in the column picker, off by default: **Not yet accepted** (supplier invoices on the job that are
+not yet accepted in Ascora; they are not in Material actual) and **Committed (open orders)** (what is still to come on
+open purchase orders raised from 1 July 2026: each order's total less what the suppliers have invoiced against it; it is
+shown beside Material actual and never added into it). With several months on screen, **Ascora cost** in the picker adds
+a read-only figure to each month, beside Act mat and Act sub, from July 2026 on.
+
+What it includes and what it leaves out:
+
+- Only jobs on the invoicing schedule, with their sections and variations. Supplier cost on a job that is not on the
+  schedule is not loaded. Add the job to the schedule and its cost appears the morning after.
+- A job's invoices are counted for its whole life. Orders, stock and the monthly figures start at 1 July 2026, so for
+  an older job the months do not add up to the whole-life figure: the job window's **Before July 2026** line is the
+  difference.
+- Ascora's supplier invoices hold materials and subcontractors alike, so the figure includes subcontractors. Compare it
+  with Act mat plus Act sub, never with Act mat alone.
+- It includes inter-company charges: what ACT charges NSW at cost, put through Ascora as a supplier invoice, is in the
+  NSW job's figure. Any inter-company part shows as a small **IC** mark; hold the pointer on it for the amount. ACT and
+  NSW figures are never added together: a total of jobs from both branches shows no sum and says why.
+
+How a line finds its job: each supplier invoice line carries the Ascora job number it was entered against. It lands on
+the tracker row with the same number, in the same branch. A section number the tracker does not hold (the job's
+number with .02 on the end, say, when the tracker has only the job) counts on the job above it, marked "from an Ascora section not in the
+tracker". A line with no job number is stock and shows in [Stock materials](?help=tracker-invoicing-stock) instead. The
+figure is only as good as the job number on each supplier invoice in Ascora.
+
+A cell with no supplier invoices and no orders shows a dash, not a nought; for a job just added the tooltip says its
+Ascora cost appears after tonight's run. If the figures cannot be read, the cell says "unavailable" rather than showing
+part of a figure.
+
+The figures are read from Ascora every night. The column headers' tooltips and the foot of the job window say when they
+were read ("as at" a date and time). If the last read is more than 36 hours old, the headers and the job window carry an
+amber "as at" mark. If the feed has not run at all, the cells show a dash and the tooltip says so.
+
+Open a job (click its name) for its **Materials (Ascora)** section: the three figures, the inter-company part, the
+typed Act mat plus Act sub for all months and the difference, then the figures by section, by month, by supplier, the
+invoices and the orders. Under Committed it says: "Counts open orders raised from 1 July 2026. Orders raised earlier are
+not counted or listed here: see Ascora." In the invoice list, an invoice bought on an order raised before 1 July 2026
+shows its order number with the mark "earlier order". Under the orders, when there are any, one line says how many
+invoice lines were bought on orders raised before 1 July 2026: "They are in Material actual; those orders are not in
+Committed." So an invoice against an old order never looks like an order gone missing.
+
+Nothing here is typed or changed in the tracker: to correct a figure, fix the supplier invoice or the order in Ascora,
+and the tracker shows it the next morning. What you type in Act mat and Act sub is unchanged, and no tile, margin, On
+track figure or other column uses the Ascora figures yet. **Export this view** carries an Ascora column when it is on
+screen; **Export all data** does not carry them.
+
+## Check forecast
+
+A line the nightly Ascora run or Claude added with an even spread, or whose value changed in Ascora, shows an amber
+**Check forecast** chip after its name; hover it for the reason. A project's row counts its lines to check. Above the
+grid, **N forecasts to check** opens the first of them. Open the line and press **Confirm forecast** once the months
+are right ([the job window](?help=tracker-job)).
 
 ## The tiles and Metrics
 
@@ -2806,7 +3861,8 @@ number of projects, and a tile per claim status with the value sitting at it. A 
 
 **Export all data** in the bar downloads every figure for the months loaded; **Export this view** downloads exactly the
 columns on screen. For every month the branch has, press **Load all months** first. The file's first line says which
-range it holds.
+range it holds. Exports ask the export log first; once the Export area is switched on, a person without the Export
+right gets "Nothing was exported" and no file.
 
 ## On a phone
 
@@ -2829,7 +3885,7 @@ See [Automations](?help=automations) and [Chat messages from automations](?help=
 - [Adding a job](?help=tracker-add-job)
 - [On track](?help=tracker-invoicing-ontrack)
 - [Stock materials](?help=tracker-invoicing-stock)
-`,sn=`---
+`,pn=`---
 keys:
   - tracker/job
 title: The job window
@@ -2838,18 +3894,23 @@ tool: tracker
 views:
   - invoicing
 ask: a finance admin
-reviewed: v3.52
+reviewed: v3.85
 sources:
   - src/modules/tracker/dialogs/job-modal.js
   - src/modules/tracker-invoicing/schedule.js
   - src/modules/tracker/loaders.js
+  - src/modules/tracker/inv-fcheck.js
 ---
 # The job window
 
 The job window is everything the tracker holds about one job: its details, every month that has data, its sections and
-variations, and the admin controls to renumber, archive or delete it. Click a job's name (or a section's label) in the
+variations, and the controls to renumber, archive or delete it (renumber and delete are an admin's; an editor who works
+on the invoicing schedule can archive and restore the jobs in their own branch). Click a job's name (or a section's label) in the
 invoicing schedule to open it; it also opens after you create or import a job. **Close** returns to the schedule. The
 heading names the job, its number, customer and branch, and the project it belongs to, if any.
+
+**Expand** makes the window fill the screen, so all the month columns fit; **Restore size** puts it back. The window
+remembers your choice the next time you open a job.
 
 ## The details
 
@@ -2889,6 +3950,14 @@ the **Margin** (claim less materials, subbies and labour; the actual margin show
 
 To start a new month, pick the month and year under the table and press **+ Add month**.
 
+## Materials (Ascora)
+
+Under the months, **Materials (Ascora)** shows the job's supplier invoices and purchase orders as Ascora holds them, read
+nightly: Material actual, Not yet accepted and Committed (open orders), with the typed Act mat plus Act sub beside them
+and the difference, then the figures by section, by month (one Before July 2026 figure, then each month), by supplier,
+the invoices and the orders. Nothing in it can be edited: fix a figure in Ascora. See
+[the invoicing schedule](?help=tracker-invoicing) for what the figures mean.
+
 ## Sections and variations
 
 A project's window lists its sections and variations; click one to open it. The line beside them says whether they
@@ -2899,6 +3968,19 @@ value (for a section, a type) and a schedule that forecasts it in full. An admin
 add one. Only an admin can turn a single-section job into a sectioned one: its base scope and months move into a Base
 scope section first.
 
+You can also ask [Claude](?help=shell-claude) to add a section or variation, or a month to a line or to every section
+of a job: for example "add V01 and V02 to the Civic Library job". It shows a preview of the lines, their months and
+the job's total before and after, and writes nothing until you say yes. The same people can do it as with **Add line**.
+
+## Forecast to check
+
+A line added by the nightly Ascora run, or by Claude without months, has its value spread evenly over the job's
+remaining open months and shows a **Forecast to check** banner above the months saying who added it and when. A line
+whose value changed or was cancelled in Ascora shows one too. Check the months (or the value), change them if needed,
+then press **Confirm forecast**: the banner and the schedule's **Check forecast** chip go. Editing a month does not
+confirm it. An admin, or an editor in the line's own branch, can confirm. A project's section list shows the chip
+beside each section still to check.
+
 ## Changing the job number
 
 An admin sees **Change** beside the job number. It shows how many month lines and sections move with it, can renumber
@@ -2906,11 +3988,15 @@ the sections to match, and moves everything in one go.
 
 ## Archive and delete
 
-An admin sees, at the foot of the window:
+At the foot of the window:
 
 - **Archive project** (or section): hides it and its sections from the schedule and keeps all its history. Undo it any
-  time: tick **Show archived** in the schedule's filters, open the job and press **Restore**.
-- **Delete permanently**: irreversible, and takes the sections and every month line with it. It lists what would be
+  time: tick **Show archived** in the schedule's filters, open the job and press **Restore**. An admin can archive any
+  job; an editor who works on the invoicing schedule can archive and restore the jobs in their own branch. While a job is
+  archived, its invoiced claims are out of the Monthly report's schedule figures, closed months included, so a job with
+  invoiced claims in a closed month (closed in the Monthly report, or locked on the schedule) is an admin's to archive or
+  restore: an editor is told so and asked to get an admin to do it.
+- **Delete permanently** (an admin only): irreversible, and takes the sections and every month line with it. It lists what would be
   destroyed and asks you to type the job number. A job with invoiced history, typed actuals, actual materials or notes
   is blocked: archive it instead. Tick the box that unblocks it only if you truly mean to destroy that history.
 
@@ -2919,7 +4005,7 @@ An admin sees, at the foot of the window:
 - [Labour hours and the branch rate](?help=tracker-labour)
 - [Job statuses and claim statuses](?help=tracker-statuses)
 - [Lists: job types and PMs](?help=shell-users-lists)
-`,on=`---
+`,mn=`---
 keys:
 title: Labour hours and the branch rate
 chain: Budget Tracker, Labour
@@ -2927,7 +4013,7 @@ tool: tracker
 views:
   - invoicing
 ask: a finance admin
-reviewed: v3.57
+reviewed: v3.85.1
 sources:
   - src/modules/tracker/inv-model.js
   - src/modules/tracker/inv-data.js
@@ -2997,7 +4083,7 @@ the hours by month line under the On track chart. Labour on a closed month is pa
 - [On track and the rate box](?help=tracker-invoicing-ontrack)
 - [Using Claude with SyncOS](?help=shell-claude)
 - [The job window](?help=tracker-job)
-`,rn=`---
+`,wn=`---
 keys:
   - tracker/monthly
 title: The Monthly tracker
@@ -3006,88 +4092,209 @@ tool: tracker
 views:
   - monthly
 ask: a finance admin
-reviewed: v3.52
+reviewed: v3.78
 sources:
   - src/modules/tracker-monthly/index.js
+  - src/modules/tracker-monthly/tracker-monthly.css
   - src/modules/tracker/model-monthly.js
   - src/modules/tracker/controls.js
 ---
 # The Monthly tracker
 
-The Monthly tracker follows one entity through one financial year, month by month: the orders that came in, the revenue
-planned, invoiced and forecast, the backlog of work in hand, and the P&L from Xero. Pick the **Entity** and the **Year**
-in the bar above the tabs, as on the Budget tab.
+The Monthly tracker is the monthly report for one entity and one financial year: what was planned, what happened (or
+is forecast to happen), and the difference, month by month. Pick the **Entity** and the **Year** in the bar above the
+tabs, as on the Budget tab. In the view's own bar, **Month | YTD** switches every figure between the month on its own
+and the year to date (the choice lasts while the page is open), and **Print** makes the two-page board pack copy.
 
-## The tiles and charts
+## The three blocks
 
-Four tiles across the top: **Revenue (FY)**, **Bookings (FY)**, **Backlog (closing)** and **Net profit (FY)**. The line
-under each says what it is made of, for example actual plus forecast part way through the year.
+The table has three blocks with the same twelve month columns and an FY column. Each month's heading says
+**actual** (the month is closed on Financials), **forecast** (not closed yet) or, on Group, **part actual** (closed in
+one branch only).
 
-**Revenue by month** draws the actual revenue as bars, with the plan and the forecast as lines. **Backlog, work in hand**
-draws the closing backlog for each month. The caption under each chart says where its figures come from.
+**Plan**
+- **Opening backlog**: the opening backlog set for July; each later month opens with the plan's closing backlog of
+  the month before.
+- **New orders**: the plan's bookings. It equals plan revenue unless someone has typed a figure.
+- **Revenue**: the Budget tab's revenue target spread over last year's monthly shape, unless typed.
+- **Cost of sales**, **Operating expenses**, **Other income**: the stored FY budget. A month with no budget stored
+  shows a dash and **budget not loaded**, and so do its gross margin, net profit and their percentages. Nothing is
+  guessed from last year. Until Rowan's budget is loaded, finance may put in an interim top-down plan; its figures are
+  marked **interim, pending Rowan** and are replaced when the budget is loaded.
+- **Gross margin** (revenue less cost of sales), **Gross margin %** (of revenue), **Net profit** (gross margin less
+  operating expenses plus other income), **Net profit %** (of revenue plus other income).
+- **Closing backlog**: opening plus new orders less revenue.
 
-## The table
+**Actual / Forecast**
+- **Opening backlog**: typed by a person for July (the anchor), with the work in hand check in the line under the
+  tiles; every later month starts from the month before.
+- **New orders**: from Ascora, read every night, unless typed (the rules are below).
+- **Revenue from opening backlog**, **Revenue from new orders**, **Revenue inter-company**: the revenue split, from
+  the invoicing schedule (below). Read only.
+- **Not yet booked**: for each open month from next month on, the revenue still to win to reach the plan: plan revenue
+  less the work booked on the invoicing schedule for that month, never below zero. The current month and closed months
+  have none, and a typed forecast replaces it.
+- **Not on the schedule (difference)**: what the rows above do not explain of the month's trading revenue. For a
+  closed month it is the difference to Xero; for an open month the difference to the forecast used.
+- **Trading revenue**: for a closed month, the Xero figure stored at the close (an admin may correct it); for an open
+  month, the work booked on the invoicing schedule plus Not yet booked, unless a forecast is typed. The rows above add
+  up to it.
+- **Cost of sales**: for a closed month, Xero's; for an open month, the forecast (below), unless typed.
+- **Gross margin**, **Gross margin %**, **Closing backlog**.
+- **Other income** (open months forecast, unless typed), **Total revenue** (trading revenue plus other income).
+- **Operating expenses** (open months forecast, unless typed).
+- **Net profit**, **Net profit %**.
 
-One column per month from July to June, then the FY total. The rows, in two groups:
+**Variance to plan**: one row each for opening backlog, new orders, revenue, cost of sales, gross margin, operating
+expenses, other income, net profit and closing backlog. A month still on **budget not loaded** shows no variance for
+the cost rows, gross margin and net profit.
 
-**Sales and backlog**
+Costs are shown as positive figures in all three blocks.
 
-- **Opening backlog**: the work in hand at the start of each month. You type only the first month; every later month
-  starts from the month before.
-- **New orders (bookings)**: the value of new jobs won each month. Until you type real bookings they default to the
-  month's revenue, so the backlog holds flat.
-- **Revenue, plan**: in a budget year this defaults to the Budget tab's revenue target, spread over last year's monthly
-  shape. Type over a month to change it.
-- **Revenue, actual**: the month's actual revenue, typed by hand (it is not filled from Xero). A month with an actual
-  is tinted, and the tiles use the actual in place of the forecast for it.
-- **Revenue, forecast**: rolled up live from the invoicing schedule's forecast claims. Type over a month only when you
-  want a different figure for it.
-- **Forecast vs plan**: the forecast less the plan, worked out for you.
-- **Closing backlog**: opening plus new orders less revenue. Its FY column is the year-end balance, not a sum.
+A month's **Gross margin %** and **Net profit %** show a dash with **revenue too small** when the month's revenue is
+under 10% of its plan revenue (or there is no plan revenue): a percentage of a tiny figure says nothing. The FY and year
+to date percentages always show, unless revenue is zero or below.
 
-**P&L, actual (Xero)**: cost of sales, gross margin, operating expenses, other income and net profit. These compute and
-cannot be typed.
+## Positive is good
 
-## Typing a month
+Every variance reads the same way: **positive is favourable, negative is unfavourable**, whatever the row.
+- Revenue: plan 500,000, actual 520,000: the variance is **+20,000** (more revenue than planned).
+- Cost of sales: plan 400,000, actual 430,000: the variance is **-30,000** (more cost than planned, so it is shown as
+  unfavourable even though the cost figure went up).
 
-If you are an editor, the opening backlog's first month and every month of the four rows you can type in (bookings,
-plan, actual and forecast) are boxes. Type a figure and press Enter or Tab; the closing backlog, the totals, the tiles and
-the charts follow at once. Clear a box to put the month back to its default (the revenue for bookings, the Budget target
-for plan, the roll-up for forecast).
+The year to date variance is the year to date actual less the year to date plan (for a cost row, the other way round),
+which is the same as adding up the months' variances.
 
-Your edits save as you go and are shared with everyone who has the Monthly view, so a colleague's change can appear on
-your screen while you look at it. If you both changed the same figure, you are asked which to keep.
+## Cost of sales includes job labour
 
-Group is worked out from ACT and NSW added together and has nothing of its own to type. A Group month shows a dash until
-both branches have it. Edit in the branch, then look at Group.
+Cost of sales is Xero's cost of sales, which includes the labour booked to jobs (since July 2026). It is not materials
+only, so gross margin % is lower than a materials-only margin would be. Last year (FY26) kept job labour in operating
+expenses, which is why the plan's cost lines are never filled from last year's margins: they would look badly over on
+cost of sales and well under on operating expenses for no reason but the change of basis.
 
-## When the forecast is still loading
+## How open months are forecast
 
-The forecast row depends on the invoicing schedule. While that loads, its cells show a mark and the tiles say they are
-using the plan for now. If the roll-up cannot be read, the cells say it is unavailable and the tracker keeps trying.
+A month that is not closed yet takes its revenue from the work booked on the invoicing schedule. From next month on,
+where that is less than the plan, the gap is shown as **Not yet booked** and added, so the forecast reaches the plan and
+the report shows how much is still to win. A typed forecast replaces both. New orders for such a month still default to
+the revenue used, so the backlog does not drop because of the top-up. The month's other lines are worked from the
+**last three closed months** of the year (fewer if fewer are closed), applied to the whole forecast revenue:
+- **Cost of sales** at those months' gross margin %: their gross margin added up, over their revenue added up;
+- **Operating expenses** and **Other income** at those months' average.
+
+The caption under the block names the months used, the gross margin % and the operating expenses a month. With no
+closed month yet, an open month uses the plan's own ratio and figures instead, and says so.
+
+A one-off cost in those three months (an insurance premium, say) is carried into every forecast month until you type
+over it. To override a month, type the figure into its cell; it carries the typed mark. Clear the cell to go back to
+the run rate. A typed forecast on a month that has since closed is not used: the actual stands, and the cell says so.
+
+## The revenue split
+
+The split is worked from the invoicing schedule and the Ascora bookings, job by job:
+- a job created during the year (nothing booked before 1 July) is all **revenue from new orders**;
+- a job from before the year is **revenue from the opening backlog** until it has claimed what it had left on 1 July;
+  its claims after that are revenue from new orders;
+- a variation or a new section on an old job is not looked at on its own: the job's claims count against the opening
+  backlog first, and once that is used up, the rest (which is where the variation's money goes) is new orders;
+- a Time and Materials job from before the year behaves the same way;
+- a job for another Synchronous company is **inter-company**, all of it;
+- revenue from the opening backlog can never be more than the jobs had left.
+
+It is **schedule based**: a claim that was never entered on the invoicing schedule (many early FY27 invoices, most
+inter-company invoices) is not in any bucket; it is in the **Not on the schedule** line, never hidden. The caption
+gives **Schedule covers N% of trading revenue**, in amber below 80%. A closed month's split is worked again from the
+schedule each time the page opens, so an edit to an old claim can move it; its trading revenue, frozen at the close,
+does not move.
+
+The split's opening remainders come from the schedule and Ascora; the Opening backlog figure is the one a person set.
+They are not forced to agree.
+
+## Who can change which figure
+
+- **Opening backlog**, **New orders** and the **Revenue forecast**: an editor or admin with the Monthly view and the
+  entity in scope; a closed month's New orders as before.
+- **Plan revenue** and **plan New orders**: an editor or admin with the Monthly view and the entity in scope; a closed
+  month's by finance only (below).
+- **Plan cost of sales**, **operating expenses** and **other income**: finance only, closed months included.
+- **Forecast cost of sales**, **operating expenses** and **other income**: an editor or admin with the Monthly view and
+  the entity in scope, open months only (a closed month's actual stands).
+- **A closed month's trading revenue**: an admin (a correction).
+
+**Finance** means an admin with group scope and the Financials view (today Tom and Rowan). Everyone else sees the plan
+cost lines and a closed month's plan as figures with nothing to type.
+
+Type into a box and press Enter or Tab; the totals, blocks and charts follow at once. Edits save as you go. If a
+colleague changed the same figure first you are told and the screen shows theirs ("Someone else changed that figure:
+not saved"). Year to date view is read only: switch to Month to type. Group adds ACT and NSW and has nothing to type;
+a Group month shows a dash until both branches have it.
+
+## Claude
+
+Claude can read the whole report, with each figure marked typed, automatic, stored, run rate or plan, and can change
+these figures for you through the connector: the opening backlog, new orders, the plan (revenue, new orders and, for
+finance, cost of sales, operating expenses and other income), the forecasts and a closed month's actual. It shows a
+preview of every change and what it replaces, closed months first, and writes only after your yes
+([Using Claude with SyncOS](?help=shell-claude)). Finance can ask Claude to load the FY budget for an entity in one go.
+The assistant behind the **Ask** button can read the report and propose changes; a change saves only when you press
+**Apply** on its card ([Asking the assistant](?help=shell-assistant)).
+
+## The charts
+
+Three small charts sit under the table, with one legend above them: **Cumulative bookings**, **Cumulative revenue**
+and **Closing backlog**. In each, the plan is a dashed line, the actual a solid line with round markers, and the forecast a dotted line. The actual
+runs to the last closed month and the forecast carries on from there to June. Each chart has a scale on its left (in
+thousands or millions) and the months along the bottom. Each caption gives the year-end plan and the actual plus
+forecast, and says how much of the forecast revenue is not yet booked. Hover over a point for its month and figure.
+
+## Printing
+
+**Print** lays the report out on two A4 landscape pages, in Month or YTD as it is on screen: page one the three blocks,
+page two the charts and the notes, with a header band (entity, year, the view, the date and the closed months) and a
+footer with the date and your name. Nothing you could type is printed as a box: every cell prints its figure in whole
+dollars, and a blank prints as a hyphen. Small footnote letters say where a figure came from, explained under the
+table: **t** typed, **d** default, **s** stored budget, **i** interim, pending Rowan, **r** run rate, **p** plan standing
+in, **n** budget not loaded (a row with no budget at all says so beside its name instead). Unfavourable variances print
+with a minus sign, so they read without colour. Print to PDF for the board pack.
+
+## Checks beside the figures
+
+- **Ties to the schedule**: under a closed month's trading revenue, for one branch, the stored figure is compared with
+  the claims marked invoiced or complete on the invoicing schedule for that month. A difference is shown.
+- **Xero now differs**: when a later Xero export is checked against a closed month, any difference is shown under it;
+  the stored figure stands. To take the new figure, reopen the month on Financials, import it again and close it.
+- **Does not reconcile**: the stored month's sections do not add up to its net profit. Ask a finance admin.
+- **Work in hand**: in the line under the tiles, quoted less invoiced on the branch's live jobs now; amber (and this
+  month's closing backlog cell with it) when this month's closing backlog differs from it by more than 10%.
+
+## The New orders rules
+
+A new job counts in the month Ascora says it was created; growth on an existing job (a variation, a section added)
+when it is seen, and a value lowered or a section deleted as a reduction. A cancelled job counts for nothing, taken off
+in the month it is cancelled; Time and Materials jobs grow as they are charged. Inter-company jobs count and are shown;
+internal jobs (billed to the branch's own company) do not. A change seen after its month was closed counts in the next
+open month. Hover over a figure for its parts.
+
+## FY26
+
+FY26 keeps its built-in figures from Xero, every month actual, in the same blocks. No cost plan was kept for FY26, so
+its plan cost lines and their variances show a dash. There is no split for FY26.
+
+## While figures load
+
+Cells waiting for the schedule, the closed months, the run rate or the split show a mark; if they cannot be read the
+captions say so and typed figures are used. No stand-in figure is drawn.
 
 ## Clear month edits
 
-**Clear month edits** removes every edit on the entity and year on screen: bookings, plan, actual and forecast
-overrides, and the opening backlog. It is for everyone who uses the tracker, so it asks first. The invoicing schedule's
-roll-up is not touched. It is not offered on Group.
-
-## A negative backlog
-
-A closing backlog below zero usually means the opening figure is too low, or bookings have not been typed while revenue
-was invoiced. Set the first month's opening backlog again, or type the real bookings.
+**Clear month edits** removes every typed figure on the entity and year on screen, after asking. Typed revenue actuals
+are kept unless an admin clears. A stored cost budget is not touched (clear those cells one by one, or ask Claude). It
+is not offered on Group.
 
 ## Phone
 
-On a phone you see the tiles and a read-only list of the rows; type figures from a laptop.
-
-## Related
-
-- [Budget and OPEX](?help=tracker-budget)
-- [The invoicing schedule](?help=tracker-invoicing)
-- [Someone else saved](?help=tracker-conflict)
-- [The Budget Tracker](?help=tracker)
-`,hn=`---
+On a phone you see the tiles and a read-only list of the rows; type figures and print from a laptop.
+`,yn=`---
 keys:
 title: Job statuses and claim statuses
 chain: Budget Tracker, Statuses
@@ -3095,7 +4302,7 @@ tool: tracker
 views:
   - invoicing
 ask: a finance admin
-reviewed: v3.59
+reviewed: v3.85.1
 sources:
   - src/modules/tracker/dialogs/lookups.js
   - src/modules/tracker/inv-data.js
@@ -3163,14 +4370,14 @@ list is not a change of any claim: it starts nothing. See [Automations](?help=au
 - [The invoicing schedule](?help=tracker-invoicing)
 - [The job window](?help=tracker-job)
 - [Lists](?help=shell-users-lists)
-`,ln=`---
+`,gn=`---
 keys:
 title: The Budget Tracker
 chain: Budget Tracker
 tool: tracker
 views:
 ask: a finance admin
-reviewed: v3.57
+reviewed: v3.78
 sources:
   - src/modules/tracker/index.js
   - src/modules/tracker/router.js
@@ -3245,10 +4452,10 @@ hold is simply ignored.
 - [Job statuses and claim statuses](?help=tracker-statuses)
 - [Labour hours and the branch rate](?help=tracker-labour)
 - [Users: views, levels and scopes](?help=shell-users)
-`,Y=Object.freeze(["keys","views","sources"]),ce=Object.freeze(["title","chain","tool","ask","reviewed"]),dn=Object.freeze(["stub"]),cn=Object.freeze([...Y,...ce,...dn]),un=Object.freeze([...Y,...ce]);class ue extends Error{constructor(a){super(a),this.name="HelpFormatError"}}const re="---",pn=/^([a-z]+):(?:[ \t]+(.*?))?[ \t]*$/,mn=/^ {2}- (\S.*?)[ \t]*$/;function gn(d,a){const o=`page ${a}`,n=(l,u)=>{throw new ue(`${o}: line ${l}: ${u}`)},h=String(d).replace(/\r\n?/g,`
+`,H=Object.freeze(["keys","views","sources"]),ue=Object.freeze(["title","chain","tool","ask","reviewed"]),fn=Object.freeze(["stub"]),bn=Object.freeze([...H,...ue,...fn]),vn=Object.freeze([...H,...ue]);class pe extends Error{constructor(a){super(a),this.name="HelpFormatError"}}const he="---",kn=/^([a-z]+):(?:[ \t]+(.*?))?[ \t]*$/,An=/^ {2}- (\S.*?)[ \t]*$/;function jn(l,a){const s=`page ${a}`,n=(d,p)=>{throw new pe(`${s}: line ${d}: ${p}`)},h=String(l).replace(/\r\n?/g,`
 `).split(`
-`);h[0]!==re&&n(1,"the page must start with a front matter fence (---)");const c={};let t=1,i=null;for(;t<h.length;t++){const l=h[t],u=t+1;if(l===re)break;l.trim()===""&&n(u,"a blank line inside the front matter");const m=mn.exec(l);if(m){i||n(u,"a list item with no list field above it"),(/^-\s/.test(m[1])||/^[a-z]+:(\s|$)/.test(m[1]))&&n(u,"a nested list (one list level only)"),c[i].push(m[1]);continue}/^\s/.test(l)&&n(u,"an indented line that is not a two-space list item (one list level only)");const y=pn.exec(l);y||n(u,`not a "key: value" line: ${l.slice(0,40)}`);const[,e,f]=y;if(cn.includes(e)||n(u,`an unknown field "${e}"`),Object.prototype.hasOwnProperty.call(c,e)&&n(u,`the field "${e}" twice`),Y.includes(e)){f!==void 0&&f!==""&&n(u,`"${e}" is a list: put each item on its own "  - " line`),c[e]=[],i=e;continue}if(i=null,(f===void 0||f==="")&&n(u,`"${e}" is empty`),e==="stub"){f!=="true"&&n(u,'"stub" is true or absent'),c.stub=!0;continue}c[e]=f}t>=h.length&&n(h.length,"the front matter is never closed (---)");for(const l of un)Object.prototype.hasOwnProperty.call(c,l)||n(t+1,`the field "${l}" is missing`);return c.sources.length||n(t+1,'"sources" names no file (at least one)'),c.stub!==!0&&(c.stub=!1),{slug:a,meta:c,body:h.slice(t+1).join(`
-`),bodyLine:t+2}}const pe=/^[a-z0-9-]{1,64}$/,yn=/^#([a-z][a-z0-9-]*)((?:\/[A-Za-z0-9._-]+)*)$/,wn=/^(#{1,3}) (\S.*)$/,he=/^- (\S.*)$/,le=/^[0-9]{1,2}\. (\S.*)$/;function fn(d,a){d.includes("`")&&a("a code span (backtick) is outside the subset"),/<[A-Za-z/!?]/.test(d)&&a("HTML is outside the subset"),d.includes("![")&&a("an image is outside the subset");const o=[];let n=d;const h=(c,t,i)=>{t&&o.push({t:c,v:t,...i||{}})};for(;n.length;){const c=n.indexOf("**"),t=n.indexOf("["),i=[c,t].filter(e=>e>=0).sort((e,f)=>e-f)[0];if(i===void 0){h("text",n);break}if(h("text",n.slice(0,i)),n=n.slice(i),n.startsWith("**")){const e=n.indexOf("**",2);e<0&&a("a ** with no closing **");const f=n.slice(2,e);(!f.trim()||/[[\]]/.test(f))&&a("bold must hold plain words"),h("b",f),n=n.slice(e+2);continue}const l=/^\[([^\][]+)\]\(([^()\s]+)\)/.exec(n);l||a("a [ that is not a link [text](?help=slug) or [text](#tool/path)");const[u,m,y]=l;if(y.startsWith("?help=")){const e=y.slice(6);pe.test(e)||a(`a page link to "${e}" is not a page slug`),h("help",m,{slug:e})}else{const e=yn.exec(y);e||a(`a link to "${y}" is neither ?help=<slug> nor #<tool>/<path> (no external links)`),h("screen",m,{tool:e[1],path:e[2]?e[2].slice(1).split("/"):[]})}n=n.slice(u.length)}for(const c of o)c.t==="text"&&/[*\]]/.test(c.v)&&a("a stray * or ] (only **bold** and links are in the subset)");return o}function bn(d,a="?",o=1){const n=String(d).replace(/\r\n?/g,`
+`);h[0]!==he&&n(1,"the page must start with a front matter fence (---)");const c={};let t=1,i=null;for(;t<h.length;t++){const d=h[t],p=t+1;if(d===he)break;d.trim()===""&&n(p,"a blank line inside the front matter");const m=An.exec(d);if(m){i||n(p,"a list item with no list field above it"),(/^-\s/.test(m[1])||/^[a-z]+:(\s|$)/.test(m[1]))&&n(p,"a nested list (one list level only)"),c[i].push(m[1]);continue}/^\s/.test(d)&&n(p,"an indented line that is not a two-space list item (one list level only)");const y=kn.exec(d);y||n(p,`not a "key: value" line: ${d.slice(0,40)}`);const[,e,f]=y;if(bn.includes(e)||n(p,`an unknown field "${e}"`),Object.prototype.hasOwnProperty.call(c,e)&&n(p,`the field "${e}" twice`),H.includes(e)){f!==void 0&&f!==""&&n(p,`"${e}" is a list: put each item on its own "  - " line`),c[e]=[],i=e;continue}if(i=null,(f===void 0||f==="")&&n(p,`"${e}" is empty`),e==="stub"){f!=="true"&&n(p,'"stub" is true or absent'),c.stub=!0;continue}c[e]=f}t>=h.length&&n(h.length,"the front matter is never closed (---)");for(const d of vn)Object.prototype.hasOwnProperty.call(c,d)||n(t+1,`the field "${d}" is missing`);return c.sources.length||n(t+1,'"sources" names no file (at least one)'),c.stub!==!0&&(c.stub=!1),{slug:a,meta:c,body:h.slice(t+1).join(`
+`),bodyLine:t+2}}const me=/^[a-z0-9-]{1,64}$/,Tn=/^#([a-z][a-z0-9-]*)((?:\/[A-Za-z0-9._-]+)*)$/,Sn=/^(#{1,3}) (\S.*)$/,de=/^- (\S.*)$/,le=/^[0-9]{1,2}\. (\S.*)$/;function Cn(l,a){l.includes("`")&&a("a code span (backtick) is outside the subset"),/<[A-Za-z/!?]/.test(l)&&a("HTML is outside the subset"),l.includes("![")&&a("an image is outside the subset");const s=[];let n=l;const h=(c,t,i)=>{t&&s.push({t:c,v:t,...i||{}})};for(;n.length;){const c=n.indexOf("**"),t=n.indexOf("["),i=[c,t].filter(e=>e>=0).sort((e,f)=>e-f)[0];if(i===void 0){h("text",n);break}if(h("text",n.slice(0,i)),n=n.slice(i),n.startsWith("**")){const e=n.indexOf("**",2);e<0&&a("a ** with no closing **");const f=n.slice(2,e);(!f.trim()||/[[\]]/.test(f))&&a("bold must hold plain words"),h("b",f),n=n.slice(e+2);continue}const d=/^\[([^\][]+)\]\(([^()\s]+)\)/.exec(n);d||a("a [ that is not a link [text](?help=slug) or [text](#tool/path)");const[p,m,y]=d;if(y.startsWith("?help=")){const e=y.slice(6);me.test(e)||a(`a page link to "${e}" is not a page slug`),h("help",m,{slug:e})}else{const e=Tn.exec(y);e||a(`a link to "${y}" is neither ?help=<slug> nor #<tool>/<path> (no external links)`),h("screen",m,{tool:e[1],path:e[2]?e[2].slice(1).split("/"):[]})}n=n.slice(p.length)}for(const c of s)c.t==="text"&&/[*\]]/.test(c.v)&&a("a stray * or ] (only **bold** and links are in the subset)");return s}function En(l,a="?",s=1){const n=String(l).replace(/\r\n?/g,`
 `).split(`
-`),h=[];let c=null,t=null,i=null;const l=()=>{c=null,t=null,i=null};for(let u=0;u<n.length;u++){const m=n[u],y=o+u,e=b=>{throw new ue(`page ${a}: line ${y}: ${b}`)},f=b=>fn(b,e);if(!m.trim()){l();continue}if(/[ \t]+$/.test(m)&&e("trailing spaces"),/\t/.test(m)&&e("a tab character"),/^ /.test(m)){i||e("an indented line outside a list (code blocks and nesting are outside the subset)");const b=m.replace(/^ {2}/,"");/^ /.test(b)&&e("a line indented by more than two spaces (nesting is outside the subset)"),(he.test(b)||le.test(b)||/^[*+] /.test(b))&&e("a nested list (one level only)"),i.src+=" "+b,i.inl=f(i.src);continue}if(/^#{4,}/.test(m)&&e("a heading deeper than ### is outside the subset"),/^#/.test(m)){const b=wn.exec(m);b||e('a heading is "#", "##" or "###", a space, then words'),l(),h.push({t:"h",level:b[1].length,inl:f(b[2]),line:y});continue}/^\|/.test(m)&&e("a table is outside the subset"),/^>/.test(m)&&e("a block quote is outside the subset"),/^(?:-{3,}|\*{3,}|_{3,})$/.test(m)&&e("a horizontal rule is outside the subset"),/^[*+] /.test(m)&&e('a list item starts with "- " (or "1. "), never * or +');const S=he.exec(m),C=le.exec(m);if(S||C){const b=S?"ul":"ol";c=null,(!t||t.t!==b)&&(t={t:b,items:[],line:y},h.push(t)),i={src:(S||C)[1],inl:null},i.inl=f(i.src),t.items.push(i);continue}if(t&&e("a paragraph line straight after a list item: indent it by two spaces, or leave a blank line"),c){c.src+=" "+m,c.inl=f(c.src);continue}c={t:"p",src:m,inl:f(m),line:y},h.push(c)}return h.map(u=>u.t==="h"?u:u.t==="p"?{t:"p",inl:u.inl,line:u.line}:{t:u.t,items:u.items.map(m=>m.inl),line:u.line})}function G(d,a=!1){return d.map(o=>a&&o.t==="help"?`${o.v} [${o.slug}]`:o.v).join("")}function vn(d){return d.filter(a=>a.t==="h").map(a=>({level:a.level,text:G(a.inl)}))}function kn(d,a=!1){const o=[];for(const n of d)if(n.t==="h"||n.t==="p")o.push(G(n.inl,a));else for(const h of n.items)o.push("- "+G(h,a));return o.join(`
-`)}function Tn(d,a){const o=(h,c)=>{for(const t of c){if(t.t==="text"){h.append(a.text?a.text(t.v):t.v);continue}if(t.t==="b"){const l=a.el("strong");l.textContent=t.v,h.append(l);continue}const i=a.el("button","hp-link");i.type="button",i.textContent=t.v,t.t==="help"?(i.dataset.help=t.slug,i.addEventListener("click",()=>a.onHelp(t.slug,t.v))):(i.dataset.screen=t.tool+(t.path.length?"/"+t.path.join("/"):""),i.addEventListener("click",()=>a.onScreen(t.tool,t.path,t.v))),h.append(i)}},n=[];for(const h of d){if(h.t==="h"){const t=a.el("h"+(h.level+2),"hp-h"+h.level);o(t,h.inl),n.push(t);continue}if(h.t==="p"){const t=a.el("p");o(t,h.inl),n.push(t);continue}const c=a.el(h.t);for(const t of h.items){const i=a.el("li");o(i,t),c.append(i)}n.push(c)}return n}const B=Object.freeze({title:8,chain:6,heading:4,body:1}),An=3,jn=8,Sn=10,me=120;function Cn(d){return String(d||"").toLowerCase().replace(/([a-z0-9])[-&](?=[a-z0-9])/g,"$1")}function E(d){return Cn(d).match(/[a-z0-9]+/g)||[]}function En(d){return d.map((a,o)=>({slug:a.slug,title:a.title,chain:a.chain,order:o,title_t:new Set(E(a.title)),chain_t:new Set([...E(a.chain),...(a.keys||[]).flatMap(n=>E(String(n).replace(/[/-]/g," ")))]),heads:(a.headings||[]).map(n=>({text:n.text,t:new Set(E(n.text))})),body_t:new Set(E(a.body))}))}function On(d,a){const o=[{words:[d],prefix:d.length>=An}],n=Object.prototype.hasOwnProperty.call(a||{},d)?String(a[d]):"";for(const h of n.split(",")){const c=E(h);c.length&&!(c.length===1&&c[0]===d)&&o.push({words:c,prefix:!1})}return o}const xn=(d,a,o)=>{if(d.has(a))return!0;if(o){for(const n of d)if(n.startsWith(a))return!0}return!1};function D(d,a){return a.some(o=>o.words.every(n=>xn(d,n,o.prefix)))}function _n(d,a,o,n=jn){const h=[...new Set(E(String(a||"").slice(0,me)))].slice(0,Sn);if(!h.length)return[];const c=h.map(i=>On(i,o)),t=[];for(const i of d){let l=0;for(const y of c)D(i.title_t,y)&&(l+=B.title),D(i.chain_t,y)&&(l+=B.chain),D(i.body_t,y)&&(l+=B.body);let u=null,m=0;i.heads.forEach((y,e)=>{let f=0;for(const S of c)D(y.t,S)&&(f+=B.heading);f>m&&(m=f,u=e)}),l+=m,l>0&&t.push({slug:i.slug,title:i.title,chain:i.chain,heading:u==null?null:i.heads[u].text,score:l,order:i.order})}return t.sort((i,l)=>l.score-i.score||i.order-l.order),t.slice(0,n).map(({order:i,...l})=>l)}function In(d){const a=new Map;for(const o of d)for(const n of o.keys||[])a.has(n)||a.set(n,o.slug);return a}function Rn(d,a){const o=String(d||"");if(!o)return null;if(a.has(o))return{key:o,slug:a.get(o),fallback:!1};const n=o.split("/");for(;n.length>1;){n.pop();const h=n.join("/");if(a.has(h))return{key:o,slug:a.get(h),fallback:!0}}return null}const Mn=["start","shell-frame","shell-account","shell-help","shell-feedback","shell-whatsnew","shell-notify","shell-users","shell-users-lists","shell-apps","shell-claude","shell-assistant","home","tracker","tracker-invoicing","tracker-invoicing-stock","tracker-invoicing-ontrack","tracker-job","tracker-add-job","tracker-import-jobs","tracker-import-estimate","tracker-conflict","tracker-labour","tracker-statuses","tracker-budget","tracker-monthly","tracker-financials","tracker-financials-import","tracker-financials-settings","estimator","estimator-editor","estimator-library","estimator-handovers","estimator-settings","estimator-settings-types","crm","crm-pipeline","crm-pivot","crm-deal","crm-drive","crm-contacts","crm-activities","crm-settings","automations","automations-approvals","automations-chat"],Ln={pages:Mn},Pn={claim:"invoice",claims:"invoice",invoice:"claim",invoices:"claim",invoicing:"claim",rate:"labour rate",overhead:"on track",stale:"re-price",reprice:"re-price, stale",kit:"assembly",kits:"assembly",assembly:"kit",deal:"opportunity",deals:"opportunity",opportunity:"deal",opportunities:"deal",pl:"profit loss, financials",profit:"financials",loss:"financials",xero:"financials import, import a month",ontrack:"on track",breakeven:"on track",hours:"labour",timesheet:"labour hours, ascora",ascora:"labour",lists:"lists, job types",jobtype:"job type, lists",status:"statuses",statuses:"status",estimate:"estimator",quote:"estimator, estimate",price:"estimator, re-price",contact:"contacts",client:"company, contacts",customer:"company, contacts",approve:"approvals",workflow:"automations",rule:"automations",bell:"notifications",alert:"notifications",bug:"feedback",request:"feedback",login:"signing in, getting started",signin:"signing in, getting started",password:"signing in, getting started",access:"users, views",permission:"users, views",role:"users",invite:"users",claude:"connected apps, claude",stock:"stock materials",materials:"stock",wizard:"adding a job",csv:"import, export",budget:"budget, opex",opex:"budget"},Bn={map:Pn},Dn=Object.assign({"./pages/automations-approvals.md":we,"./pages/automations-chat.md":fe,"./pages/automations.md":be,"./pages/crm-activities.md":ve,"./pages/crm-contacts.md":ke,"./pages/crm-deal.md":Te,"./pages/crm-drive.md":Ae,"./pages/crm-pipeline.md":je,"./pages/crm-pivot.md":Se,"./pages/crm-settings.md":Ce,"./pages/crm.md":Ee,"./pages/estimator-editor.md":Oe,"./pages/estimator-handovers.md":xe,"./pages/estimator-library.md":_e,"./pages/estimator-settings-types.md":Ie,"./pages/estimator-settings.md":Re,"./pages/estimator.md":Me,"./pages/home.md":Le,"./pages/shell-account.md":Pe,"./pages/shell-apps.md":Be,"./pages/shell-assistant.md":De,"./pages/shell-claude.md":We,"./pages/shell-feedback.md":Fe,"./pages/shell-frame.md":Ne,"./pages/shell-help.md":qe,"./pages/shell-notify.md":Ue,"./pages/shell-users-lists.md":Ge,"./pages/shell-users.md":Ye,"./pages/shell-whatsnew.md":He,"./pages/start.md":$e,"./pages/tracker-add-job.md":Je,"./pages/tracker-budget.md":Xe,"./pages/tracker-conflict.md":ze,"./pages/tracker-financials-import.md":Ve,"./pages/tracker-financials-settings.md":Qe,"./pages/tracker-financials.md":Ke,"./pages/tracker-import-estimate.md":Ze,"./pages/tracker-import-jobs.md":en,"./pages/tracker-invoicing-ontrack.md":nn,"./pages/tracker-invoicing-stock.md":tn,"./pages/tracker-invoicing.md":an,"./pages/tracker-job.md":sn,"./pages/tracker-labour.md":on,"./pages/tracker-monthly.md":rn,"./pages/tracker-statuses.md":hn,"./pages/tracker.md":ln}),U="shell",Wn=2;let L=null;function Fn(){if(L)return L;const d=Date.now(),a=new Map;for(const[h,c]of Object.entries(Dn)){const t=h.replace(/^.*\/([^/]+)\.md$/,"$1");try{const i=gn(c,t),l=bn(i.body,t,i.bodyLine);a.set(t,{slug:t,...i.meta,blocks:l,headings:vn(l),body:kn(l)})}catch(i){console.warn(`help: ${i&&i.message?i.message:"a page did not parse"}`)}}const o=(Ln.pages||[]).filter(h=>a.has(h));for(const h of[...a.keys()].sort())o.includes(h)||o.push(h);const n=o.map(h=>a.get(h));return L={pages:n,bySlug:a,byKey:In(n),index:En(n),buildMs:0},L.buildMs=Date.now()-d,L}const de=new Set;let k=null;const Nn={id:"help",kind:"dialog",open(d,a){if(k)return k.show(a||{}),k.api;const o=d,n=Fn(),h=document,c=window.SBA.viewkit.el,t=(s,r)=>c(s,r),i=s=>h.createTextNode(String(s)),l=(s,r,p)=>{const g=t(s,r);return g.textContent=String(p),g},u=(s,r,p)=>{const g=l("button",r,s);return g.type="button",g.addEventListener("click",p),g},m=Array.isArray(o.tools)?o.tools.slice():[],y=o.member||null,e={handle:null,mode:"centre",slug:null,key:null,fallback:!1,unresolved:null,notice:!1,back:[]},f=()=>k===e&&o.live();function S(s){if(s.tool!==U&&!m.includes(s.tool))return!1;const r=y&&Array.isArray(y.views)?y.views:[];return(s.views||[]).every(p=>p==="admin"?!!y&&y.role==="admin":p==="group-admin"?!!y&&y.role==="admin"&&y.scope==="group":r.includes(p))}const C=t("div","hp-root"),b=t("div","hp-top"),H=u("Back","btn hp-back",()=>ge()),v=t("input","hp-search");v.type="search",v.placeholder="Search help",v.ariaLabel="Search help",v.autocomplete="off",v.maxLength=me;const W=u("x","btn hp-close",()=>M());W.ariaLabel="Close help",W.title="Close help",b.append(H,v,W);const A=t("div","hp-results");A.hidden=!0,A.role="listbox";const $=t("div","hp-crumb"),O=t("div","hp-body"),J=t("div","hp-foot"),X=u("All help","btn hp-all",()=>{P(),_(null)}),z=u("Copy link","btn hp-copylink",()=>ye()),V=u("Send feedback","btn hp-feedback",()=>Q()),F=t("span","hp-updated"),T=t("input","hp-copybox");T.readOnly=!0,T.hidden=!0,T.ariaLabel="The link to this page",J.append(X,z,V,F),o.env&&o.env.demo&&(V.hidden=!0),C.append(b,A,$,O,J,T);function M(){e.handle&&e.handle.close()}function Q(){M();try{o.feedback()}catch{}}function P(){e.back.push(e.mode==="page"?{mode:"page",slug:e.slug,notice:e.notice}:{mode:"centre",unresolved:e.unresolved})}function ge(){const s=e.back.pop();s&&(s.mode==="page"?x(s.slug,s.notice):_(s.unresolved))}function K(){H.hidden=e.back.length===0;const s=e.mode==="page";z.hidden=!s,F.hidden=!s,X.hidden=!s,T.hidden=!0,C.dataset.mode=e.mode,C.dataset.slug=s?e.slug:""}function Z(s){const r=String(s||"").split(",").map(p=>p.trim()).filter(Boolean);$.replaceChildren(...r.map((p,g)=>l("span",g===r.length-1?"hp-crumb-seg hp-crumb-last":"hp-crumb-seg",p)))}function x(s,r,p){const g=n.bySlug.get(s);if(!g){_(s);return}e.mode="page",e.slug=s,e.notice=!!r&&!S(g),Z(g.chain);const R=[];if(e.notice&&R.push(l("p","hp-notice",`You do not have this tool. Ask ${g.ask}.`)),R.push(...Tn(g.blocks,{el:t,text:i,onHelp:w=>{P(),x(w,!0)},onScreen:(w,j)=>{M(),o.nav.go(w,j)}})),O.replaceChildren(...R),F.textContent=`Updated in ${g.reviewed}`,K(),O.scrollTop=0,p){const w=[...O.querySelectorAll("h3, h4, h5")].find(j=>j.textContent===p);w&&typeof w.scrollIntoView=="function"&&w.scrollIntoView({block:"start"})}}function ee(s){const r=t("ul","hp-list");for(const p of s){const g=t("li");g.append(u(p.title,"hp-link hp-page",()=>{P(),x(p.slug,!0)})),g.lastChild.dataset.slug=p.slug,r.append(g)}return r}function ne(s){const r=n.pages.filter(g=>g.tool===s);if(!r.length)return null;const p=t("section","hp-tool");return p.dataset.tool=s,p.append(l("h4","hp-tool-h",String(r[0].chain).split(",")[0].trim()),ee(r)),p}function _(s){e.mode="centre",e.slug=null,e.notice=!1,e.unresolved=s||null,Z("All help");const r=[];if(s){const w=t("div","hp-missing");w.append(l("p","","No help page for this screen yet."),l("small","hp-key",String(s))),r.push(w)}const p=t("section","hp-group hp-mine");p.append(l("h3","","Your tools"));for(const w of m){const j=ne(w);j&&p.append(j)}r.push(p);const g=[];for(const w of n.pages)w.tool!==U&&!m.includes(w.tool)&&!g.includes(w.tool)&&g.push(w.tool);if(g.length){const w=t("details","hp-group hp-others");w.append(l("summary","","Other tools"),l("p","hp-muted","Pages for tools you do not have"));for(const j of g){const ie=ne(j);ie&&w.append(ie)}r.push(w)}const R=n.pages.filter(w=>w.tool===U);if(R.length){const w=t("section","hp-group hp-platform");w.append(l("h3","","The platform"),ee(R)),r.push(w)}O.replaceChildren(...r),K(),O.scrollTop=0}let I=[];function te(){const s=v.value;if(s.trim().length<Wn){I=[],A.hidden=!0,A.replaceChildren();return}if(I=_n(n.index,s,Bn.map||{}),I.length)A.replaceChildren(...I.map(r=>{const p=t("button","hp-result");return p.type="button",p.role="option",p.dataset.slug=r.slug,p.append(l("span","hp-result-t",r.title),l("span","hp-result-c",r.heading?`${r.chain}: ${r.heading}`:r.chain)),p.addEventListener("click",()=>ae(r)),p}));else{const r=t("p","hp-none");r.append(i(`Nothing found for ${s.trim()}: try another word`+(o.env&&o.env.demo?".":", or "))),o.env&&o.env.demo||r.append(u("send feedback","hp-link",()=>Q())),A.replaceChildren(r)}A.hidden=!1}function N(){v.value="",te()}function ae(s){N(),P(),x(s.slug,!0,s.heading)}v.addEventListener("input",te),v.addEventListener("keydown",s=>{s.key==="Enter"&&I.length&&(s.preventDefault(),ae(I[0]))});function ye(){if(e.mode!=="page")return;const s=location.origin+location.pathname+"?help="+e.slug,r=()=>{if(f()){T.value=s,T.hidden=!1;try{T.focus(),T.select()}catch{}}};let p=null;try{p=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(s):null}catch{p=null}if(!p){r();return}p.then(()=>{f()&&o.toast&&o.toast.show("Link copied.",!0)},r)}function q(s){if(e.back=[],e.key=s.key||null,e.fallback=!1,e.unresolved=null,s.slug!=null){const r=String(s.slug);pe.test(r)&&n.bySlug.has(r)?x(r,!0):_(r||"?")}else if(s.key){const r=Rn(s.key,n.byKey);r?(e.fallback=r.fallback,r.fallback&&!de.has(r.key)&&(de.add(r.key),console.warn(`help: fallback ${r.key} to ${r.slug}`)),x(r.slug,!1)):_(s.key)}else _(null);if(N(),e.handle)try{v.focus()}catch{}}const se=Object.freeze({close:M,isOpen:()=>k===e,show:s=>{k===e&&q(s||{})},state:()=>({open:k===e,mode:e.mode,key:e.key,slug:e.slug,fallback:e.fallback,unresolved:e.unresolved,notice:e.notice,back:e.back.length,pages:n.pages.length,buildMs:n.buildMs})});e.show=q,e.api=se,k=e;let oe=()=>{};try{q(a||{}),e.handle=o.modal.open({title:"Help",size:"lg",content:C,backdropClose:!0,canClose:()=>v.value?(N(),!1):!0,onClose:()=>{k===e&&(k=null);try{oe()}catch{}if(typeof o.closed=="function")try{o.closed()}catch{}}})}catch(s){throw k===e&&(k=null),s}try{const s=o.onLeave(()=>M());typeof s=="function"&&(oe=s)}catch{}return se}};export{Nn as default};
+`),h=[];let c=null,t=null,i=null;const d=()=>{c=null,t=null,i=null};for(let p=0;p<n.length;p++){const m=n[p],y=s+p,e=b=>{throw new pe(`page ${a}: line ${y}: ${b}`)},f=b=>Cn(b,e);if(!m.trim()){d();continue}if(/[ \t]+$/.test(m)&&e("trailing spaces"),/\t/.test(m)&&e("a tab character"),/^ /.test(m)){i||e("an indented line outside a list (code blocks and nesting are outside the subset)");const b=m.replace(/^ {2}/,"");/^ /.test(b)&&e("a line indented by more than two spaces (nesting is outside the subset)"),(de.test(b)||le.test(b)||/^[*+] /.test(b))&&e("a nested list (one level only)"),i.src+=" "+b,i.inl=f(i.src);continue}if(/^#{4,}/.test(m)&&e("a heading deeper than ### is outside the subset"),/^#/.test(m)){const b=Sn.exec(m);b||e('a heading is "#", "##" or "###", a space, then words'),d(),h.push({t:"h",level:b[1].length,inl:f(b[2]),line:y});continue}/^\|/.test(m)&&e("a table is outside the subset"),/^>/.test(m)&&e("a block quote is outside the subset"),/^(?:-{3,}|\*{3,}|_{3,})$/.test(m)&&e("a horizontal rule is outside the subset"),/^[*+] /.test(m)&&e('a list item starts with "- " (or "1. "), never * or +');const j=de.exec(m),P=le.exec(m);if(j||P){const b=j?"ul":"ol";c=null,(!t||t.t!==b)&&(t={t:b,items:[],line:y},h.push(t)),i={src:(j||P)[1],inl:null},i.inl=f(i.src),t.items.push(i);continue}if(t&&e("a paragraph line straight after a list item: indent it by two spaces, or leave a blank line"),c){c.src+=" "+m,c.inl=f(c.src);continue}c={t:"p",src:m,inl:f(m),line:y},h.push(c)}return h.map(p=>p.t==="h"?p:p.t==="p"?{t:"p",inl:p.inl,line:p.line}:{t:p.t,items:p.items.map(m=>m.inl),line:p.line})}function Y(l,a=!1){return l.map(s=>a&&s.t==="help"?`${s.v} [${s.slug}]`:s.v).join("")}function xn(l){return l.filter(a=>a.t==="h").map(a=>({level:a.level,text:Y(a.inl)}))}function On(l,a=!1){const s=[];for(const n of l)if(n.t==="h"||n.t==="p")s.push(Y(n.inl,a));else for(const h of n.items)s.push("- "+Y(h,a));return s.join(`
+`)}function Mn(l,a){const s=(h,c)=>{for(const t of c){if(t.t==="text"){h.append(a.text?a.text(t.v):t.v);continue}if(t.t==="b"){const d=a.el("strong");d.textContent=t.v,h.append(d);continue}const i=a.el("button","hp-link");i.type="button",i.textContent=t.v,t.t==="help"?(i.dataset.help=t.slug,i.addEventListener("click",()=>a.onHelp(t.slug,t.v))):(i.dataset.screen=t.tool+(t.path.length?"/"+t.path.join("/"):""),i.addEventListener("click",()=>a.onScreen(t.tool,t.path,t.v))),h.append(i)}},n=[];for(const h of l){if(h.t==="h"){const t=a.el("h"+(h.level+2),"hp-h"+h.level);s(t,h.inl),n.push(t);continue}if(h.t==="p"){const t=a.el("p");s(t,h.inl),n.push(t);continue}const c=a.el(h.t);for(const t of h.items){const i=a.el("li");s(i,t),c.append(i)}n.push(c)}return n}const W=Object.freeze({title:8,chain:6,heading:4,body:1}),In=3,Rn=8,_n=10,we=120;function Pn(l){return String(l||"").toLowerCase().replace(/([a-z0-9])[-&](?=[a-z0-9])/g,"$1")}function C(l){return Pn(l).match(/[a-z0-9]+/g)||[]}function Ln(l){return l.map((a,s)=>({slug:a.slug,title:a.title,chain:a.chain,order:s,title_t:new Set(C(a.title)),chain_t:new Set([...C(a.chain),...(a.keys||[]).flatMap(n=>C(String(n).replace(/[/-]/g," ")))]),heads:(a.headings||[]).map(n=>({text:n.text,t:new Set(C(n.text))})),body_t:new Set(C(a.body))}))}function Wn(l,a){const s=[{words:[l],prefix:l.length>=In}],n=Object.prototype.hasOwnProperty.call(a||{},l)?String(a[l]):"";for(const h of n.split(",")){const c=C(h);c.length&&!(c.length===1&&c[0]===l)&&s.push({words:c,prefix:!1})}return s}const Dn=(l,a,s)=>{if(l.has(a))return!0;if(s){for(const n of l)if(n.startsWith(a))return!0}return!1};function D(l,a){return a.some(s=>s.words.every(n=>Dn(l,n,s.prefix)))}function Nn(l,a,s,n=Rn){const h=[...new Set(C(String(a||"").slice(0,we)))].slice(0,_n);if(!h.length)return[];const c=h.map(i=>Wn(i,s)),t=[];for(const i of l){let d=0;for(const y of c)D(i.title_t,y)&&(d+=W.title),D(i.chain_t,y)&&(d+=W.chain),D(i.body_t,y)&&(d+=W.body);let p=null,m=0;i.heads.forEach((y,e)=>{let f=0;for(const j of c)D(y.t,j)&&(f+=W.heading);f>m&&(m=f,p=e)}),d+=m,d>0&&t.push({slug:i.slug,title:i.title,chain:i.chain,heading:p==null?null:i.heads[p].text,score:d,order:i.order})}return t.sort((i,d)=>d.score-i.score||i.order-d.order),t.slice(0,n).map(({order:i,...d})=>d)}function Bn(l){const a=new Map;for(const s of l)for(const n of s.keys||[])a.has(n)||a.set(n,s.slug);return a}function Fn(l,a){const s=String(l||"");if(!s)return null;if(a.has(s))return{key:s,slug:a.get(s),fallback:!1};const n=s.split("/");for(;n.length>1;){n.pop();const h=n.join("/");if(a.has(h))return{key:s,slug:a.get(h),fallback:!0}}return null}const qn=["start","shell-frame","shell-account","shell-help","shell-feedback","shell-whatsnew","shell-notify","shell-users","shell-users-lists","shell-apps","shell-claude","shell-assistant","home","tracker","tracker-invoicing","tracker-invoicing-stock","tracker-invoicing-ontrack","tracker-job","tracker-add-job","tracker-import-jobs","tracker-import-estimate","tracker-conflict","tracker-labour","tracker-statuses","tracker-budget","tracker-monthly","tracker-financials","tracker-financials-import","tracker-financials-settings","estimator","estimator-editor","estimator-library","estimator-handovers","estimator-settings","estimator-settings-types","estimator-settings-connections","crm","crm-pipeline","crm-pivot","crm-deal","crm-drive","crm-contacts","crm-activities","crm-metrics","crm-links","crm-settings","automations","automations-approvals","automations-chat","reports","reports-graph","settings-permissions","settings-data"],Un={pages:qn},Yn={claim:"invoice",claims:"invoice",invoice:"claim",invoices:"claim",invoicing:"claim",rate:"labour rate",overhead:"on track",stale:"re-price",reprice:"re-price, stale",kit:"assembly",kits:"assembly",assembly:"kit",deal:"opportunity",deals:"opportunity",opportunity:"deal",opportunities:"deal",pl:"profit loss, financials",profit:"financials",loss:"financials",xero:"financials import, import a month",ontrack:"on track",breakeven:"on track",hours:"labour",timesheet:"labour hours, ascora",ascora:"labour",lists:"lists, job types",jobtype:"job type, lists",status:"statuses",statuses:"status",estimate:"estimator",quote:"estimator, estimate",price:"estimator, re-price",contact:"contacts",client:"company, contacts",customer:"company, contacts",approve:"approvals",workflow:"automations",rule:"automations",bell:"notifications",alert:"notifications",bug:"feedback",request:"feedback",login:"signing in, getting started",signin:"signing in, getting started",password:"signing in, getting started",access:"users, views",permission:"users, views",role:"users",invite:"users",claude:"connected apps, claude",stock:"stock materials",materials:"stock",wizard:"adding a job",csv:"import, export",budget:"budget, opex",opex:"budget"},Hn={map:Yn},Gn=Object.assign({"./pages/automations-approvals.md":fe,"./pages/automations-chat.md":be,"./pages/automations.md":ve,"./pages/crm-activities.md":ke,"./pages/crm-contacts.md":Ae,"./pages/crm-deal.md":je,"./pages/crm-drive.md":Te,"./pages/crm-links.md":Se,"./pages/crm-metrics.md":Ce,"./pages/crm-pipeline.md":Ee,"./pages/crm-pivot.md":xe,"./pages/crm-settings.md":Oe,"./pages/crm.md":Me,"./pages/estimator-editor.md":Ie,"./pages/estimator-handovers.md":Re,"./pages/estimator-library.md":_e,"./pages/estimator-settings-connections.md":Pe,"./pages/estimator-settings-types.md":Le,"./pages/estimator-settings.md":We,"./pages/estimator.md":De,"./pages/home.md":Ne,"./pages/reports-graph.md":Be,"./pages/reports.md":Fe,"./pages/settings-data.md":qe,"./pages/settings-permissions.md":Ue,"./pages/shell-account.md":Ye,"./pages/shell-apps.md":He,"./pages/shell-assistant.md":Ge,"./pages/shell-claude.md":Je,"./pages/shell-feedback.md":$e,"./pages/shell-frame.md":ze,"./pages/shell-help.md":Xe,"./pages/shell-notify.md":Ve,"./pages/shell-users-lists.md":Qe,"./pages/shell-users.md":Ke,"./pages/shell-whatsnew.md":Ze,"./pages/start.md":en,"./pages/tracker-add-job.md":nn,"./pages/tracker-budget.md":tn,"./pages/tracker-conflict.md":an,"./pages/tracker-financials-import.md":on,"./pages/tracker-financials-settings.md":sn,"./pages/tracker-financials.md":rn,"./pages/tracker-import-estimate.md":hn,"./pages/tracker-import-jobs.md":dn,"./pages/tracker-invoicing-ontrack.md":ln,"./pages/tracker-invoicing-stock.md":cn,"./pages/tracker-invoicing.md":un,"./pages/tracker-job.md":pn,"./pages/tracker-labour.md":mn,"./pages/tracker-monthly.md":wn,"./pages/tracker-statuses.md":yn,"./pages/tracker.md":gn}),U="shell",Jn=2;let _=null;function $n(){if(_)return _;const l=Date.now(),a=new Map;for(const[h,c]of Object.entries(Gn)){const t=h.replace(/^.*\/([^/]+)\.md$/,"$1");try{const i=jn(c,t),d=En(i.body,t,i.bodyLine);a.set(t,{slug:t,...i.meta,blocks:d,headings:xn(d),body:On(d)})}catch(i){console.warn(`help: ${i&&i.message?i.message:"a page did not parse"}`)}}const s=(Un.pages||[]).filter(h=>a.has(h));for(const h of[...a.keys()].sort())s.includes(h)||s.push(h);const n=s.map(h=>a.get(h));return _={pages:n,bySlug:a,byKey:Bn(n),index:Ln(n),buildMs:0},_.buildMs=Date.now()-l,_}const ce=new Set;let k=null;const zn={id:"help",kind:"dialog",open(l,a){if(k)return k.show(a||{}),k.api;const s=l,n=$n(),h=document,c=window.SBA.viewkit.el,t=(o,r)=>c(o,r),i=o=>h.createTextNode(String(o)),d=(o,r,u)=>{const w=t(o,r);return w.textContent=String(u),w},p=(o,r,u)=>{const w=d("button",r,o);return w.type="button",w.addEventListener("click",u),w},m=Array.isArray(s.tools)?s.tools.slice():[],y=s.member||null,e={handle:null,mode:"centre",slug:null,key:null,fallback:!1,unresolved:null,notice:!1,back:[]},f=()=>k===e&&s.live(),j=(o,r)=>{const u=typeof s.can=="function"?s.can(o):null;return u===!0||u===!1?u:r};function P(o){if(o.tool!==U&&!m.includes(o.tool))return!1;const r=y&&Array.isArray(y.views)?y.views:[];return(o.views||[]).every(u=>u==="admin"?j("lists.write",!!y&&y.role==="admin"):u==="group-admin"?j("users.write",!!y&&y.role==="admin"&&y.scope==="group"):r.includes(u))}const b=t("div","hp-root"),G=t("div","hp-top"),J=p("Back","btn hp-back",()=>ye()),v=t("input","hp-search");v.type="search",v.placeholder="Search help",v.ariaLabel="Search help",v.autocomplete="off",v.maxLength=we;const N=p("x","btn hp-close",()=>R());N.ariaLabel="Close help",N.title="Close help",G.append(J,v,N);const T=t("div","hp-results");T.hidden=!0,T.role="listbox";const $=t("div","hp-crumb"),E=t("div","hp-body"),z=t("div","hp-foot"),X=p("All help","btn hp-all",()=>{L(),O(null)}),V=p("Copy link","btn hp-copylink",()=>ge()),Q=p("Send feedback","btn hp-feedback",()=>K()),B=t("span","hp-updated"),A=t("input","hp-copybox");A.readOnly=!0,A.hidden=!0,A.ariaLabel="The link to this page",z.append(X,V,Q,B),s.env&&s.env.demo&&(Q.hidden=!0),b.append(G,T,$,E,z,A);function R(){e.handle&&e.handle.close()}function K(){R();try{s.feedback()}catch{}}function L(){e.back.push(e.mode==="page"?{mode:"page",slug:e.slug,notice:e.notice}:{mode:"centre",unresolved:e.unresolved})}function ye(){const o=e.back.pop();o&&(o.mode==="page"?x(o.slug,o.notice):O(o.unresolved))}function Z(){J.hidden=e.back.length===0;const o=e.mode==="page";V.hidden=!o,B.hidden=!o,X.hidden=!o,A.hidden=!0,b.dataset.mode=e.mode,b.dataset.slug=o?e.slug:""}function ee(o){const r=String(o||"").split(",").map(u=>u.trim()).filter(Boolean);$.replaceChildren(...r.map((u,w)=>d("span",w===r.length-1?"hp-crumb-seg hp-crumb-last":"hp-crumb-seg",u)))}function x(o,r,u){const w=n.bySlug.get(o);if(!w){O(o);return}e.mode="page",e.slug=o,e.notice=!!r&&!P(w),ee(w.chain);const I=[];if(e.notice&&I.push(d("p","hp-notice",`You do not have this tool. Ask ${w.ask}.`)),I.push(...Mn(w.blocks,{el:t,text:i,onHelp:g=>{L(),x(g,!0)},onScreen:(g,S)=>{R(),s.nav.go(g,S)}})),E.replaceChildren(...I),B.textContent=`Updated in ${w.reviewed}`,Z(),E.scrollTop=0,u){const g=[...E.querySelectorAll("h3, h4, h5")].find(S=>S.textContent===u);g&&typeof g.scrollIntoView=="function"&&g.scrollIntoView({block:"start"})}}function ne(o){const r=t("ul","hp-list");for(const u of o){const w=t("li");w.append(p(u.title,"hp-link hp-page",()=>{L(),x(u.slug,!0)})),w.lastChild.dataset.slug=u.slug,r.append(w)}return r}function te(o){const r=n.pages.filter(w=>w.tool===o);if(!r.length)return null;const u=t("section","hp-tool");return u.dataset.tool=o,u.append(d("h4","hp-tool-h",String(r[0].chain).split(",")[0].trim()),ne(r)),u}function O(o){e.mode="centre",e.slug=null,e.notice=!1,e.unresolved=o||null,ee("All help");const r=[];if(o){const g=t("div","hp-missing");g.append(d("p","","No help page for this screen yet."),d("small","hp-key",String(o))),r.push(g)}const u=t("section","hp-group hp-mine");u.append(d("h3","","Your tools"));for(const g of m){const S=te(g);S&&u.append(S)}r.push(u);const w=[];for(const g of n.pages)g.tool!==U&&!m.includes(g.tool)&&!w.includes(g.tool)&&w.push(g.tool);if(w.length){const g=t("details","hp-group hp-others");g.append(d("summary","","Other tools"),d("p","hp-muted","Pages for tools you do not have"));for(const S of w){const re=te(S);re&&g.append(re)}r.push(g)}const I=n.pages.filter(g=>g.tool===U);if(I.length){const g=t("section","hp-group hp-platform");g.append(d("h3","","The platform"),ne(I)),r.push(g)}E.replaceChildren(...r),Z(),E.scrollTop=0}let M=[];function ae(){const o=v.value;if(o.trim().length<Jn){M=[],T.hidden=!0,T.replaceChildren();return}if(M=Nn(n.index,o,Hn.map||{}),M.length)T.replaceChildren(...M.map(r=>{const u=t("button","hp-result");return u.type="button",u.role="option",u.dataset.slug=r.slug,u.append(d("span","hp-result-t",r.title),d("span","hp-result-c",r.heading?`${r.chain}: ${r.heading}`:r.chain)),u.addEventListener("click",()=>oe(r)),u}));else{const r=t("p","hp-none");r.append(i(`Nothing found for ${o.trim()}: try another word`+(s.env&&s.env.demo?".":", or "))),s.env&&s.env.demo||r.append(p("send feedback","hp-link",()=>K())),T.replaceChildren(r)}T.hidden=!1}function F(){v.value="",ae()}function oe(o){F(),L(),x(o.slug,!0,o.heading)}v.addEventListener("input",ae),v.addEventListener("keydown",o=>{o.key==="Enter"&&M.length&&(o.preventDefault(),oe(M[0]))});function ge(){if(e.mode!=="page")return;const o=location.origin+location.pathname+"?help="+e.slug,r=()=>{if(f()){A.value=o,A.hidden=!1;try{A.focus(),A.select()}catch{}}};let u=null;try{u=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(o):null}catch{u=null}if(!u){r();return}u.then(()=>{f()&&s.toast&&s.toast.show("Link copied.",!0)},r)}function q(o){if(e.back=[],e.key=o.key||null,e.fallback=!1,e.unresolved=null,o.slug!=null){const r=String(o.slug);me.test(r)&&n.bySlug.has(r)?x(r,!0):O(r||"?")}else if(o.key){const r=Fn(o.key,n.byKey);r?(e.fallback=r.fallback,r.fallback&&!ce.has(r.key)&&(ce.add(r.key),console.warn(`help: fallback ${r.key} to ${r.slug}`)),x(r.slug,!1)):O(o.key)}else O(null);if(F(),e.handle)try{v.focus()}catch{}}const se=Object.freeze({close:R,isOpen:()=>k===e,show:o=>{k===e&&q(o||{})},state:()=>({open:k===e,mode:e.mode,key:e.key,slug:e.slug,fallback:e.fallback,unresolved:e.unresolved,notice:e.notice,back:e.back.length,pages:n.pages.length,buildMs:n.buildMs})});e.show=q,e.api=se,k=e;let ie=()=>{};try{q(a||{}),e.handle=s.modal.open({title:"Help",size:"lg",content:b,backdropClose:!0,canClose:()=>v.value?(F(),!1):!0,onClose:()=>{k===e&&(k=null);try{ie()}catch{}if(typeof s.closed=="function")try{s.closed()}catch{}}})}catch(o){throw k===e&&(k=null),o}try{const o=s.onLeave(()=>R());typeof o=="function"&&(ie=o)}catch{}return se}};export{zn as default};
