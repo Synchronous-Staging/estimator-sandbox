@@ -1,8 +1,8 @@
 {
  "version": "v3.86.1",
  "env": "sandbox",
- "built_at": "2026-12-20T06:48:14.379Z",
- "closure_sha256": "80c1542e1a20236ea248b68ff41b116f4d83aac7b7fd9add9b903a06863e6487",
+ "built_at": "2026-12-20T08:07:41.427Z",
+ "closure_sha256": "f854691743c3c73bfe710d09552431e657a3df63aaadb7686bcc492c369e963a",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -16,7 +16,7 @@
   },
   "index.html": {
    "bytes": 344331,
-   "sha256": "dc8b88cbf173bb7830692a8e49f08b17a3faffab8cda8a5edf4b5a22ec176eba"
+   "sha256": "d6ce44037c28ef97fa66d075174089fba2210332e7806b9c01913f22dc1104f4"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
@@ -106,13 +106,13 @@
    "bytes": 105886,
    "sha256": "c8c59f105ad0a6f0d9a01e74383125a659165dec36893c4cb56009083f439d15"
   },
-  "modules/tasks-CkU_za2I.css": {
-   "bytes": 26296,
-   "sha256": "1add0d65a1784cd481ef393d32071794dfac8a5ea8ab82dde00c5b6128c895c4"
+  "modules/tasks-D2HuE-c4.css": {
+   "bytes": 26327,
+   "sha256": "b245e5e648bdb241b537d6f4d32f37eac4c8d6405ffef802d58734c27d67b410"
   },
-  "modules/tasks-DzbM5ZM7.js": {
-   "bytes": 147261,
-   "sha256": "f80c89b252deb5255675f564ab9df0fa89d28247524def2b9822ed93b4da55e3"
+  "modules/tasks-DXgc9cGB.js": {
+   "bytes": 148767,
+   "sha256": "df1d3a16c3331f2f5a6c02457857ed0badfeed283985169de322af1e11f2c6ba"
   },
   "modules/tasks-calendar-DGMIJDci.js": {
    "bytes": 20598,
@@ -146,9 +146,9 @@
    "bytes": 19820,
    "sha256": "48cdb2c446889694921a450f408a19aa9efe6aa48fa0951239dbdc182bbbeaa8"
   },
-  "modules/tasks-import-BJUqoBvS.js": {
-   "bytes": 19170,
-   "sha256": "8d8451eb5a9620a70b729be9f449d3b08a919f966d5eb2170e4850bbb2d39494"
+  "modules/tasks-import-C4NmUpRq.js": {
+   "bytes": 19182,
+   "sha256": "a7ee34da23616b819e6eb02085f2c5c8e5f03dc8f53db75db984715384e83451"
   },
   "modules/tasks-import-gHrvj5vi.css": {
    "bytes": 3426,
@@ -375,9 +375,9 @@
     "js": 158000
    },
    "capability": "tasks",
-   "css": "modules/tasks-CkU_za2I.css",
+   "css": "modules/tasks-D2HuE-c4.css",
    "id": "tasks",
-   "js": "modules/tasks-DzbM5ZM7.js",
+   "js": "modules/tasks-DXgc9cGB.js",
    "title": "Tasks",
    "widgets": true
   },
@@ -437,7 +437,7 @@
    "capability": "tasks",
    "css": "modules/tasks-import-gHrvj5vi.css",
    "id": "tasks-import",
-   "js": "modules/tasks-import-BJUqoBvS.js",
+   "js": "modules/tasks-import-C4NmUpRq.js",
    "kind": "dialog",
    "title": "Import tasks from a CSV file"
   },
