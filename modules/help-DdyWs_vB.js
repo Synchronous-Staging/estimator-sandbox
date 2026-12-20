@@ -199,7 +199,8 @@ sources:
 An automation does a routine job for you when something happens: a deal moves stage, a date passes, someone is
 mentioned, a claim on the invoicing schedule becomes Ready to invoice. Each one starts with a trigger (When), then runs its blocks in order: conditions (If), branches (If / else),
 delays (Wait), approvals (Approve) and actions (Do). Nothing reaches a client without a person: an approved email opens
-in your own Gmail, ready for you to send.
+in your own Gmail, ready for you to send. The Tasks action **Propose a project from a template** asks for a project;
+the opportunity's Project card shows the proposal for a person to approve.
 
 ## The Drive automation card
 
@@ -479,6 +480,14 @@ The tag **Strategic bid** marks a tender that is a deliberate long shot against 
 that follows. Tag such a deal so the Conversion card on the Home can show the win rate with and without these bids;
 anyone who can edit the deal can add or remove it, and each change is on the timeline.
 
+## The Project card
+
+A member with Tasks sees a **Project** card listing the Tasks projects made for this opportunity that they can see. With
+none, it may show an automation's proposal to create the project from a named template: the opportunity's owner, its
+project manager or a Tasks approver can **Approve** it (a preview first, then **Create the project**) or **Dismiss** it
+with an optional note. With neither, on a Won opportunity, **Create a project** makes one from a template, again
+previewed first. Tasks decides each step and says why when it refuses.
+
 ## Project dates
 
 Under **Expected close**, the **Project dates** group holds four optional dates for the job itself:
@@ -627,7 +636,7 @@ into, and whether it sits under a site folder. The most specific rule wins.
 - [An opportunity](?help=crm-deal)
 - [CRM settings](?help=crm-settings)
 - [Automations](?help=automations)
-`,Se=`---
+`,Ce=`---
 keys:
   - crm/links
 title: Links to check
@@ -712,7 +721,7 @@ quote shows instead **Marked as having no Ascora quote**, with **Undo** for thos
 - [An opportunity](?help=crm-deal)
 - [Data](?help=settings-data)
 - [Permissions](?help=settings-permissions)
-`,Ce=`---
+`,Se=`---
 keys:
   - crm/metrics
 title: Metrics
@@ -1036,7 +1045,7 @@ labels and the shared Drive folder rules.
 - [An opportunity](?help=crm-deal)
 - [Companies and people](?help=crm-contacts)
 - [CRM settings](?help=crm-settings)
-`,Ie=`---
+`,_e=`---
 keys:
   - estimator/e
 title: The estimate editor
@@ -1139,7 +1148,7 @@ it between Claude's changes they can edit it, and Claude and your Take back are 
 - [The Estimates list](?help=estimator)
 - [Library, materials and labour norms](?help=estimator-library)
 - [A job from an estimate](?help=tracker-import-estimate)
-`,Re=`---
+`,Ie=`---
 keys:
   - estimator/handovers
 title: Hand-overs
@@ -1173,7 +1182,7 @@ that view.
 
 - [The estimate editor: Send to tracker](?help=estimator-editor)
 - [A job from an estimate](?help=tracker-import-estimate)
-`,_e=`---
+`,Re=`---
 keys:
   - estimator/library
   - estimator/materials
@@ -2018,7 +2027,7 @@ person's seats, so someone with no seat sees no reports until they are given one
 - [Getting around](?help=shell-frame)
 - [Users](?help=shell-users)
 - [Data](?help=settings-data)
-`,He=`---
+`,Ye=`---
 keys:
 title: Your account
 chain: The platform, Your account
@@ -2076,7 +2085,7 @@ If you sign out in another tab, or your sign-in expires, this tab stops and show
 
 - [Getting started](?help=start)
 - [Connected apps](?help=shell-apps)
-`,Ye=`---
+`,He=`---
 keys:
   - shell/apps
 title: Connected apps
@@ -2431,7 +2440,7 @@ minute. You can connect again at any time.
 - [Your account](?help=shell-account)
 - [Users: the Audit log](?help=shell-users)
 - [Data](?help=settings-data)
-`,$e=`---
+`,Ve=`---
 keys:
   - shell/feedback
 title: Feedback
@@ -2486,7 +2495,7 @@ just disappears.
 
 - [What's new](?help=shell-whatsnew)
 - [Using help](?help=shell-help)
-`,ze=`---
+`,$e=`---
 keys:
 title: Getting around
 chain: The platform, Getting around
@@ -2555,7 +2564,7 @@ The rest of the app keeps working in each case, and the **?** still opens help f
 - [Using help](?help=shell-help)
 - [Feedback](?help=shell-feedback)
 - [Asking the assistant](?help=shell-assistant)
-`,Xe=`---
+`,ze=`---
 keys:
 title: Using help
 chain: The platform, Using help
@@ -2618,7 +2627,7 @@ corrected page ships in the next release.
 - [Feedback](?help=shell-feedback)
 - [Getting started](?help=start)
 - [Asking the assistant](?help=shell-assistant)
-`,Ve=`---
+`,Xe=`---
 keys:
   - shell/notify
 title: Notifications
@@ -2944,6 +2953,244 @@ another person's name.
 - [Using help](?help=shell-help)
 `,nn=`---
 keys:
+  - tasks/project/calendar
+title: Calendar and days off
+chain: Tasks, a project, Calendar
+tool: tasks
+views:
+ask: a group admin
+reviewed: v3.86.1
+sources:
+  - src/modules/tasks-calendar/screens/view.js
+  - src/modules/tasks-calendar/screens/days-off.js
+  - src/modules/tasks-calendar/lib/grid.js
+  - src/modules/tasks-calendar/lib/moves-dialog.js
+---
+# Calendar and days off
+
+The **Calendar** tab shows a project's tasks and milestones on the day each is due; a task with only a start date sits
+on its start. Checklist items are not shown. Anyone who can see the project sees it; moving a date needs the right to
+change that task.
+
+## Month and week
+
+**Month** shows the weeks that touch the month, Monday first, and **Week** one week with taller days. **Today** and the
+two arrows move between periods, and the calendar keeps your place while you switch tabs. Weekends and days off are
+shaded and a day off shows its name. A month day shows three tasks; **+2 more** (or however many) lists the rest.
+
+A task shows a round tick, a milestone a green diamond, then the name and the champion's initials. A finished task is
+grey, a late one red, and a waiting one shows a lock. Click a task to open it. Click an empty day and choose
+**Add a task due** to go to the List tab and add it there.
+
+## Moving a task to another day
+
+Drag the task with a mouse or a pen. On a touch screen, or from the keyboard, open the task's **...** menu, choose
+**Change the due date**, pick the day and press **Change**. A task with a start and a due date keeps its length in
+working days. When nothing else has to move, the change is made at once. When tasks waiting on it would move too, the
+**Change the dates** window lists them first, as on [the timeline](?help=tasks-timeline).
+
+## Days off
+
+Any Tasks approver sees **Days off**. It lists the year's public holidays and company days off for the project's
+branch, with the branch each applies to. Under **Add a day off**, give a date, a label and this branch or every branch,
+then press **Add**; **Remove** takes one away. Other people see the days off but cannot change them.
+
+Adding a day off moves no task. To push waiting tasks past it, use **Reschedule all** on the Timeline tab.
+
+## Related
+
+- [A project's timeline](?help=tasks-timeline)
+- [Dashboard and key resources](?help=tasks-dashboard)
+- [A project](?help=tasks-project)
+`,tn=`---
+keys:
+title: Writing comments and descriptions
+chain: Tasks, a task, Comments
+tool: tasks
+views:
+ask: a group admin
+reviewed: v3.86.1
+sources:
+  - src/modules/tasks/screens/comments.js
+  - src/modules/tasks/lib/rich.js
+  - src/modules/tasks/data/store-mentions.js
+---
+# Writing comments and descriptions
+
+A task's comments and the descriptions of tasks and projects are written in the same editor. Type / for formatting
+and @ to name someone.
+
+## Formatting with /
+
+Type / to open the menu: Heading 1, 2 and 3, Text, Bulleted list, Numbered list, Checklist, Table, Separator, Quote,
+Code, Link, Mention a person, Date and Emoji. Keep typing to narrow the list and press Enter to pick one. Escape
+closes the menu and leaves the task open. Bold, italic and underline are on the toolbar, or Ctrl and B, I or U (Cmd on
+a Mac).
+
+## Mentioning someone
+
+Type @ and part of a name. The list offers only the people who can see the project. When you **Post** a comment, each
+person you named gets a bell with the task. Naming someone in a task's description sends them one bell, the first
+time they are named in it; naming them in a project's description sends none.
+
+## Links and files
+
+A link that starts with https:// opens in a new tab; any other address shows as plain text. Files cannot be attached
+or pasted here.
+
+## Changing a comment
+
+**Edit** and **Delete** show on the comments you may change. Delete asks first. A comment you are part way through is
+kept if the page redraws.
+
+## Related
+
+- [A project](?help=tasks-project)
+- [My work and All tasks](?help=tasks-my-work)
+- [Waiting on another task](?help=tasks-waiting)
+`,an=`---
+keys:
+  - tasks/project/dashboard
+title: Dashboard and key resources
+chain: Tasks, a project, Dashboard
+tool: tasks
+views:
+ask: a group admin
+reviewed: v3.86.1
+sources:
+  - src/modules/tasks-dashboard/screens/dashboard.js
+  - src/modules/tasks-dashboard/lib/charts.js
+  - src/modules/tasks-project-extras/screens/extras.js
+  - src/modules/tasks-project-extras/screens/links-dialog.js
+  - src/modules/tasks-project-extras/screens/activity.js
+---
+# Dashboard and key resources
+
+The **Dashboard** tab sums up a project at a glance for anyone who can see it. It counts the project's tasks and
+milestones; checklist items are not counted.
+
+## The four numbers
+
+**Completed**, **Incomplete**, **Overdue** and **Total**. A task is overdue when it is not done and its due date has
+passed; the figure turns red when there are any.
+
+## The four charts
+
+- **Incomplete tasks by section**: a bar for each section, the overdue part of each bar marked.
+- **Tasks by status**: a ring of completed, overdue, waiting and open tasks, with the total in the middle.
+- **Upcoming tasks by assignee**: the unfinished tasks due in the next fourteen days, by champion, up to eight people,
+  then Others, with Unassigned last.
+- **Completion over time**: the last twelve weeks, one line for all tasks and one for the finished ones.
+
+Each chart's footer says what it counts, and **See all** opens the List tab. A project with no tasks shows a short
+sentence in each chart.
+
+## Key resources and activity
+
+These are on the project's Overview tab. **Project roles** names each person as Owner, by the role a template gave them,
+or as Member. **Key resources** has the linked opportunity, its Drive folder when you can see the opportunity, and the
+project's own links. Anyone who can change the project can **Add links** or **Edit links**: up to twenty, each a label
+and an address starting https://, opening in a new tab. **See all activity** under Activity shows every change, with
+**Show older** for more.
+
+## Related
+
+- [A project](?help=tasks-project)
+- [A project's timeline](?help=tasks-timeline)
+- [Calendar and days off](?help=tasks-calendar)
+`,sn=`---
+keys:
+title: Fields, filter, sort and group
+chain: Tasks, a project, List
+tool: tasks
+views:
+ask: a group admin
+reviewed: v3.86.1
+sources:
+  - src/modules/tasks-fields/screens/fields.js
+  - src/modules/tasks-filter/screens/bar.js
+  - src/modules/tasks-filter/lib/model.js
+---
+# Fields, filter, sort and group
+
+A project's List can carry fields of your own, such as a board name or a test result, and can be filtered, sorted and
+grouped to show just the tasks you want.
+
+## Your own fields
+
+Click **+** at the end of the List's headings and pick a kind: Text, Number, Date, Single-select, Multi-select or
+People. Give it a name (and, for a select, its options and colours), then **Create field**. A project holds up to
+twenty fields and a select up to fifty options. A field's kind is fixed once it is made: to change it, delete the field
+and make a new one. A people field offers the people who can see the project. Putting someone in a people field
+sends them one bell; they are not told again while they stay in it.
+
+Click a field's heading for **Rename**, **Edit options**, **Move left**, **Move right** and **Delete field**. Deleting
+asks first and can be undone straight after. Taking options away says how many tasks hold them and clears them.
+Changing fields needs the right to change the project; filling in a value needs the right to change the task. On a
+phone the fields are in the task panel, under **Fields**.
+
+## Filter
+
+**Filter** opens a panel above the rows. Use a quick filter (Incomplete, Completed, Just my tasks, Overdue, Due this
+week, Due next week, Waiting) or **+ Add filter** for a rule: a field, how to compare and a value. Every rule must
+match; the values picked in one rule match any of them. The panel says how many tasks are shown, and **Clear** takes
+every filter and the search off.
+
+## Sort, group and search
+
+**Sort** by name, due date, champion, created or updated. **Group** by section (the usual), champion, due date or done.
+Your own fields can be used to filter, sort and group too. While the List is sorted, or grouped by anything but
+section, rows cannot be dragged or moved and the add rows are hidden. The search box shows the tasks with every word in
+the name, the description or the job number.
+
+Your choice is kept for each project, in this browser only. **Options** expands or collapses every checklist and resets
+filter, sort and group. The Board uses the same filter and search, and My work has its own.
+
+## Related
+
+- [A project](?help=tasks-project)
+- [My work and All tasks](?help=tasks-my-work)
+- [Waiting on another task](?help=tasks-waiting)
+`,on=`---
+keys:
+title: Import tasks from a CSV file
+chain: Tasks, Import
+tool: tasks
+views:
+ask: a group admin
+reviewed: v3.86.1
+sources:
+  - src/modules/tasks-import/screens/dialog.js
+  - src/modules/tasks-import/screens/log.js
+  - src/modules/tasks/screens/import-hook.js
+---
+# Import tasks from a CSV file
+
+Tasks can come in from a spreadsheet saved as a CSV file. **New project from CSV** on the Projects screen makes a new
+project from the file. **Import tasks from CSV** on a project's menu adds the tasks to that project. Both open the same
+window, in four steps.
+
+1. **The file.** Choose a CSV file (at most 1 MiB and 2,000 rows), or paste rows copied from a spreadsheet with the
+  header line first. For a new project, give its name, branch and business unit.
+2. **The columns.** Each column shows a few example values and the field it fills. Point it at another field or ignore
+  it. One column must fill Name: every task needs a name.
+3. **Preview.** Every line is checked and shown with any warning or error; nothing is saved, and a new project is made
+  only when you import. With errors, tick **Skip the lines with errors and import the rest**, or fix the file.
+4. **Import.** The tasks are made as the preview showed. If the project changed since the preview, preview it again.
+
+## The import log
+
+A project's Overview lists its imports, newest first: who, when, the file and how many rows were made and skipped.
+**Undo** removes the tasks an import made that nobody has changed since; changed tasks stay. It asks first, and is
+offered for seven days after the import, to people who can change the project.
+
+## Related
+
+- [Templates](?help=tasks-templates)
+- [Tasks and projects](?help=tasks)
+- [A project](?help=tasks-project)
+`,rn=`---
+keys:
   - tasks/my
   - tasks/all
 title: My work and All tasks
@@ -2986,6 +3233,9 @@ Type words from a task's name or description and press Enter or click **Search**
 due date or project, and group it by project, assignee or due week. The search is kept in the page address, so you
 can bookmark it or send the link. **Show more** loads the next tasks.
 
+**Filter**, **Sort** and **Group** above the list work on the tasks loaded on the page, not on every task the search
+found. When more were found than are loaded, the page says how many it is filtering; **Show more** brings the rest in.
+
 ## On your Home
 
 Add the **My work** card to your Home to see the overdue, today and this week counts and your next few items. Click
@@ -2996,7 +3246,7 @@ an item to open it, or **Open My work** for the full list.
 - [Tasks and projects](?help=tasks)
 - [A project](?help=tasks-project)
 - [Home](?help=home)
-`,tn=`---
+`,hn=`---
 keys:
   - tasks/project
 title: A project
@@ -3017,6 +3267,11 @@ sources:
 A project page shows one project's work three ways: **List**, **Board** and **Overview**. The head shows its reference,
 name, status, job number and the opportunity it came from. The **...** menu archives or reopens it, makes it private
 and, for a Tasks approver, deletes it. What you can change depends on your access and on each task.
+
+The **Timeline**, **Dashboard** and **Calendar** tabs have their own pages: [A project's timeline](?help=tasks-timeline),
+[Dashboard and key resources](?help=tasks-dashboard) and [Calendar and days off](?help=tasks-calendar). See also
+[Fields, filter, sort and group](?help=tasks-fields), [Waiting on another task](?help=tasks-waiting),
+[Writing comments and descriptions](?help=tasks-comments) and [Import tasks from a CSV file](?help=tasks-import).
 
 ## List
 
@@ -3060,7 +3315,155 @@ changed since you loaded it, and the page shows the newest version. Make your ch
 
 - [Tasks and projects](?help=tasks)
 - [My work and All tasks](?help=tasks-my-work)
-`,an=`---
+`,dn=`---
+keys:
+  - tasks/templates
+title: Templates
+chain: Tasks, Templates
+tool: tasks
+views:
+ask: a group admin
+reviewed: v3.86.1
+sources:
+  - src/modules/tasks-templates/screens/templates.js
+  - src/modules/tasks-templates/screens/from-template.js
+  - src/modules/tasks-templates/screens/template-mode.js
+  - src/modules/tasks/screens/template-mode.js
+---
+# Templates
+
+A template is a project plan you can use again. Its tasks carry a role, a start offset and a number of working days
+instead of a person and dates. A project made from it gets real people and real dates.
+
+## The Templates tab
+
+**Templates** lists every template, switched on first. Each card shows its sections, tasks, checklist items,
+milestones and links, the roles it uses, the sections that repeat per board, and the job types it is picked for when
+an opportunity is Won. **Open** shows the template's own page. **Use** starts a project from a template that is
+switched on. A Tasks approver also gets **New template**, **Edit** and **Switch on** or **Switch off**.
+
+## A template's page
+
+A template opens like a project, with a note at the top saying it is a template. In its tasks, **Role**, **Offset** and
+**Days** take the place of the champion and the dates, and only a Tasks approver can change them. The offset counts
+working days from the project's start; a task that waits on another starts when that one is due. **Repeat per board**
+on a section's menu makes that section once for each board. The page's menu offers **Duplicate** (a new template copied
+from this one) and **Switch on** or **Switch off**.
+
+## A new project from a template
+
+**From a template** on Projects, or in the New project window, opens the dialog. Pick a template that is switched on,
+then give a name, an opportunity, a start date, the board names (one a line) and a person for each role. **Preview**
+shows the counts, the first and last dates and any role left without a person; nothing is saved. **Make the project**
+makes it and opens it. The new project also gets the template's custom fields, empty.
+
+An opportunity can make its project from a template too: see [An opportunity](?help=crm-deal). To bring tasks in
+from a spreadsheet instead, see [Import tasks from a CSV file](?help=tasks-import).
+
+## Related
+
+- [Tasks and projects](?help=tasks)
+- [A project](?help=tasks-project)
+- [Waiting on another task](?help=tasks-waiting)
+`,ln=`---
+keys:
+  - tasks/project/timeline
+title: A project's timeline
+chain: Tasks, a project, Timeline
+tool: tasks
+views:
+ask: a group admin
+reviewed: v3.86.1
+sources:
+  - src/modules/tasks-timeline/screens/timeline.js
+  - src/modules/tasks-timeline/lib/map.js
+  - src/modules/tasks-timeline/lib/moves-dialog.js
+---
+# A project's timeline
+
+The **Timeline** tab draws a project's dated tasks as bars across the calendar, by section, so you can see what runs
+when and what waits on what. Anyone who can see the project sees it; moving a date needs the right to change that task.
+
+## Reading the timeline
+
+Each section is a row you can close and open. A milestone is a diamond and arrows join a task to the tasks waiting on
+it. A finished task is green, a late one red, and a task waiting on an unfinished task is amber with a lock before its
+name. Weekends and days off are shaded and a line marks today. **Days**, **Weeks** and **Months** zoom, **Today**
+comes back to today and the two arrows move a screen earlier or later. **Options** turns checklist items and the arrows
+on or off. Click a task to open it.
+
+## Moving a task
+
+With a mouse or a pen, drag a bar to move the task, or drag its end to change its due date. On a touch screen a finger
+scrolls instead: open the task and set its dates there. Nothing is saved yet: the **Change the dates** window lists
+every task that would move, with its dates before and after and why. Press **Change the dates** to make every change
+together, or **Cancel** to put the bar back. Finished tasks, tasks you cannot change and every task while you are
+viewing as someone else do not move.
+
+## How dates move
+
+- A waiting task may start on the day the task it waits on is due, or a lag's number of working days after it.
+- Tasks waiting on the one you moved that would now start too early move later, keeping their length in working days.
+  Weekends and days off are skipped.
+- A date you set yourself is kept, even when it is before the task it waits on is due; the window shows a warning.
+- A task you cannot change stays put and is listed as left where it is.
+
+## No date and Reschedule all
+
+**No date** with a count lists the tasks with no date; give one a due date there and it joins the timeline.
+**Reschedule all** checks every task against the tasks it waits on and moves any that start too early to the first day
+they may start. It only moves tasks later. Use it after a day off is added on the Calendar tab. You see the changes
+before anything is saved.
+
+## Related
+
+- [Calendar and days off](?help=tasks-calendar)
+- [Waiting on another task](?help=tasks-waiting)
+- [A project](?help=tasks-project)
+`,cn=`---
+keys:
+title: Waiting on another task
+chain: Tasks, a task, Links
+tool: tasks
+views:
+ask: a group admin
+reviewed: v3.86.1
+sources:
+  - src/modules/tasks-templates/screens/relations.js
+  - src/modules/tasks/screens/task-drawer.js
+  - src/modules/tasks/screens/list.js
+  - src/modules/tasks/screens/board.js
+---
+# Waiting on another task
+
+A task can wait on another task in the same project, such as a commissioning step that cannot start until the install
+is done. The links are in the **Links** panel of the open task.
+
+## Adding a link
+
+Under **Links**, choose **This task waits on**, **This task comes before** or **Related to**, pick the other task and
+press **Add link**. Anyone who can change one of the two tasks can add a link. A waiting link can have a lag in working
+days: the task may start that many working days after the other is due. With no lag it may start on the day the other
+is due. A loop of tasks waiting on each other, or the same link twice, is refused.
+
+## While a task waits
+
+The panel lists **Waiting on**, **Blocking** and **Related**. A task waiting on a task that is not done shows a lock and
+"Waiting on" with that task's name, in the List, on the Board and in the task. It cannot be marked done until every task
+it waits on is done. Anything else about it can still be changed, its dates included. When the last one is done, its
+champion and helpers get a bell saying it is ready to start. A related link never makes a task wait.
+
+## Removing a link
+
+A task's champion can remove a link their task waits on. Otherwise a **Waiting on** or **Blocking** link is removed only
+by someone who can change the project. A **Related** link can be removed by anyone who can change either task.
+
+## Related
+
+- [A project's timeline](?help=tasks-timeline)
+- [A project](?help=tasks-project)
+- [Templates](?help=tasks-templates)
+`,un=`---
 keys:
   - tasks/projects
   - tasks/teams
@@ -3119,8 +3522,10 @@ the members, mark a lead, then **Save team**.
 
 - [My work and All tasks](?help=tasks-my-work)
 - [A project](?help=tasks-project)
+- [Templates](?help=tasks-templates)
+- [Import tasks from a CSV file](?help=tasks-import)
 - [An opportunity](?help=crm-deal)
-`,sn=`---
+`,pn=`---
 keys:
   - tracker/add-job
 title: Adding a job
@@ -3201,7 +3606,7 @@ check the months.
 - [A job from an estimate](?help=tracker-import-estimate)
 - [Importing jobs from a file](?help=tracker-import-jobs)
 - [The invoicing schedule](?help=tracker-invoicing)
-`,on=`---
+`,mn=`---
 keys:
   - tracker/budget
 title: Budget and OPEX
@@ -3291,7 +3696,7 @@ phone the tables become read-only cards.
 - [The Monthly tracker](?help=tracker-monthly)
 - [The Budget Tracker](?help=tracker)
 - [Financials: the P&L](?help=tracker-financials)
-`,rn=`---
+`,wn=`---
 keys:
   - tracker/conflict
 title: Someone else saved
@@ -3344,7 +3749,7 @@ If the list is empty, nothing of yours is outstanding: reload the page to see th
 - [Budget and OPEX](?help=tracker-budget)
 - [The Monthly tracker](?help=tracker-monthly)
 - [The Budget Tracker: saving and the sync chip](?help=tracker)
-`,hn=`---
+`,yn=`---
 keys:
   - tracker/financials/import
 title: Importing a month
@@ -3393,7 +3798,7 @@ earlier closed month is checked in the same step.
 
 - [Financials: the P&L and its tiles](?help=tracker-financials)
 - [Financials settings](?help=tracker-financials-settings)
-`,dn=`---
+`,gn=`---
 keys:
   - tracker/financials/settings
 title: Settings
@@ -3485,7 +3890,7 @@ On a phone these settings are read-only; save changes from a laptop.
 - [On track](?help=tracker-invoicing-ontrack)
 - [Financials: the P&L and its tiles](?help=tracker-financials)
 - [Lists: job types](?help=shell-users-lists)
-`,ln=`---
+`,fn=`---
 keys:
   - tracker/financials
 title: Financials: the P&L and its tiles
@@ -3583,7 +3988,7 @@ On a phone the Financials tab is read-only.
 - [Financials settings](?help=tracker-financials-settings)
 - [On track](?help=tracker-invoicing-ontrack)
 - [Lists: P&L accounts](?help=shell-users-lists)
-`,cn=`---
+`,bn=`---
 keys:
   - tracker/import-estimate
 title: A job from an estimate
@@ -3667,7 +4072,7 @@ importing again. Never import twice while it is unsure.
 - [Adding a job by hand](?help=tracker-add-job)
 - [The job window](?help=tracker-job)
 - [Lists: PMs and job types](?help=shell-users-lists)
-`,un=`---
+`,vn=`---
 keys:
   - tracker/import-jobs
 title: Importing jobs from a file
@@ -3717,7 +4122,7 @@ typed on it, is not removed until that is put back; the window says which and wh
 - [Adding a job by hand](?help=tracker-add-job)
 - [The invoicing schedule](?help=tracker-invoicing)
 - [Lists: PMs and job types](?help=shell-users-lists)
-`,pn=`---
+`,kn=`---
 keys:
   - tracker/invoicing/ontrack
 title: On track
@@ -3828,7 +4233,7 @@ tables.
 - [The invoicing schedule](?help=tracker-invoicing)
 - [Labour hours and the branch rate](?help=tracker-labour)
 - [Financials settings: departments and overhead](?help=tracker-financials-settings)
-`,mn=`---
+`,An=`---
 keys:
   - tracker/invoicing/stock
 title: Stock materials
@@ -3903,7 +4308,7 @@ track. A later release will use the Ascora figure as the Actual, once finance ha
 
 - [On track](?help=tracker-invoicing-ontrack)
 - [The invoicing schedule](?help=tracker-invoicing)
-`,wn=`---
+`,jn=`---
 keys:
   - tracker/invoicing
 title: The invoicing schedule
@@ -4063,7 +4468,7 @@ See [Automations](?help=automations) and [Chat messages from automations](?help=
 - [Adding a job](?help=tracker-add-job)
 - [On track](?help=tracker-invoicing-ontrack)
 - [Stock materials](?help=tracker-invoicing-stock)
-`,yn=`---
+`,Tn=`---
 keys:
   - tracker/job
 title: The job window
@@ -4183,7 +4588,7 @@ At the foot of the window:
 - [Labour hours and the branch rate](?help=tracker-labour)
 - [Job statuses and claim statuses](?help=tracker-statuses)
 - [Lists: job types and PMs](?help=shell-users-lists)
-`,gn=`---
+`,Cn=`---
 keys:
 title: Labour hours and the branch rate
 chain: Budget Tracker, Labour
@@ -4261,7 +4666,7 @@ the hours by month line under the On track chart. Labour on a closed month is pa
 - [On track and the rate box](?help=tracker-invoicing-ontrack)
 - [Using Claude with SyncOS](?help=shell-claude)
 - [The job window](?help=tracker-job)
-`,fn=`---
+`,Sn=`---
 keys:
   - tracker/monthly
 title: The Monthly tracker
@@ -4472,7 +4877,7 @@ is not offered on Group.
 ## Phone
 
 On a phone you see the tiles and a read-only list of the rows; type figures and print from a laptop.
-`,bn=`---
+`,En=`---
 keys:
 title: Job statuses and claim statuses
 chain: Budget Tracker, Statuses
@@ -4548,7 +4953,7 @@ list is not a change of any claim: it starts nothing. See [Automations](?help=au
 - [The invoicing schedule](?help=tracker-invoicing)
 - [The job window](?help=tracker-job)
 - [Lists](?help=shell-users-lists)
-`,vn=`---
+`,On=`---
 keys:
 title: The Budget Tracker
 chain: Budget Tracker
@@ -4630,10 +5035,10 @@ hold is simply ignored.
 - [Job statuses and claim statuses](?help=tracker-statuses)
 - [Labour hours and the branch rate](?help=tracker-labour)
 - [Users: views, levels and scopes](?help=shell-users)
-`,Y=Object.freeze(["keys","views","sources"]),ue=Object.freeze(["title","chain","tool","ask","reviewed"]),kn=Object.freeze(["stub"]),An=Object.freeze([...Y,...ue,...kn]),jn=Object.freeze([...Y,...ue]);class pe extends Error{constructor(a){super(a),this.name="HelpFormatError"}}const he="---",Tn=/^([a-z]+):(?:[ \t]+(.*?))?[ \t]*$/,Sn=/^ {2}- (\S.*?)[ \t]*$/;function Cn(l,a){const o=`page ${a}`,n=(d,p)=>{throw new pe(`${o}: line ${d}: ${p}`)},h=String(l).replace(/\r\n?/g,`
+`,H=Object.freeze(["keys","views","sources"]),ue=Object.freeze(["title","chain","tool","ask","reviewed"]),xn=Object.freeze(["stub"]),Mn=Object.freeze([...H,...ue,...xn]),_n=Object.freeze([...H,...ue]);class pe extends Error{constructor(a){super(a),this.name="HelpFormatError"}}const he="---",In=/^([a-z]+):(?:[ \t]+(.*?))?[ \t]*$/,Rn=/^ {2}- (\S.*?)[ \t]*$/;function Pn(l,a){const o=`page ${a}`,n=(d,p)=>{throw new pe(`${o}: line ${d}: ${p}`)},h=String(l).replace(/\r\n?/g,`
 `).split(`
-`);h[0]!==he&&n(1,"the page must start with a front matter fence (---)");const c={};let t=1,i=null;for(;t<h.length;t++){const d=h[t],p=t+1;if(d===he)break;d.trim()===""&&n(p,"a blank line inside the front matter");const m=Sn.exec(d);if(m){i||n(p,"a list item with no list field above it"),(/^-\s/.test(m[1])||/^[a-z]+:(\s|$)/.test(m[1]))&&n(p,"a nested list (one list level only)"),c[i].push(m[1]);continue}/^\s/.test(d)&&n(p,"an indented line that is not a two-space list item (one list level only)");const y=Tn.exec(d);y||n(p,`not a "key: value" line: ${d.slice(0,40)}`);const[,e,f]=y;if(An.includes(e)||n(p,`an unknown field "${e}"`),Object.prototype.hasOwnProperty.call(c,e)&&n(p,`the field "${e}" twice`),Y.includes(e)){f!==void 0&&f!==""&&n(p,`"${e}" is a list: put each item on its own "  - " line`),c[e]=[],i=e;continue}if(i=null,(f===void 0||f==="")&&n(p,`"${e}" is empty`),e==="stub"){f!=="true"&&n(p,'"stub" is true or absent'),c.stub=!0;continue}c[e]=f}t>=h.length&&n(h.length,"the front matter is never closed (---)");for(const d of jn)Object.prototype.hasOwnProperty.call(c,d)||n(t+1,`the field "${d}" is missing`);return c.sources.length||n(t+1,'"sources" names no file (at least one)'),c.stub!==!0&&(c.stub=!1),{slug:a,meta:c,body:h.slice(t+1).join(`
-`),bodyLine:t+2}}const me=/^[a-z0-9-]{1,64}$/,En=/^#([a-z][a-z0-9-]*)((?:\/[A-Za-z0-9._-]+)*)$/,On=/^(#{1,3}) (\S.*)$/,de=/^- (\S.*)$/,le=/^[0-9]{1,2}\. (\S.*)$/;function xn(l,a){l.includes("`")&&a("a code span (backtick) is outside the subset"),/<[A-Za-z/!?]/.test(l)&&a("HTML is outside the subset"),l.includes("![")&&a("an image is outside the subset");const o=[];let n=l;const h=(c,t,i)=>{t&&o.push({t:c,v:t,...i||{}})};for(;n.length;){const c=n.indexOf("**"),t=n.indexOf("["),i=[c,t].filter(e=>e>=0).sort((e,f)=>e-f)[0];if(i===void 0){h("text",n);break}if(h("text",n.slice(0,i)),n=n.slice(i),n.startsWith("**")){const e=n.indexOf("**",2);e<0&&a("a ** with no closing **");const f=n.slice(2,e);(!f.trim()||/[[\]]/.test(f))&&a("bold must hold plain words"),h("b",f),n=n.slice(e+2);continue}const d=/^\[([^\][]+)\]\(([^()\s]+)\)/.exec(n);d||a("a [ that is not a link [text](?help=slug) or [text](#tool/path)");const[p,m,y]=d;if(y.startsWith("?help=")){const e=y.slice(6);me.test(e)||a(`a page link to "${e}" is not a page slug`),h("help",m,{slug:e})}else{const e=En.exec(y);e||a(`a link to "${y}" is neither ?help=<slug> nor #<tool>/<path> (no external links)`),h("screen",m,{tool:e[1],path:e[2]?e[2].slice(1).split("/"):[]})}n=n.slice(p.length)}for(const c of o)c.t==="text"&&/[*\]]/.test(c.v)&&a("a stray * or ] (only **bold** and links are in the subset)");return o}function Mn(l,a="?",o=1){const n=String(l).replace(/\r\n?/g,`
+`);h[0]!==he&&n(1,"the page must start with a front matter fence (---)");const c={};let t=1,i=null;for(;t<h.length;t++){const d=h[t],p=t+1;if(d===he)break;d.trim()===""&&n(p,"a blank line inside the front matter");const m=Rn.exec(d);if(m){i||n(p,"a list item with no list field above it"),(/^-\s/.test(m[1])||/^[a-z]+:(\s|$)/.test(m[1]))&&n(p,"a nested list (one list level only)"),c[i].push(m[1]);continue}/^\s/.test(d)&&n(p,"an indented line that is not a two-space list item (one list level only)");const y=In.exec(d);y||n(p,`not a "key: value" line: ${d.slice(0,40)}`);const[,e,f]=y;if(Mn.includes(e)||n(p,`an unknown field "${e}"`),Object.prototype.hasOwnProperty.call(c,e)&&n(p,`the field "${e}" twice`),H.includes(e)){f!==void 0&&f!==""&&n(p,`"${e}" is a list: put each item on its own "  - " line`),c[e]=[],i=e;continue}if(i=null,(f===void 0||f==="")&&n(p,`"${e}" is empty`),e==="stub"){f!=="true"&&n(p,'"stub" is true or absent'),c.stub=!0;continue}c[e]=f}t>=h.length&&n(h.length,"the front matter is never closed (---)");for(const d of _n)Object.prototype.hasOwnProperty.call(c,d)||n(t+1,`the field "${d}" is missing`);return c.sources.length||n(t+1,'"sources" names no file (at least one)'),c.stub!==!0&&(c.stub=!1),{slug:a,meta:c,body:h.slice(t+1).join(`
+`),bodyLine:t+2}}const me=/^[a-z0-9-]{1,64}$/,Ln=/^#([a-z][a-z0-9-]*)((?:\/[A-Za-z0-9._-]+)*)$/,Wn=/^(#{1,3}) (\S.*)$/,de=/^- (\S.*)$/,le=/^[0-9]{1,2}\. (\S.*)$/;function Dn(l,a){l.includes("`")&&a("a code span (backtick) is outside the subset"),/<[A-Za-z/!?]/.test(l)&&a("HTML is outside the subset"),l.includes("![")&&a("an image is outside the subset");const o=[];let n=l;const h=(c,t,i)=>{t&&o.push({t:c,v:t,...i||{}})};for(;n.length;){const c=n.indexOf("**"),t=n.indexOf("["),i=[c,t].filter(e=>e>=0).sort((e,f)=>e-f)[0];if(i===void 0){h("text",n);break}if(h("text",n.slice(0,i)),n=n.slice(i),n.startsWith("**")){const e=n.indexOf("**",2);e<0&&a("a ** with no closing **");const f=n.slice(2,e);(!f.trim()||/[[\]]/.test(f))&&a("bold must hold plain words"),h("b",f),n=n.slice(e+2);continue}const d=/^\[([^\][]+)\]\(([^()\s]+)\)/.exec(n);d||a("a [ that is not a link [text](?help=slug) or [text](#tool/path)");const[p,m,y]=d;if(y.startsWith("?help=")){const e=y.slice(6);me.test(e)||a(`a page link to "${e}" is not a page slug`),h("help",m,{slug:e})}else{const e=Ln.exec(y);e||a(`a link to "${y}" is neither ?help=<slug> nor #<tool>/<path> (no external links)`),h("screen",m,{tool:e[1],path:e[2]?e[2].slice(1).split("/"):[]})}n=n.slice(p.length)}for(const c of o)c.t==="text"&&/[*\]]/.test(c.v)&&a("a stray * or ] (only **bold** and links are in the subset)");return o}function Nn(l,a="?",o=1){const n=String(l).replace(/\r\n?/g,`
 `).split(`
-`),h=[];let c=null,t=null,i=null;const d=()=>{c=null,t=null,i=null};for(let p=0;p<n.length;p++){const m=n[p],y=o+p,e=b=>{throw new pe(`page ${a}: line ${y}: ${b}`)},f=b=>xn(b,e);if(!m.trim()){d();continue}if(/[ \t]+$/.test(m)&&e("trailing spaces"),/\t/.test(m)&&e("a tab character"),/^ /.test(m)){i||e("an indented line outside a list (code blocks and nesting are outside the subset)");const b=m.replace(/^ {2}/,"");/^ /.test(b)&&e("a line indented by more than two spaces (nesting is outside the subset)"),(de.test(b)||le.test(b)||/^[*+] /.test(b))&&e("a nested list (one level only)"),i.src+=" "+b,i.inl=f(i.src);continue}if(/^#{4,}/.test(m)&&e("a heading deeper than ### is outside the subset"),/^#/.test(m)){const b=On.exec(m);b||e('a heading is "#", "##" or "###", a space, then words'),d(),h.push({t:"h",level:b[1].length,inl:f(b[2]),line:y});continue}/^\|/.test(m)&&e("a table is outside the subset"),/^>/.test(m)&&e("a block quote is outside the subset"),/^(?:-{3,}|\*{3,}|_{3,})$/.test(m)&&e("a horizontal rule is outside the subset"),/^[*+] /.test(m)&&e('a list item starts with "- " (or "1. "), never * or +');const j=de.exec(m),P=le.exec(m);if(j||P){const b=j?"ul":"ol";c=null,(!t||t.t!==b)&&(t={t:b,items:[],line:y},h.push(t)),i={src:(j||P)[1],inl:null},i.inl=f(i.src),t.items.push(i);continue}if(t&&e("a paragraph line straight after a list item: indent it by two spaces, or leave a blank line"),c){c.src+=" "+m,c.inl=f(c.src);continue}c={t:"p",src:m,inl:f(m),line:y},h.push(c)}return h.map(p=>p.t==="h"?p:p.t==="p"?{t:"p",inl:p.inl,line:p.line}:{t:p.t,items:p.items.map(m=>m.inl),line:p.line})}function H(l,a=!1){return l.map(o=>a&&o.t==="help"?`${o.v} [${o.slug}]`:o.v).join("")}function In(l){return l.filter(a=>a.t==="h").map(a=>({level:a.level,text:H(a.inl)}))}function Rn(l,a=!1){const o=[];for(const n of l)if(n.t==="h"||n.t==="p")o.push(H(n.inl,a));else for(const h of n.items)o.push("- "+H(h,a));return o.join(`
-`)}function _n(l,a){const o=(h,c)=>{for(const t of c){if(t.t==="text"){h.append(a.text?a.text(t.v):t.v);continue}if(t.t==="b"){const d=a.el("strong");d.textContent=t.v,h.append(d);continue}const i=a.el("button","hp-link");i.type="button",i.textContent=t.v,t.t==="help"?(i.dataset.help=t.slug,i.addEventListener("click",()=>a.onHelp(t.slug,t.v))):(i.dataset.screen=t.tool+(t.path.length?"/"+t.path.join("/"):""),i.addEventListener("click",()=>a.onScreen(t.tool,t.path,t.v))),h.append(i)}},n=[];for(const h of l){if(h.t==="h"){const t=a.el("h"+(h.level+2),"hp-h"+h.level);o(t,h.inl),n.push(t);continue}if(h.t==="p"){const t=a.el("p");o(t,h.inl),n.push(t);continue}const c=a.el(h.t);for(const t of h.items){const i=a.el("li");o(i,t),c.append(i)}n.push(c)}return n}const W=Object.freeze({title:8,chain:6,heading:4,body:1}),Pn=3,Ln=8,Wn=10,we=120;function Dn(l){return String(l||"").toLowerCase().replace(/([a-z0-9])[-&](?=[a-z0-9])/g,"$1")}function C(l){return Dn(l).match(/[a-z0-9]+/g)||[]}function Nn(l){return l.map((a,o)=>({slug:a.slug,title:a.title,chain:a.chain,order:o,title_t:new Set(C(a.title)),chain_t:new Set([...C(a.chain),...(a.keys||[]).flatMap(n=>C(String(n).replace(/[/-]/g," ")))]),heads:(a.headings||[]).map(n=>({text:n.text,t:new Set(C(n.text))})),body_t:new Set(C(a.body))}))}function Bn(l,a){const o=[{words:[l],prefix:l.length>=Pn}],n=Object.prototype.hasOwnProperty.call(a||{},l)?String(a[l]):"";for(const h of n.split(",")){const c=C(h);c.length&&!(c.length===1&&c[0]===l)&&o.push({words:c,prefix:!1})}return o}const Fn=(l,a,o)=>{if(l.has(a))return!0;if(o){for(const n of l)if(n.startsWith(a))return!0}return!1};function D(l,a){return a.some(o=>o.words.every(n=>Fn(l,n,o.prefix)))}function qn(l,a,o,n=Ln){const h=[...new Set(C(String(a||"").slice(0,we)))].slice(0,Wn);if(!h.length)return[];const c=h.map(i=>Bn(i,o)),t=[];for(const i of l){let d=0;for(const y of c)D(i.title_t,y)&&(d+=W.title),D(i.chain_t,y)&&(d+=W.chain),D(i.body_t,y)&&(d+=W.body);let p=null,m=0;i.heads.forEach((y,e)=>{let f=0;for(const j of c)D(y.t,j)&&(f+=W.heading);f>m&&(m=f,p=e)}),d+=m,d>0&&t.push({slug:i.slug,title:i.title,chain:i.chain,heading:p==null?null:i.heads[p].text,score:d,order:i.order})}return t.sort((i,d)=>d.score-i.score||i.order-d.order),t.slice(0,n).map(({order:i,...d})=>d)}function Un(l){const a=new Map;for(const o of l)for(const n of o.keys||[])a.has(n)||a.set(n,o.slug);return a}function Hn(l,a){const o=String(l||"");if(!o)return null;if(a.has(o))return{key:o,slug:a.get(o),fallback:!1};const n=o.split("/");for(;n.length>1;){n.pop();const h=n.join("/");if(a.has(h))return{key:o,slug:a.get(h),fallback:!0}}return null}const Yn=["start","shell-frame","shell-account","shell-help","shell-feedback","shell-whatsnew","shell-notify","shell-users","shell-users-lists","shell-apps","shell-claude","shell-assistant","home","tracker","tracker-invoicing","tracker-invoicing-stock","tracker-invoicing-ontrack","tracker-job","tracker-add-job","tracker-import-jobs","tracker-import-estimate","tracker-conflict","tracker-labour","tracker-statuses","tracker-budget","tracker-monthly","tracker-financials","tracker-financials-import","tracker-financials-settings","estimator","estimator-editor","estimator-library","estimator-handovers","estimator-settings","estimator-settings-types","estimator-settings-connections","crm","crm-pipeline","crm-pivot","crm-deal","crm-drive","crm-contacts","crm-activities","crm-metrics","crm-links","crm-settings","automations","automations-approvals","automations-chat","reports","reports-graph","tasks","tasks-project","tasks-my-work","settings-permissions","settings-data"],Gn={pages:Yn},Jn={claim:"invoice",claims:"invoice",invoice:"claim",invoices:"claim",invoicing:"claim",rate:"labour rate",overhead:"on track",stale:"re-price",reprice:"re-price, stale",kit:"assembly",kits:"assembly",assembly:"kit",deal:"opportunity",deals:"opportunity",opportunity:"deal",opportunities:"deal",pl:"profit loss, financials",profit:"financials",loss:"financials",xero:"financials import, import a month",ontrack:"on track",breakeven:"on track",hours:"labour",timesheet:"labour hours, ascora",ascora:"labour",lists:"lists, job types",jobtype:"job type, lists",status:"statuses",statuses:"status",estimate:"estimator",quote:"estimator, estimate",price:"estimator, re-price",contact:"contacts",client:"company, contacts",customer:"company, contacts",approve:"approvals",workflow:"automations",rule:"automations",bell:"notifications",alert:"notifications",bug:"feedback",request:"feedback",login:"signing in, getting started",signin:"signing in, getting started",password:"signing in, getting started",access:"users, views",permission:"users, views",role:"users",invite:"users",claude:"connected apps, claude",stock:"stock materials",materials:"stock",wizard:"adding a job",csv:"import, export",budget:"budget, opex",opex:"budget"},$n={map:Jn},zn=Object.assign({"./pages/automations-approvals.md":fe,"./pages/automations-chat.md":be,"./pages/automations.md":ve,"./pages/crm-activities.md":ke,"./pages/crm-contacts.md":Ae,"./pages/crm-deal.md":je,"./pages/crm-drive.md":Te,"./pages/crm-links.md":Se,"./pages/crm-metrics.md":Ce,"./pages/crm-pipeline.md":Ee,"./pages/crm-pivot.md":Oe,"./pages/crm-settings.md":xe,"./pages/crm.md":Me,"./pages/estimator-editor.md":Ie,"./pages/estimator-handovers.md":Re,"./pages/estimator-library.md":_e,"./pages/estimator-settings-connections.md":Pe,"./pages/estimator-settings-types.md":Le,"./pages/estimator-settings.md":We,"./pages/estimator.md":De,"./pages/home.md":Ne,"./pages/reports-graph.md":Be,"./pages/reports.md":Fe,"./pages/settings-data.md":qe,"./pages/settings-permissions.md":Ue,"./pages/shell-account.md":He,"./pages/shell-apps.md":Ye,"./pages/shell-assistant.md":Ge,"./pages/shell-claude.md":Je,"./pages/shell-feedback.md":$e,"./pages/shell-frame.md":ze,"./pages/shell-help.md":Xe,"./pages/shell-notify.md":Ve,"./pages/shell-users-lists.md":Qe,"./pages/shell-users.md":Ke,"./pages/shell-whatsnew.md":Ze,"./pages/start.md":en,"./pages/tasks-my-work.md":nn,"./pages/tasks-project.md":tn,"./pages/tasks.md":an,"./pages/tracker-add-job.md":sn,"./pages/tracker-budget.md":on,"./pages/tracker-conflict.md":rn,"./pages/tracker-financials-import.md":hn,"./pages/tracker-financials-settings.md":dn,"./pages/tracker-financials.md":ln,"./pages/tracker-import-estimate.md":cn,"./pages/tracker-import-jobs.md":un,"./pages/tracker-invoicing-ontrack.md":pn,"./pages/tracker-invoicing-stock.md":mn,"./pages/tracker-invoicing.md":wn,"./pages/tracker-job.md":yn,"./pages/tracker-labour.md":gn,"./pages/tracker-monthly.md":fn,"./pages/tracker-statuses.md":bn,"./pages/tracker.md":vn}),U="shell",Xn=2;let _=null;function Vn(){if(_)return _;const l=Date.now(),a=new Map;for(const[h,c]of Object.entries(zn)){const t=h.replace(/^.*\/([^/]+)\.md$/,"$1");try{const i=Cn(c,t),d=Mn(i.body,t,i.bodyLine);a.set(t,{slug:t,...i.meta,blocks:d,headings:In(d),body:Rn(d)})}catch(i){console.warn(`help: ${i&&i.message?i.message:"a page did not parse"}`)}}const o=(Gn.pages||[]).filter(h=>a.has(h));for(const h of[...a.keys()].sort())o.includes(h)||o.push(h);const n=o.map(h=>a.get(h));return _={pages:n,bySlug:a,byKey:Un(n),index:Nn(n),buildMs:0},_.buildMs=Date.now()-l,_}const ce=new Set;let k=null;const Qn={id:"help",kind:"dialog",open(l,a){if(k)return k.show(a||{}),k.api;const o=l,n=Vn(),h=document,c=window.SBA.viewkit.el,t=(s,r)=>c(s,r),i=s=>h.createTextNode(String(s)),d=(s,r,u)=>{const w=t(s,r);return w.textContent=String(u),w},p=(s,r,u)=>{const w=d("button",r,s);return w.type="button",w.addEventListener("click",u),w},m=Array.isArray(o.tools)?o.tools.slice():[],y=o.member||null,e={handle:null,mode:"centre",slug:null,key:null,fallback:!1,unresolved:null,notice:!1,back:[]},f=()=>k===e&&o.live(),j=(s,r)=>{const u=typeof o.can=="function"?o.can(s):null;return u===!0||u===!1?u:r};function P(s){if(s.tool!==U&&!m.includes(s.tool))return!1;const r=y&&Array.isArray(y.views)?y.views:[];return(s.views||[]).every(u=>u==="admin"?j("lists.write",!!y&&y.role==="admin"):u==="group-admin"?j("users.write",!!y&&y.role==="admin"&&y.scope==="group"):r.includes(u))}const b=t("div","hp-root"),G=t("div","hp-top"),J=p("Back","btn hp-back",()=>ye()),v=t("input","hp-search");v.type="search",v.placeholder="Search help",v.ariaLabel="Search help",v.autocomplete="off",v.maxLength=we;const N=p("x","btn hp-close",()=>R());N.ariaLabel="Close help",N.title="Close help",G.append(J,v,N);const T=t("div","hp-results");T.hidden=!0,T.role="listbox";const $=t("div","hp-crumb"),E=t("div","hp-body"),z=t("div","hp-foot"),X=p("All help","btn hp-all",()=>{L(),x(null)}),V=p("Copy link","btn hp-copylink",()=>ge()),Q=p("Send feedback","btn hp-feedback",()=>K()),B=t("span","hp-updated"),A=t("input","hp-copybox");A.readOnly=!0,A.hidden=!0,A.ariaLabel="The link to this page",z.append(X,V,Q,B),o.env&&o.env.demo&&(Q.hidden=!0),b.append(G,T,$,E,z,A);function R(){e.handle&&e.handle.close()}function K(){R();try{o.feedback()}catch{}}function L(){e.back.push(e.mode==="page"?{mode:"page",slug:e.slug,notice:e.notice}:{mode:"centre",unresolved:e.unresolved})}function ye(){const s=e.back.pop();s&&(s.mode==="page"?O(s.slug,s.notice):x(s.unresolved))}function Z(){J.hidden=e.back.length===0;const s=e.mode==="page";V.hidden=!s,B.hidden=!s,X.hidden=!s,A.hidden=!0,b.dataset.mode=e.mode,b.dataset.slug=s?e.slug:""}function ee(s){const r=String(s||"").split(",").map(u=>u.trim()).filter(Boolean);$.replaceChildren(...r.map((u,w)=>d("span",w===r.length-1?"hp-crumb-seg hp-crumb-last":"hp-crumb-seg",u)))}function O(s,r,u){const w=n.bySlug.get(s);if(!w){x(s);return}e.mode="page",e.slug=s,e.notice=!!r&&!P(w),ee(w.chain);const I=[];if(e.notice&&I.push(d("p","hp-notice",`You do not have this tool. Ask ${w.ask}.`)),I.push(..._n(w.blocks,{el:t,text:i,onHelp:g=>{L(),O(g,!0)},onScreen:(g,S)=>{R(),o.nav.go(g,S)}})),E.replaceChildren(...I),B.textContent=`Updated in ${w.reviewed}`,Z(),E.scrollTop=0,u){const g=[...E.querySelectorAll("h3, h4, h5")].find(S=>S.textContent===u);g&&typeof g.scrollIntoView=="function"&&g.scrollIntoView({block:"start"})}}function ne(s){const r=t("ul","hp-list");for(const u of s){const w=t("li");w.append(p(u.title,"hp-link hp-page",()=>{L(),O(u.slug,!0)})),w.lastChild.dataset.slug=u.slug,r.append(w)}return r}function te(s){const r=n.pages.filter(w=>w.tool===s);if(!r.length)return null;const u=t("section","hp-tool");return u.dataset.tool=s,u.append(d("h4","hp-tool-h",String(r[0].chain).split(",")[0].trim()),ne(r)),u}function x(s){e.mode="centre",e.slug=null,e.notice=!1,e.unresolved=s||null,ee("All help");const r=[];if(s){const g=t("div","hp-missing");g.append(d("p","","No help page for this screen yet."),d("small","hp-key",String(s))),r.push(g)}const u=t("section","hp-group hp-mine");u.append(d("h3","","Your tools"));for(const g of m){const S=te(g);S&&u.append(S)}r.push(u);const w=[];for(const g of n.pages)g.tool!==U&&!m.includes(g.tool)&&!w.includes(g.tool)&&w.push(g.tool);if(w.length){const g=t("details","hp-group hp-others");g.append(d("summary","","Other tools"),d("p","hp-muted","Pages for tools you do not have"));for(const S of w){const re=te(S);re&&g.append(re)}r.push(g)}const I=n.pages.filter(g=>g.tool===U);if(I.length){const g=t("section","hp-group hp-platform");g.append(d("h3","","The platform"),ne(I)),r.push(g)}E.replaceChildren(...r),Z(),E.scrollTop=0}let M=[];function ae(){const s=v.value;if(s.trim().length<Xn){M=[],T.hidden=!0,T.replaceChildren();return}if(M=qn(n.index,s,$n.map||{}),M.length)T.replaceChildren(...M.map(r=>{const u=t("button","hp-result");return u.type="button",u.role="option",u.dataset.slug=r.slug,u.append(d("span","hp-result-t",r.title),d("span","hp-result-c",r.heading?`${r.chain}: ${r.heading}`:r.chain)),u.addEventListener("click",()=>se(r)),u}));else{const r=t("p","hp-none");r.append(i(`Nothing found for ${s.trim()}: try another word`+(o.env&&o.env.demo?".":", or "))),o.env&&o.env.demo||r.append(p("send feedback","hp-link",()=>K())),T.replaceChildren(r)}T.hidden=!1}function F(){v.value="",ae()}function se(s){F(),L(),O(s.slug,!0,s.heading)}v.addEventListener("input",ae),v.addEventListener("keydown",s=>{s.key==="Enter"&&M.length&&(s.preventDefault(),se(M[0]))});function ge(){if(e.mode!=="page")return;const s=location.origin+location.pathname+"?help="+e.slug,r=()=>{if(f()){A.value=s,A.hidden=!1;try{A.focus(),A.select()}catch{}}};let u=null;try{u=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(s):null}catch{u=null}if(!u){r();return}u.then(()=>{f()&&o.toast&&o.toast.show("Link copied.",!0)},r)}function q(s){if(e.back=[],e.key=s.key||null,e.fallback=!1,e.unresolved=null,s.slug!=null){const r=String(s.slug);me.test(r)&&n.bySlug.has(r)?O(r,!0):x(r||"?")}else if(s.key){const r=Hn(s.key,n.byKey);r?(e.fallback=r.fallback,r.fallback&&!ce.has(r.key)&&(ce.add(r.key),console.warn(`help: fallback ${r.key} to ${r.slug}`)),O(r.slug,!1)):x(s.key)}else x(null);if(F(),e.handle)try{v.focus()}catch{}}const oe=Object.freeze({close:R,isOpen:()=>k===e,show:s=>{k===e&&q(s||{})},state:()=>({open:k===e,mode:e.mode,key:e.key,slug:e.slug,fallback:e.fallback,unresolved:e.unresolved,notice:e.notice,back:e.back.length,pages:n.pages.length,buildMs:n.buildMs})});e.show=q,e.api=oe,k=e;let ie=()=>{};try{q(a||{}),e.handle=o.modal.open({title:"Help",size:"lg",content:b,backdropClose:!0,canClose:()=>v.value?(F(),!1):!0,onClose:()=>{k===e&&(k=null);try{ie()}catch{}if(typeof o.closed=="function")try{o.closed()}catch{}}})}catch(s){throw k===e&&(k=null),s}try{const s=o.onLeave(()=>R());typeof s=="function"&&(ie=s)}catch{}return oe}};export{Qn as default};
+`),h=[];let c=null,t=null,i=null;const d=()=>{c=null,t=null,i=null};for(let p=0;p<n.length;p++){const m=n[p],y=o+p,e=b=>{throw new pe(`page ${a}: line ${y}: ${b}`)},f=b=>Dn(b,e);if(!m.trim()){d();continue}if(/[ \t]+$/.test(m)&&e("trailing spaces"),/\t/.test(m)&&e("a tab character"),/^ /.test(m)){i||e("an indented line outside a list (code blocks and nesting are outside the subset)");const b=m.replace(/^ {2}/,"");/^ /.test(b)&&e("a line indented by more than two spaces (nesting is outside the subset)"),(de.test(b)||le.test(b)||/^[*+] /.test(b))&&e("a nested list (one level only)"),i.src+=" "+b,i.inl=f(i.src);continue}if(/^#{4,}/.test(m)&&e("a heading deeper than ### is outside the subset"),/^#/.test(m)){const b=Wn.exec(m);b||e('a heading is "#", "##" or "###", a space, then words'),d(),h.push({t:"h",level:b[1].length,inl:f(b[2]),line:y});continue}/^\|/.test(m)&&e("a table is outside the subset"),/^>/.test(m)&&e("a block quote is outside the subset"),/^(?:-{3,}|\*{3,}|_{3,})$/.test(m)&&e("a horizontal rule is outside the subset"),/^[*+] /.test(m)&&e('a list item starts with "- " (or "1. "), never * or +');const j=de.exec(m),P=le.exec(m);if(j||P){const b=j?"ul":"ol";c=null,(!t||t.t!==b)&&(t={t:b,items:[],line:y},h.push(t)),i={src:(j||P)[1],inl:null},i.inl=f(i.src),t.items.push(i);continue}if(t&&e("a paragraph line straight after a list item: indent it by two spaces, or leave a blank line"),c){c.src+=" "+m,c.inl=f(c.src);continue}c={t:"p",src:m,inl:f(m),line:y},h.push(c)}return h.map(p=>p.t==="h"?p:p.t==="p"?{t:"p",inl:p.inl,line:p.line}:{t:p.t,items:p.items.map(m=>m.inl),line:p.line})}function Y(l,a=!1){return l.map(o=>a&&o.t==="help"?`${o.v} [${o.slug}]`:o.v).join("")}function Bn(l){return l.filter(a=>a.t==="h").map(a=>({level:a.level,text:Y(a.inl)}))}function Fn(l,a=!1){const o=[];for(const n of l)if(n.t==="h"||n.t==="p")o.push(Y(n.inl,a));else for(const h of n.items)o.push("- "+Y(h,a));return o.join(`
+`)}function qn(l,a){const o=(h,c)=>{for(const t of c){if(t.t==="text"){h.append(a.text?a.text(t.v):t.v);continue}if(t.t==="b"){const d=a.el("strong");d.textContent=t.v,h.append(d);continue}const i=a.el("button","hp-link");i.type="button",i.textContent=t.v,t.t==="help"?(i.dataset.help=t.slug,i.addEventListener("click",()=>a.onHelp(t.slug,t.v))):(i.dataset.screen=t.tool+(t.path.length?"/"+t.path.join("/"):""),i.addEventListener("click",()=>a.onScreen(t.tool,t.path,t.v))),h.append(i)}},n=[];for(const h of l){if(h.t==="h"){const t=a.el("h"+(h.level+2),"hp-h"+h.level);o(t,h.inl),n.push(t);continue}if(h.t==="p"){const t=a.el("p");o(t,h.inl),n.push(t);continue}const c=a.el(h.t);for(const t of h.items){const i=a.el("li");o(i,t),c.append(i)}n.push(c)}return n}const W=Object.freeze({title:8,chain:6,heading:4,body:1}),Un=3,Yn=8,Hn=10,we=120;function Gn(l){return String(l||"").toLowerCase().replace(/([a-z0-9])[-&](?=[a-z0-9])/g,"$1")}function S(l){return Gn(l).match(/[a-z0-9]+/g)||[]}function Jn(l){return l.map((a,o)=>({slug:a.slug,title:a.title,chain:a.chain,order:o,title_t:new Set(S(a.title)),chain_t:new Set([...S(a.chain),...(a.keys||[]).flatMap(n=>S(String(n).replace(/[/-]/g," ")))]),heads:(a.headings||[]).map(n=>({text:n.text,t:new Set(S(n.text))})),body_t:new Set(S(a.body))}))}function Vn(l,a){const o=[{words:[l],prefix:l.length>=Un}],n=Object.prototype.hasOwnProperty.call(a||{},l)?String(a[l]):"";for(const h of n.split(",")){const c=S(h);c.length&&!(c.length===1&&c[0]===l)&&o.push({words:c,prefix:!1})}return o}const $n=(l,a,o)=>{if(l.has(a))return!0;if(o){for(const n of l)if(n.startsWith(a))return!0}return!1};function D(l,a){return a.some(o=>o.words.every(n=>$n(l,n,o.prefix)))}function zn(l,a,o,n=Yn){const h=[...new Set(S(String(a||"").slice(0,we)))].slice(0,Hn);if(!h.length)return[];const c=h.map(i=>Vn(i,o)),t=[];for(const i of l){let d=0;for(const y of c)D(i.title_t,y)&&(d+=W.title),D(i.chain_t,y)&&(d+=W.chain),D(i.body_t,y)&&(d+=W.body);let p=null,m=0;i.heads.forEach((y,e)=>{let f=0;for(const j of c)D(y.t,j)&&(f+=W.heading);f>m&&(m=f,p=e)}),d+=m,d>0&&t.push({slug:i.slug,title:i.title,chain:i.chain,heading:p==null?null:i.heads[p].text,score:d,order:i.order})}return t.sort((i,d)=>d.score-i.score||i.order-d.order),t.slice(0,n).map(({order:i,...d})=>d)}function Xn(l){const a=new Map;for(const o of l)for(const n of o.keys||[])a.has(n)||a.set(n,o.slug);return a}function Qn(l,a){const o=String(l||"");if(!o)return null;if(a.has(o))return{key:o,slug:a.get(o),fallback:!1};const n=o.split("/");for(;n.length>1;){n.pop();const h=n.join("/");if(a.has(h))return{key:o,slug:a.get(h),fallback:!0}}return null}const Kn=["start","shell-frame","shell-account","shell-help","shell-feedback","shell-whatsnew","shell-notify","shell-users","shell-users-lists","shell-apps","shell-claude","shell-assistant","home","tracker","tracker-invoicing","tracker-invoicing-stock","tracker-invoicing-ontrack","tracker-job","tracker-add-job","tracker-import-jobs","tracker-import-estimate","tracker-conflict","tracker-labour","tracker-statuses","tracker-budget","tracker-monthly","tracker-financials","tracker-financials-import","tracker-financials-settings","estimator","estimator-editor","estimator-library","estimator-handovers","estimator-settings","estimator-settings-types","estimator-settings-connections","crm","crm-pipeline","crm-pivot","crm-deal","crm-drive","crm-contacts","crm-activities","crm-metrics","crm-links","crm-settings","automations","automations-approvals","automations-chat","reports","reports-graph","tasks","tasks-project","tasks-my-work","tasks-templates","tasks-timeline","tasks-dashboard","tasks-calendar","tasks-fields","tasks-waiting","tasks-comments","tasks-import","settings-permissions","settings-data"],Zn={pages:Kn},et={claim:"invoice",claims:"invoice",invoice:"claim",invoices:"claim",invoicing:"claim",rate:"labour rate",overhead:"on track",stale:"re-price",reprice:"re-price, stale",kit:"assembly",kits:"assembly",assembly:"kit",deal:"opportunity",deals:"opportunity",opportunity:"deal",opportunities:"deal",pl:"profit loss, financials",profit:"financials",loss:"financials",xero:"financials import, import a month",ontrack:"on track",breakeven:"on track",hours:"labour",timesheet:"labour hours, ascora",ascora:"labour",lists:"lists, job types",jobtype:"job type, lists",status:"statuses",statuses:"status",estimate:"estimator",quote:"estimator, estimate",price:"estimator, re-price",contact:"contacts",client:"company, contacts",customer:"company, contacts",approve:"approvals",workflow:"automations",rule:"automations",bell:"notifications",alert:"notifications",bug:"feedback",request:"feedback",login:"signing in, getting started",signin:"signing in, getting started",password:"signing in, getting started",access:"users, views",permission:"users, views",role:"users",invite:"users",claude:"connected apps, claude",stock:"stock materials",materials:"stock",wizard:"adding a job",csv:"import, export",budget:"budget, opex",opex:"budget"},nt={map:et},tt=Object.assign({"./pages/automations-approvals.md":fe,"./pages/automations-chat.md":be,"./pages/automations.md":ve,"./pages/crm-activities.md":ke,"./pages/crm-contacts.md":Ae,"./pages/crm-deal.md":je,"./pages/crm-drive.md":Te,"./pages/crm-links.md":Ce,"./pages/crm-metrics.md":Se,"./pages/crm-pipeline.md":Ee,"./pages/crm-pivot.md":Oe,"./pages/crm-settings.md":xe,"./pages/crm.md":Me,"./pages/estimator-editor.md":_e,"./pages/estimator-handovers.md":Ie,"./pages/estimator-library.md":Re,"./pages/estimator-settings-connections.md":Pe,"./pages/estimator-settings-types.md":Le,"./pages/estimator-settings.md":We,"./pages/estimator.md":De,"./pages/home.md":Ne,"./pages/reports-graph.md":Be,"./pages/reports.md":Fe,"./pages/settings-data.md":qe,"./pages/settings-permissions.md":Ue,"./pages/shell-account.md":Ye,"./pages/shell-apps.md":He,"./pages/shell-assistant.md":Ge,"./pages/shell-claude.md":Je,"./pages/shell-feedback.md":Ve,"./pages/shell-frame.md":$e,"./pages/shell-help.md":ze,"./pages/shell-notify.md":Xe,"./pages/shell-users-lists.md":Qe,"./pages/shell-users.md":Ke,"./pages/shell-whatsnew.md":Ze,"./pages/start.md":en,"./pages/tasks-calendar.md":nn,"./pages/tasks-comments.md":tn,"./pages/tasks-dashboard.md":an,"./pages/tasks-fields.md":sn,"./pages/tasks-import.md":on,"./pages/tasks-my-work.md":rn,"./pages/tasks-project.md":hn,"./pages/tasks-templates.md":dn,"./pages/tasks-timeline.md":ln,"./pages/tasks-waiting.md":cn,"./pages/tasks.md":un,"./pages/tracker-add-job.md":pn,"./pages/tracker-budget.md":mn,"./pages/tracker-conflict.md":wn,"./pages/tracker-financials-import.md":yn,"./pages/tracker-financials-settings.md":gn,"./pages/tracker-financials.md":fn,"./pages/tracker-import-estimate.md":bn,"./pages/tracker-import-jobs.md":vn,"./pages/tracker-invoicing-ontrack.md":kn,"./pages/tracker-invoicing-stock.md":An,"./pages/tracker-invoicing.md":jn,"./pages/tracker-job.md":Tn,"./pages/tracker-labour.md":Cn,"./pages/tracker-monthly.md":Sn,"./pages/tracker-statuses.md":En,"./pages/tracker.md":On}),U="shell",at=2;let R=null;function st(){if(R)return R;const l=Date.now(),a=new Map;for(const[h,c]of Object.entries(tt)){const t=h.replace(/^.*\/([^/]+)\.md$/,"$1");try{const i=Pn(c,t),d=Nn(i.body,t,i.bodyLine);a.set(t,{slug:t,...i.meta,blocks:d,headings:Bn(d),body:Fn(d)})}catch(i){console.warn(`help: ${i&&i.message?i.message:"a page did not parse"}`)}}const o=(Zn.pages||[]).filter(h=>a.has(h));for(const h of[...a.keys()].sort())o.includes(h)||o.push(h);const n=o.map(h=>a.get(h));return R={pages:n,bySlug:a,byKey:Xn(n),index:Jn(n),buildMs:0},R.buildMs=Date.now()-l,R}const ce=new Set;let k=null;const ot={id:"help",kind:"dialog",open(l,a){if(k)return k.show(a||{}),k.api;const o=l,n=st(),h=document,c=window.SBA.viewkit.el,t=(s,r)=>c(s,r),i=s=>h.createTextNode(String(s)),d=(s,r,u)=>{const w=t(s,r);return w.textContent=String(u),w},p=(s,r,u)=>{const w=d("button",r,s);return w.type="button",w.addEventListener("click",u),w},m=Array.isArray(o.tools)?o.tools.slice():[],y=o.member||null,e={handle:null,mode:"centre",slug:null,key:null,fallback:!1,unresolved:null,notice:!1,back:[]},f=()=>k===e&&o.live(),j=(s,r)=>{const u=typeof o.can=="function"?o.can(s):null;return u===!0||u===!1?u:r};function P(s){if(s.tool!==U&&!m.includes(s.tool))return!1;const r=y&&Array.isArray(y.views)?y.views:[];return(s.views||[]).every(u=>u==="admin"?j("lists.write",!!y&&y.role==="admin"):u==="group-admin"?j("users.write",!!y&&y.role==="admin"&&y.scope==="group"):r.includes(u))}const b=t("div","hp-root"),G=t("div","hp-top"),J=p("Back","btn hp-back",()=>ye()),v=t("input","hp-search");v.type="search",v.placeholder="Search help",v.ariaLabel="Search help",v.autocomplete="off",v.maxLength=we;const N=p("x","btn hp-close",()=>I());N.ariaLabel="Close help",N.title="Close help",G.append(J,v,N);const T=t("div","hp-results");T.hidden=!0,T.role="listbox";const V=t("div","hp-crumb"),E=t("div","hp-body"),$=t("div","hp-foot"),z=p("All help","btn hp-all",()=>{L(),x(null)}),X=p("Copy link","btn hp-copylink",()=>ge()),Q=p("Send feedback","btn hp-feedback",()=>K()),B=t("span","hp-updated"),A=t("input","hp-copybox");A.readOnly=!0,A.hidden=!0,A.ariaLabel="The link to this page",$.append(z,X,Q,B),o.env&&o.env.demo&&(Q.hidden=!0),b.append(G,T,V,E,$,A);function I(){e.handle&&e.handle.close()}function K(){I();try{o.feedback()}catch{}}function L(){e.back.push(e.mode==="page"?{mode:"page",slug:e.slug,notice:e.notice}:{mode:"centre",unresolved:e.unresolved})}function ye(){const s=e.back.pop();s&&(s.mode==="page"?O(s.slug,s.notice):x(s.unresolved))}function Z(){J.hidden=e.back.length===0;const s=e.mode==="page";X.hidden=!s,B.hidden=!s,z.hidden=!s,A.hidden=!0,b.dataset.mode=e.mode,b.dataset.slug=s?e.slug:""}function ee(s){const r=String(s||"").split(",").map(u=>u.trim()).filter(Boolean);V.replaceChildren(...r.map((u,w)=>d("span",w===r.length-1?"hp-crumb-seg hp-crumb-last":"hp-crumb-seg",u)))}function O(s,r,u){const w=n.bySlug.get(s);if(!w){x(s);return}e.mode="page",e.slug=s,e.notice=!!r&&!P(w),ee(w.chain);const _=[];if(e.notice&&_.push(d("p","hp-notice",`You do not have this tool. Ask ${w.ask}.`)),_.push(...qn(w.blocks,{el:t,text:i,onHelp:g=>{L(),O(g,!0)},onScreen:(g,C)=>{I(),o.nav.go(g,C)}})),E.replaceChildren(..._),B.textContent=`Updated in ${w.reviewed}`,Z(),E.scrollTop=0,u){const g=[...E.querySelectorAll("h3, h4, h5")].find(C=>C.textContent===u);g&&typeof g.scrollIntoView=="function"&&g.scrollIntoView({block:"start"})}}function ne(s){const r=t("ul","hp-list");for(const u of s){const w=t("li");w.append(p(u.title,"hp-link hp-page",()=>{L(),O(u.slug,!0)})),w.lastChild.dataset.slug=u.slug,r.append(w)}return r}function te(s){const r=n.pages.filter(w=>w.tool===s);if(!r.length)return null;const u=t("section","hp-tool");return u.dataset.tool=s,u.append(d("h4","hp-tool-h",String(r[0].chain).split(",")[0].trim()),ne(r)),u}function x(s){e.mode="centre",e.slug=null,e.notice=!1,e.unresolved=s||null,ee("All help");const r=[];if(s){const g=t("div","hp-missing");g.append(d("p","","No help page for this screen yet."),d("small","hp-key",String(s))),r.push(g)}const u=t("section","hp-group hp-mine");u.append(d("h3","","Your tools"));for(const g of m){const C=te(g);C&&u.append(C)}r.push(u);const w=[];for(const g of n.pages)g.tool!==U&&!m.includes(g.tool)&&!w.includes(g.tool)&&w.push(g.tool);if(w.length){const g=t("details","hp-group hp-others");g.append(d("summary","","Other tools"),d("p","hp-muted","Pages for tools you do not have"));for(const C of w){const re=te(C);re&&g.append(re)}r.push(g)}const _=n.pages.filter(g=>g.tool===U);if(_.length){const g=t("section","hp-group hp-platform");g.append(d("h3","","The platform"),ne(_)),r.push(g)}E.replaceChildren(...r),Z(),E.scrollTop=0}let M=[];function ae(){const s=v.value;if(s.trim().length<at){M=[],T.hidden=!0,T.replaceChildren();return}if(M=zn(n.index,s,nt.map||{}),M.length)T.replaceChildren(...M.map(r=>{const u=t("button","hp-result");return u.type="button",u.role="option",u.dataset.slug=r.slug,u.append(d("span","hp-result-t",r.title),d("span","hp-result-c",r.heading?`${r.chain}: ${r.heading}`:r.chain)),u.addEventListener("click",()=>se(r)),u}));else{const r=t("p","hp-none");r.append(i(`Nothing found for ${s.trim()}: try another word`+(o.env&&o.env.demo?".":", or "))),o.env&&o.env.demo||r.append(p("send feedback","hp-link",()=>K())),T.replaceChildren(r)}T.hidden=!1}function F(){v.value="",ae()}function se(s){F(),L(),O(s.slug,!0,s.heading)}v.addEventListener("input",ae),v.addEventListener("keydown",s=>{s.key==="Enter"&&M.length&&(s.preventDefault(),se(M[0]))});function ge(){if(e.mode!=="page")return;const s=location.origin+location.pathname+"?help="+e.slug,r=()=>{if(f()){A.value=s,A.hidden=!1;try{A.focus(),A.select()}catch{}}};let u=null;try{u=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(s):null}catch{u=null}if(!u){r();return}u.then(()=>{f()&&o.toast&&o.toast.show("Link copied.",!0)},r)}function q(s){if(e.back=[],e.key=s.key||null,e.fallback=!1,e.unresolved=null,s.slug!=null){const r=String(s.slug);me.test(r)&&n.bySlug.has(r)?O(r,!0):x(r||"?")}else if(s.key){const r=Qn(s.key,n.byKey);r?(e.fallback=r.fallback,r.fallback&&!ce.has(r.key)&&(ce.add(r.key),console.warn(`help: fallback ${r.key} to ${r.slug}`)),O(r.slug,!1)):x(s.key)}else x(null);if(F(),e.handle)try{v.focus()}catch{}}const oe=Object.freeze({close:I,isOpen:()=>k===e,show:s=>{k===e&&q(s||{})},state:()=>({open:k===e,mode:e.mode,key:e.key,slug:e.slug,fallback:e.fallback,unresolved:e.unresolved,notice:e.notice,back:e.back.length,pages:n.pages.length,buildMs:n.buildMs})});e.show=q,e.api=oe,k=e;let ie=()=>{};try{q(a||{}),e.handle=o.modal.open({title:"Help",size:"lg",content:b,backdropClose:!0,canClose:()=>v.value?(F(),!1):!0,onClose:()=>{k===e&&(k=null);try{ie()}catch{}if(typeof o.closed=="function")try{o.closed()}catch{}}})}catch(s){throw k===e&&(k=null),s}try{const s=o.onLeave(()=>I());typeof s=="function"&&(ie=s)}catch{}return oe}};export{ot as default};

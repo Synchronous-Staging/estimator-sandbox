@@ -1,8 +1,8 @@
 {
  "version": "v3.86.1",
  "env": "sandbox",
- "built_at": "2026-12-20T08:07:41.427Z",
- "closure_sha256": "f854691743c3c73bfe710d09552431e657a3df63aaadb7686bcc492c369e963a",
+ "built_at": "2026-12-20T11:03:48.011Z",
+ "closure_sha256": "348622f8fb9752552221810aeb1f2820a228fbcf0a22cc6dd16cbe7272df0d7a",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -16,15 +16,15 @@
   },
   "index.html": {
    "bytes": 344331,
-   "sha256": "d6ce44037c28ef97fa66d075174089fba2210332e7806b9c01913f22dc1104f4"
+   "sha256": "1cd6e489c234082b068ada3d3715e9e10c402a84fc5f0fe5ef32b98ee3c4b714"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
    "sha256": "9b2bdae92e788e01bd47a88e9f0ef9a4d841b041c9c786377abbb03550f6c60b"
   },
-  "modules/assistant-anygsW26.js": {
-   "bytes": 32850,
-   "sha256": "58750c542f884dacacf28b28adf4b1082d53253d48cb45129d1696921b974e5b"
+  "modules/assistant-DmBC1UQj.js": {
+   "bytes": 33571,
+   "sha256": "bb2013715b1ce956262832ed4350d356ce991427aa2f037388efe1fbd53d1665"
   },
   "modules/automations-Dga-3zV3.js": {
    "bytes": 106428,
@@ -66,9 +66,9 @@
    "bytes": 1866,
    "sha256": "771fed281eeb499b287144a060218555ecc0f4d7c4282eadc233e17dc6f7d11d"
   },
-  "modules/help-BEpknrEm.js": {
-   "bytes": 270516,
-   "sha256": "5ea9df3c5c330c766f1d1a1b207c4334b70cda24ffdba8e490e4d08e06dfe0d5"
+  "modules/help-DdyWs_vB.js": {
+   "bytes": 289790,
+   "sha256": "3f75551125f28f87c6940485318bce3d9d4a821bbf2d6f5c44afeda0c303302c"
   },
   "modules/help-mFBB5h9M.css": {
    "bytes": 3059,
@@ -106,13 +106,13 @@
    "bytes": 105886,
    "sha256": "c8c59f105ad0a6f0d9a01e74383125a659165dec36893c4cb56009083f439d15"
   },
-  "modules/tasks-D2HuE-c4.css": {
-   "bytes": 26327,
-   "sha256": "b245e5e648bdb241b537d6f4d32f37eac4c8d6405ffef802d58734c27d67b410"
+  "modules/tasks-BzbG5zHJ.js": {
+   "bytes": 148458,
+   "sha256": "d6add6736038175b31562cc7b57b74cadd1de08ec2b26a673e6afec37f687f40"
   },
-  "modules/tasks-DXgc9cGB.js": {
-   "bytes": 148767,
-   "sha256": "df1d3a16c3331f2f5a6c02457857ed0badfeed283985169de322af1e11f2c6ba"
+  "modules/tasks-CkU_za2I.css": {
+   "bytes": 26296,
+   "sha256": "1add0d65a1784cd481ef393d32071794dfac8a5ea8ab82dde00c5b6128c895c4"
   },
   "modules/tasks-calendar-DGMIJDci.js": {
    "bytes": 20598,
@@ -138,21 +138,21 @@
    "bytes": 9903,
    "sha256": "ddd4b205d69599ca83f064aa129d50c97fddda9e200403e8060317355946758a"
   },
+  "modules/tasks-filter-BVJXTXWX.js": {
+   "bytes": 20794,
+   "sha256": "f78d46fc675510f12c81872fd6f533993e8e985e9343d927574b3ee744fa8478"
+  },
   "modules/tasks-filter-CNWr9JEw.css": {
    "bytes": 1313,
    "sha256": "f108eeb4e58ae583c758a8519821f3003e3d258d5a8fb978b5d75d1108efedea"
   },
-  "modules/tasks-filter-if3beeqg.js": {
-   "bytes": 19820,
-   "sha256": "48cdb2c446889694921a450f408a19aa9efe6aa48fa0951239dbdc182bbbeaa8"
+  "modules/tasks-import-6LqgxZLv.js": {
+   "bytes": 19881,
+   "sha256": "04675d6b31d5953e05b1938d2f1e929028097212d2f0de76e67af5cd65b4b753"
   },
-  "modules/tasks-import-C4NmUpRq.js": {
-   "bytes": 19182,
-   "sha256": "a7ee34da23616b819e6eb02085f2c5c8e5f03dc8f53db75db984715384e83451"
-  },
-  "modules/tasks-import-gHrvj5vi.css": {
-   "bytes": 3426,
-   "sha256": "3ec9829fbfa059a51bf04970e11cddea6cf22d483422f4082993852cdfe4a5bf"
+  "modules/tasks-import-DxotbgxI.css": {
+   "bytes": 3457,
+   "sha256": "7cec59f9cc5787ed27794c7109db1cd5f33d8061562b8f4cf584028d2019cdfb"
   },
   "modules/tasks-project-extras-C4nSTJCI.js": {
    "bytes": 4504,
@@ -170,9 +170,9 @@
    "bytes": 3276,
    "sha256": "4b5b4bcfe407ee9e8990730774f58c24b24d823a4ab1e5a7030435b7cb65181b"
   },
-  "modules/tasks-templates-CZeIlk6M.js": {
-   "bytes": 15262,
-   "sha256": "8163bcf5c892d08c0d8b453cde91e575c1899b28ca89a33a339c12544984cfc3"
+  "modules/tasks-templates-DBjLv0Ay.js": {
+   "bytes": 15320,
+   "sha256": "f80cd8e46d237f07c54b477fbecc33dcc99a07c911d021a5ca3bc9cf22604e64"
   },
   "modules/tasks-templates-DqpC3sVD.css": {
    "bytes": 805,
@@ -244,7 +244,7 @@
    "capability": null,
    "css": "modules/assistant-2fIZ4Dou.css",
    "id": "assistant",
-   "js": "modules/assistant-anygsW26.js",
+   "js": "modules/assistant-DmBC1UQj.js",
    "kind": "dialog",
    "title": "Ask"
   },
@@ -314,12 +314,12 @@
   "help": {
    "budget": {
     "css": 10000,
-    "js": 274000
+    "js": 292000
    },
    "capability": null,
    "css": "modules/help-mFBB5h9M.css",
    "id": "help",
-   "js": "modules/help-BEpknrEm.js",
+   "js": "modules/help-DdyWs_vB.js",
    "kind": "dialog",
    "title": "Help"
   },
@@ -375,9 +375,9 @@
     "js": 158000
    },
    "capability": "tasks",
-   "css": "modules/tasks-D2HuE-c4.css",
+   "css": "modules/tasks-CkU_za2I.css",
    "id": "tasks",
-   "js": "modules/tasks-DXgc9cGB.js",
+   "js": "modules/tasks-BzbG5zHJ.js",
    "title": "Tasks",
    "widgets": true
   },
@@ -425,7 +425,7 @@
    "capability": "tasks",
    "css": "modules/tasks-filter-CNWr9JEw.css",
    "id": "tasks-filter",
-   "js": "modules/tasks-filter-if3beeqg.js",
+   "js": "modules/tasks-filter-BVJXTXWX.js",
    "kind": "dialog",
    "title": "Tasks filter, sort and group"
   },
@@ -435,9 +435,9 @@
     "js": 30000
    },
    "capability": "tasks",
-   "css": "modules/tasks-import-gHrvj5vi.css",
+   "css": "modules/tasks-import-DxotbgxI.css",
    "id": "tasks-import",
-   "js": "modules/tasks-import-C4NmUpRq.js",
+   "js": "modules/tasks-import-6LqgxZLv.js",
    "kind": "dialog",
    "title": "Import tasks from a CSV file"
   },
@@ -473,7 +473,7 @@
    "capability": "tasks",
    "css": "modules/tasks-templates-DqpC3sVD.css",
    "id": "tasks-templates",
-   "js": "modules/tasks-templates-CZeIlk6M.js",
+   "js": "modules/tasks-templates-DBjLv0Ay.js",
    "kind": "dialog",
    "title": "Tasks templates and links"
   },
