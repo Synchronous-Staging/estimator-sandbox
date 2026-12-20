@@ -1,8 +1,8 @@
 {
  "version": "v3.86.1",
  "env": "sandbox",
- "built_at": "2026-12-20T00:24:12.435Z",
- "closure_sha256": "8940863e9ee661dbe64abff4f492f8548d8859f7f91f52f370f8b2353a6b9682",
+ "built_at": "2026-12-20T06:48:14.379Z",
+ "closure_sha256": "80c1542e1a20236ea248b68ff41b116f4d83aac7b7fd9add9b903a06863e6487",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -15,8 +15,8 @@
    "sha256": "9cdf5918d75e3c5e5a0cc9366f6d83725bbfbfd11b05391c99e9669dca5c477b"
   },
   "index.html": {
-   "bytes": 343411,
-   "sha256": "c807e345cabb87cf6fd16170da6a7fee24ecd46598b3e1bd1deddb7f2d2e357e"
+   "bytes": 344331,
+   "sha256": "dc8b88cbf173bb7830692a8e49f08b17a3faffab8cda8a5edf4b5a22ec176eba"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
@@ -42,13 +42,13 @@
    "bytes": 11212,
    "sha256": "d032afe5f9184121acbcc1eec66c9c23f17df726e7e7df26361ed16da89bc6db"
   },
-  "modules/crm-BK6oH06L.js": {
-   "bytes": 873720,
-   "sha256": "52b0c46fbb6b936f293a4b1b6508e91f437dbb4744933ed198ebba73206a910d"
-  },
   "modules/crm-Bpkpdi12.css": {
    "bytes": 85973,
    "sha256": "c4bbcccf58692c6d6b6962b9b12cb2bffe62d87a7901b1c9509272798692ae74"
+  },
+  "modules/crm-DJggcVYA.js": {
+   "bytes": 873738,
+   "sha256": "9bd4ecb0cb1b0f9ab494e69443a3c369d56b4e53200867ee77a31d45cbc6f00c"
   },
   "modules/estimator-3a2d0e29.css": {
    "bytes": 26373,
@@ -90,6 +90,14 @@
    "bytes": 108500,
    "sha256": "aeec18ff5c438eda0f260c370a6538b0650be8e624bdd07c75e78a4f2e921969"
   },
+  "modules/richtext-editor-BIT-x8kO.css": {
+   "bytes": 7732,
+   "sha256": "f429c1a02dd0e1311e77ee00bc2d647c39fdce833002c2fd0d952362abff241b"
+  },
+  "modules/richtext-editor-D9W0S3MO.js": {
+   "bytes": 492649,
+   "sha256": "3f5edf4fad4965e2593c43088ba6fb5a4cca884c1d2fceb6c3d3f8d077dcc5c5"
+  },
   "modules/settings-BV6Ys1xL.css": {
    "bytes": 8628,
    "sha256": "1ae1db234595792802ad2f6936396dec6fcc417ea91fd3fe4eca81c0792bdf57"
@@ -98,13 +106,13 @@
    "bytes": 105886,
    "sha256": "c8c59f105ad0a6f0d9a01e74383125a659165dec36893c4cb56009083f439d15"
   },
-  "modules/tasks-CIkPtDgG.js": {
-   "bytes": 144206,
-   "sha256": "c48de9df5740c94340947220c72bf3895da130fa9a867cb0ad296052e16e2aa8"
+  "modules/tasks-CkU_za2I.css": {
+   "bytes": 26296,
+   "sha256": "1add0d65a1784cd481ef393d32071794dfac8a5ea8ab82dde00c5b6128c895c4"
   },
-  "modules/tasks-CP22zTBU.css": {
-   "bytes": 25804,
-   "sha256": "fb26e8f7adcd2fdaba8639dbe1db5e78cd74d7e339376ce01a9bf617fd90e461"
+  "modules/tasks-DzbM5ZM7.js": {
+   "bytes": 147261,
+   "sha256": "f80c89b252deb5255675f564ab9df0fa89d28247524def2b9822ed93b4da55e3"
   },
   "modules/tasks-calendar-DGMIJDci.js": {
    "bytes": 20598,
@@ -122,6 +130,22 @@
    "bytes": 4725,
    "sha256": "70fa3437b7d47d67a40d514c86dfd446373838c1a87c9c5880c37fa80730d13d"
   },
+  "modules/tasks-fields-CQ4zhLHl.css": {
+   "bytes": 1681,
+   "sha256": "2eaba0e37314319f20c647b5c632a34d072c788796f1537229d5d972df45587e"
+  },
+  "modules/tasks-fields-CWfVhmWy.js": {
+   "bytes": 9903,
+   "sha256": "ddd4b205d69599ca83f064aa129d50c97fddda9e200403e8060317355946758a"
+  },
+  "modules/tasks-filter-CNWr9JEw.css": {
+   "bytes": 1313,
+   "sha256": "f108eeb4e58ae583c758a8519821f3003e3d258d5a8fb978b5d75d1108efedea"
+  },
+  "modules/tasks-filter-if3beeqg.js": {
+   "bytes": 19820,
+   "sha256": "48cdb2c446889694921a450f408a19aa9efe6aa48fa0951239dbdc182bbbeaa8"
+  },
   "modules/tasks-import-BJUqoBvS.js": {
    "bytes": 19170,
    "sha256": "8d8451eb5a9620a70b729be9f449d3b08a919f966d5eb2170e4850bbb2d39494"
@@ -137,6 +161,14 @@
   "modules/tasks-project-extras-DwIsQyUh.css": {
    "bytes": 855,
    "sha256": "d6cdaca8277ea4a15bea451341dd5cba1d74618ac2852830e01e17d556c7741f"
+  },
+  "modules/tasks-teams-DOpnvs-T.css": {
+   "bytes": 97,
+   "sha256": "614e634cd1820cf4a64f47e88bfd0f19583935f101edfc84bc3ee046f658f466"
+  },
+  "modules/tasks-teams-Rt-wz4eB.js": {
+   "bytes": 3276,
+   "sha256": "4b5b4bcfe407ee9e8990730774f58c24b24d823a4ab1e5a7030435b7cb65181b"
   },
   "modules/tasks-templates-CZeIlk6M.js": {
    "bytes": 15262,
@@ -247,7 +279,7 @@
    "capability": "crm",
    "css": "modules/crm-Bpkpdi12.css",
    "id": "crm",
-   "js": "modules/crm-BK6oH06L.js",
+   "js": "modules/crm-DJggcVYA.js",
    "title": "CRM",
    "widgets": true
   },
@@ -314,6 +346,18 @@
    "title": "Reports",
    "widgets": true
   },
+  "richtext-editor": {
+   "budget": {
+    "css": 8500,
+    "js": 583000
+   },
+   "capability": null,
+   "css": "modules/richtext-editor-BIT-x8kO.css",
+   "id": "richtext-editor",
+   "js": "modules/richtext-editor-D9W0S3MO.js",
+   "kind": "dialog",
+   "title": "Editor"
+  },
   "settings": {
    "budget": {
     "css": 14000,
@@ -331,9 +375,9 @@
     "js": 158000
    },
    "capability": "tasks",
-   "css": "modules/tasks-CP22zTBU.css",
+   "css": "modules/tasks-CkU_za2I.css",
    "id": "tasks",
-   "js": "modules/tasks-CIkPtDgG.js",
+   "js": "modules/tasks-DzbM5ZM7.js",
    "title": "Tasks",
    "widgets": true
   },
@@ -361,6 +405,30 @@
    "kind": "dialog",
    "title": "Tasks project dashboard"
   },
+  "tasks-fields": {
+   "budget": {
+    "css": 1900,
+    "js": 11400
+   },
+   "capability": "tasks",
+   "css": "modules/tasks-fields-CQ4zhLHl.css",
+   "id": "tasks-fields",
+   "js": "modules/tasks-fields-CWfVhmWy.js",
+   "kind": "dialog",
+   "title": "Tasks custom fields"
+  },
+  "tasks-filter": {
+   "budget": {
+    "css": 1500,
+    "js": 24000
+   },
+   "capability": "tasks",
+   "css": "modules/tasks-filter-CNWr9JEw.css",
+   "id": "tasks-filter",
+   "js": "modules/tasks-filter-if3beeqg.js",
+   "kind": "dialog",
+   "title": "Tasks filter, sort and group"
+  },
   "tasks-import": {
    "budget": {
     "css": 6000,
@@ -384,6 +452,18 @@
    "js": "modules/tasks-project-extras-C4nSTJCI.js",
    "kind": "dialog",
    "title": "Tasks project overview extras"
+  },
+  "tasks-teams": {
+   "budget": {
+    "css": 120,
+    "js": 4000
+   },
+   "capability": "tasks",
+   "css": "modules/tasks-teams-DOpnvs-T.css",
+   "id": "tasks-teams",
+   "js": "modules/tasks-teams-Rt-wz4eB.js",
+   "kind": "dialog",
+   "title": "Tasks teams"
   },
   "tasks-templates": {
    "budget": {
