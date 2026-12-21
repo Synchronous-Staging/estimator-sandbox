@@ -3233,9 +3233,10 @@ One bar sits above the list: **Filter**, **Sort**, **Group**, **Options** and a 
 every project you can see, not only the tasks shown. Type words from a task's name, description or job number, or its
 project's name, to search.
 
-**Filter** starts at **Incomplete**. Add rules for the champion, the helpers, either of them, the project, the section,
-the dates, the type, waiting, the job number or the hours. Custom fields are not offered here, as they differ between
-projects.
+**Filter** starts at your incomplete tasks: **Incomplete**, and **Champion or helper** is you. Take a rule off, or
+**Clear**, to see every task; a list you clear stays that way. Add rules for the champion, the helpers, either of them,
+the project, the section, the dates, the type, waiting, the job number or the hours. Custom fields are not offered here,
+as they differ between projects.
 **Group** starts at **Project**; it can also be the champion, the due date, done, or **None**. Your choices are kept in
 this browser. **Show more** loads the next 100 tasks.
 

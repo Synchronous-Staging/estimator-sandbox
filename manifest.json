@@ -1,8 +1,8 @@
 {
  "version": "v3.86.1",
  "env": "sandbox",
- "built_at": "2026-12-21T01:31:35.631Z",
- "closure_sha256": "a5a538cbcc29619335efe09400e47e4a6c8902407fe9c190e9db3a685d8e3ab5",
+ "built_at": "2026-12-21T07:16:32.734Z",
+ "closure_sha256": "5da9c608e3c0a65b425d0a84471d621c8219117e265ddbf97c7cd084b4d5bbd7",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -16,7 +16,7 @@
   },
   "index.html": {
    "bytes": 344355,
-   "sha256": "68a34f633b93f98619d116ca6a454abd74ebde4b8829cd6ba3e18e963b2f03c0"
+   "sha256": "bb9bb13c87b0ceebe41fd48b018aa4bee7cefc6dca5b4412f358cf0748ee0d3a"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
@@ -66,9 +66,9 @@
    "bytes": 1866,
    "sha256": "771fed281eeb499b287144a060218555ecc0f4d7c4282eadc233e17dc6f7d11d"
   },
-  "modules/help-A4FDd8V-.js": {
-   "bytes": 290195,
-   "sha256": "d8b30cafeaf69d5290c33f8ec09d2b355786f76c2b1ea8ddac49da4312520a58"
+  "modules/help-OE-HeqeD.js": {
+   "bytes": 290336,
+   "sha256": "6bd908d82acb05220a266ec1606087fab0228a9970a63b5c19f8dc6aa0a6adbd"
   },
   "modules/help-mFBB5h9M.css": {
    "bytes": 3059,
@@ -142,9 +142,9 @@
    "bytes": 1313,
    "sha256": "f108eeb4e58ae583c758a8519821f3003e3d258d5a8fb978b5d75d1108efedea"
   },
-  "modules/tasks-filter-Cbzzr2sV.js": {
-   "bytes": 21784,
-   "sha256": "f154b03cd748cb78d3cecfb84847f742ecad31bd1335546e9166f910a916d615"
+  "modules/tasks-filter-DFK4SlHE.js": {
+   "bytes": 21989,
+   "sha256": "eb18c9325a79d25f368bf82434d3fe1ab64617c2b1b0cb6fc0e0dc5ea5065ae5"
   },
   "modules/tasks-import-6LqgxZLv.js": {
    "bytes": 19881,
@@ -319,7 +319,7 @@
    "capability": null,
    "css": "modules/help-mFBB5h9M.css",
    "id": "help",
-   "js": "modules/help-A4FDd8V-.js",
+   "js": "modules/help-OE-HeqeD.js",
    "kind": "dialog",
    "title": "Help"
   },
@@ -425,7 +425,7 @@
    "capability": "tasks",
    "css": "modules/tasks-filter-CNWr9JEw.css",
    "id": "tasks-filter",
-   "js": "modules/tasks-filter-Cbzzr2sV.js",
+   "js": "modules/tasks-filter-DFK4SlHE.js",
    "kind": "dialog",
    "title": "Tasks filter, sort and group"
   },
