@@ -1,8 +1,8 @@
 {
  "version": "v3.91",
  "env": "sandbox",
- "built_at": "2026-12-21T20:09:17.226Z",
- "closure_sha256": "61aeadaabe8765b3dbff044c3fbe198614313651b4d33a2b761250713b752b24",
+ "built_at": "2026-12-21T21:34:51.065Z",
+ "closure_sha256": "07e6c5750ec531e0dc90d1301e5c3fc6394293e5df643765b9bae5d1ea64aabf",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -15,8 +15,8 @@
    "sha256": "9cdf5918d75e3c5e5a0cc9366f6d83725bbfbfd11b05391c99e9669dca5c477b"
   },
   "index.html": {
-   "bytes": 355778,
-   "sha256": "7661cdcaaacb6d253078d854acd27feda9ae0d01bd643e501bb052aac55f16e9"
+   "bytes": 361005,
+   "sha256": "f2207afc88851770a0e7933d6629435edbd9d661cb61720d88fb4576fb2e71e0"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
@@ -66,9 +66,9 @@
    "bytes": 1866,
    "sha256": "771fed281eeb499b287144a060218555ecc0f4d7c4282eadc233e17dc6f7d11d"
   },
-  "modules/help-AOrJX6se.js": {
-   "bytes": 308946,
-   "sha256": "02e486fb390512e9c0efab2cba8d1c4c541ef61ddad3a0997fc15384e8055687"
+  "modules/help-ZjLg-Ozw.js": {
+   "bytes": 309329,
+   "sha256": "24f91bd58e4a7b3d9fa7341c38f68e2a630034761ca51f388f684659546efa66"
   },
   "modules/help-mFBB5h9M.css": {
    "bytes": 3059,
@@ -359,7 +359,7 @@
    "capability": null,
    "css": "modules/help-mFBB5h9M.css",
    "id": "help",
-   "js": "modules/help-AOrJX6se.js",
+   "js": "modules/help-ZjLg-Ozw.js",
    "kind": "dialog",
    "title": "Help"
   },
