@@ -3235,7 +3235,7 @@ one of your projects, given to you. A Tasks approver can pick another person to 
 
 One bar sits above the list: **Filter**, **Sort**, **Group**, **Options** and a search box. Each works on every task of
 every project you can see, not only the tasks shown. Type words from a task's name, description or job number, or its
-project's name, to search.
+project's name, to search. Checklist items stay with their task: they are not listed or counted here.
 
 **Filter** starts at your incomplete tasks: **Incomplete**, and **Champion or helper** is you. Take a rule off, or
 **Clear**, to see every task; a list you clear stays that way. Add rules for the champion, the helpers, either of them,
@@ -3450,10 +3450,11 @@ is done. The links are in the **Links** panel of the open task.
 
 ## Adding a link
 
-Under **Links**, choose **This task waits on**, **This task comes before** or **Related to**, pick the other task and
-press **Add link**. Anyone who can change one of the two tasks can add a link. A waiting link can have a lag in working
-days: the task may start that many working days after the other is due. With no lag it may start on the day the other
-is due. A loop of tasks waiting on each other, or the same link twice, is refused.
+Under **Links**, choose **This task waits on**, **This task comes before** or **Related to**, pick the other task (a
+checklist item is not offered: it is part of its task) and press **Add link**. Anyone who can change one of the two
+tasks can add a link. A waiting link can have a lag in working days: the task may start that many working days after the
+other is due. With no lag it may start on the day the other is due. A loop of tasks waiting on each other, or the same
+link twice, is refused.
 
 ## While a task waits
 
