@@ -1,8 +1,8 @@
 {
- "version": "v3.92",
+ "version": "v3.93",
  "env": "sandbox",
- "built_at": "2026-12-23T05:06:42.197Z",
- "closure_sha256": "2cbcb6f4bf20c83c925a0c0e8074bd6c4d6783f405fa892b800b0ba05106fd4d",
+ "built_at": "2026-12-24T17:04:49.745Z",
+ "closure_sha256": "294d5f6fed17f0da48c900881616300e5cfb72c3786ac3fc8c9f4a82e3ef068a",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -15,8 +15,8 @@
    "sha256": "9cdf5918d75e3c5e5a0cc9366f6d83725bbfbfd11b05391c99e9669dca5c477b"
   },
   "index.html": {
-   "bytes": 361899,
-   "sha256": "1c18060f77feb6497b10ce7be279c06275a958d518990bc9f13294cfdf4ad5d8"
+   "bytes": 363841,
+   "sha256": "0667e41b6f81e867c25261816b63241d2828e8f70924c26ea70b38e308f5e128"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
@@ -42,9 +42,9 @@
    "bytes": 11212,
    "sha256": "d032afe5f9184121acbcc1eec66c9c23f17df726e7e7df26361ed16da89bc6db"
   },
-  "modules/crm-BQm9QU5z.js": {
-   "bytes": 874240,
-   "sha256": "8d17055a94c3ee57ca8a68ee5c880201c67c02b622efc26ff2f6aa74b2800c6c"
+  "modules/crm-2DgRrvBO.js": {
+   "bytes": 874256,
+   "sha256": "f82a4a06079a458c3bb0ef42be40defdfc899b1fec0f50caf4c36220788ce0d3"
   },
   "modules/crm-Bpkpdi12.css": {
    "bytes": 85973,
@@ -66,9 +66,9 @@
    "bytes": 1866,
    "sha256": "771fed281eeb499b287144a060218555ecc0f4d7c4282eadc233e17dc6f7d11d"
   },
-  "modules/help-CmUXmv4o.js": {
-   "bytes": 309065,
-   "sha256": "8e7edd42f4d81dddf1b1be9668645b1c3b22c29838b5d7c8096141376bc7263d"
+  "modules/help-DPAKwu7q.js": {
+   "bytes": 311433,
+   "sha256": "ff86baeff164754e4e9d27ee63814e0cc28735f621d346d2e8b74a5a0a2e68e3"
   },
   "modules/help-mFBB5h9M.css": {
    "bytes": 3059,
@@ -102,33 +102,33 @@
    "bytes": 8628,
    "sha256": "1ae1db234595792802ad2f6936396dec6fcc417ea91fd3fe4eca81c0792bdf57"
   },
-  "modules/settings-Cn8XriFs.js": {
-   "bytes": 105889,
-   "sha256": "1eb2fad1420215f5083981c4ba65e49aebeacd0222c2cd105a679fed65236ef2"
+  "modules/settings-DxEgUQEE.js": {
+   "bytes": 108037,
+   "sha256": "a0678898fc9b808f5fce02e6f2042f54de6fe7911afb3c1e3f5cbf597d57b7d0"
   },
-  "modules/tasks-CKMi5KrH.css": {
-   "bytes": 26298,
-   "sha256": "d9ac741f400e400f2ce1d2599cfa3f5af1df94c74f0fb69a1afdf5d5f41e5239"
+  "modules/tasks-DYrM3-4Z.js": {
+   "bytes": 149626,
+   "sha256": "52302c4fd33e6eeafafa5831ef68fc42ad2c96bd47b3e6885e3b6aaac7755e98"
   },
-  "modules/tasks-DKQ5PS_-.js": {
-   "bytes": 148496,
-   "sha256": "eb4f9ff4680ba871a23502a2fd9b861011f35bf9a57b33961a2a7add440f79e9"
+  "modules/tasks-PNOu2Eoz.css": {
+   "bytes": 26380,
+   "sha256": "57d7022c5f7a9041cb907dc006ee03409959f42d25611418675fe46374d594db"
   },
-  "modules/tasks-calendar-B71oIKLR.js": {
-   "bytes": 20915,
-   "sha256": "34cca0bbc030804b587bc354d70d39f40c673257a568ea3d349ac5fb71c34417"
+  "modules/tasks-calendar-UAvDFukS.css": {
+   "bytes": 8222,
+   "sha256": "b7bb5c19d187c6941b848ab45a613bb9a028a583eb58478ecd165bb0bac15f0c"
   },
-  "modules/tasks-calendar-SW9jhd0N.css": {
-   "bytes": 8026,
-   "sha256": "2fd0e7f379e70d4cd79668ecf535965233e08dbb81a58be8c206d8d9ac739c9f"
+  "modules/tasks-calendar-X7JKJO90.js": {
+   "bytes": 22192,
+   "sha256": "53cbfb3d4b0d77feb5dbe297278d4c3bc43e075821fa6e48824876f41c4d5b35"
   },
-  "modules/tasks-dashboard-BtiNljbx.js": {
-   "bytes": 12818,
-   "sha256": "53b78f2557eeb98f56c519edadda32e99364f3bb376d0904b1575736eedae538"
+  "modules/tasks-dashboard-DIl5rfI6.js": {
+   "bytes": 13291,
+   "sha256": "2128c382580b2c4b8fbf2cf693976fc049b697e4aca8516b67538192225a9fd9"
   },
-  "modules/tasks-dashboard-C0Bq7sss.css": {
-   "bytes": 4725,
-   "sha256": "70fa3437b7d47d67a40d514c86dfd446373838c1a87c9c5880c37fa80730d13d"
+  "modules/tasks-dashboard-WWvIMq-e.css": {
+   "bytes": 4938,
+   "sha256": "a1f4f93d9d61f7a28ccd72289152590661763bfa3b6d52a3750a7bcc35e1b151"
   },
   "modules/tasks-fields-8T0oyzcj.js": {
    "bytes": 10341,
@@ -142,13 +142,13 @@
    "bytes": 1313,
    "sha256": "f108eeb4e58ae583c758a8519821f3003e3d258d5a8fb978b5d75d1108efedea"
   },
-  "modules/tasks-filter-zOkk46eh.js": {
-   "bytes": 22305,
-   "sha256": "6481650149360ecf1360546b607b5ae34da4d39514ccdb7f8321788cd1a151a2"
+  "modules/tasks-filter-CoHP7cyK.js": {
+   "bytes": 22386,
+   "sha256": "54d87a7f753be66957910ab4fb91af154546b7b92b26563c650d857b80da5488"
   },
-  "modules/tasks-import-6LqgxZLv.js": {
-   "bytes": 19881,
-   "sha256": "04675d6b31d5953e05b1938d2f1e929028097212d2f0de76e67af5cd65b4b753"
+  "modules/tasks-import-Crx_85LO.js": {
+   "bytes": 19923,
+   "sha256": "6d7a17630f5590c90a32c4ca4af92bc88d04c6b7e040eae28ce43bea9b913541"
   },
   "modules/tasks-import-DxotbgxI.css": {
    "bytes": 3457,
@@ -178,45 +178,53 @@
    "bytes": 805,
    "sha256": "6ad71dc0712a0d8bd67cbb109858b789c8f03307ae2128117e3d95cbcd0404f9"
   },
-  "modules/tasks-timeline-BiJ82YKS.js": {
-   "bytes": 80859,
-   "sha256": "e047542c2f06ee865dc2ea17bd1b7aea1551f58a898f5a0298939ebaf2765df9"
+  "modules/tasks-timeline-BxRX-tcw.js": {
+   "bytes": 81034,
+   "sha256": "4cd8803eadb40f80c6734d0f1f8bda4cf18a476f3e52bb976e5d7ecb56317f83"
   },
   "modules/tasks-timeline-OBNvAwlA.css": {
    "bytes": 22826,
    "sha256": "914a30668da03ecad0648b70549e5795f28c813f66cada767f9eb7799886845e"
   },
-  "modules/tasks-workshop-C-ZowqLn.js": {
-   "bytes": 36509,
-   "sha256": "5a94a0f3e4225d74fb6a26e51937634edfe8e41fcba59c6588d7676925102269"
+  "modules/tasks-workshop-Cf1qFicw.js": {
+   "bytes": 39564,
+   "sha256": "e41db2530f4de7eda5d895fbc870e9b0c14df554df2547831b2f243199f0ff62"
   },
-  "modules/tasks-workshop-f0u-Q5_X.css": {
-   "bytes": 9209,
-   "sha256": "41cd4a63d98ea276e87744da66959a6ce6b740a9fa159ad46777ce0144d036c3"
+  "modules/tasks-workshop-D_9HCUzh.css": {
+   "bytes": 9810,
+   "sha256": "ee44b05d2a2a6652777586243a72af9b888860325bb0ca5f41d1fac83f927ff2"
   },
-  "modules/tasks-workshop-hours-CoSMO8gq.css": {
-   "bytes": 5927,
-   "sha256": "de8b54bb32d7c9bee0f7276cd15575d7b902bd5358b342dcaab25cf22aa6e34d"
+  "modules/tasks-workshop-hours-5pJxeA2v.css": {
+   "bytes": 6207,
+   "sha256": "424fbaa6fb287b9fa5bb89e5618c87cd7bc3f0a4bb806438090fbf3b6c0d9d8d"
   },
-  "modules/tasks-workshop-hours-rUWwY055.js": {
-   "bytes": 31621,
-   "sha256": "7ccdceaba8180b3fa4dc2ec245b2808e7b4cf736e4bacbc46260c9528d1a6f15"
+  "modules/tasks-workshop-hours-BZ_6qTkM.js": {
+   "bytes": 33292,
+   "sha256": "8370334ba25342da30513f8d651a79b2111597ac53be2c8cb2d0ec437a06ab2e"
   },
-  "modules/tasks-workshop-import-B8akz5el.js": {
-   "bytes": 10971,
-   "sha256": "58cbcbf68a9454fe378f4e9a9e32a965ba4a48aae254e2b5d557997f3e2daf0f"
+  "modules/tasks-workshop-huddle-6HkK8q3I.js": {
+   "bytes": 16477,
+   "sha256": "df75993b398bd423b031bfec4ead183575361936a41793e794d9ef1f65e44b41"
+  },
+  "modules/tasks-workshop-huddle-BcsDs2hz.css": {
+   "bytes": 4470,
+   "sha256": "24bbbbd4d7d18cb685e58f009207154a15b57be4558eee27e057b8e8ca4ececb"
+  },
+  "modules/tasks-workshop-import-Bg0oIorL.js": {
+   "bytes": 11047,
+   "sha256": "40fa24f08aa83d6c0f1e70515cb775ed4b5592147643d82771ef34c552ea4b37"
   },
   "modules/tasks-workshop-import-DDkXOtsP.css": {
    "bytes": 1656,
    "sha256": "d539f10b91e7f7dc116ae9ce0f70bcd0630d1d7cfca8ca3051063ac4b053a5df"
   },
-  "modules/tasks-workshop-schedule-BXzAwneo.css": {
-   "bytes": 12889,
-   "sha256": "7b72586920d6e32b6ce511897c9d32541dfbeea5d63a4a7f54fa847f7d492fe3"
+  "modules/tasks-workshop-schedule-D7j9DMMb.js": {
+   "bytes": 42069,
+   "sha256": "99b8db92d9c2ad52b34b2dece38c3b5b79497fd0d0453fd4b94fc527e2cc96b6"
   },
-  "modules/tasks-workshop-schedule-Bhqo5jmN.js": {
-   "bytes": 41816,
-   "sha256": "a4c80a14f71287d2c308c7e0ed3591cff1ed750ed7c9f6da9b5bd97a10e53e33"
+  "modules/tasks-workshop-schedule-DyppgOMG.css": {
+   "bytes": 13227,
+   "sha256": "3b3fbecf035b00343c0db93badc7f9043332d9a831b010db60b8971873a90502"
   },
   "modules/tracker-DGdWduHp.css": {
    "bytes": 22184,
@@ -229,10 +237,6 @@
   "modules/tracker-budget-MPBDL32R.css": {
    "bytes": 3116,
    "sha256": "91ef3a2771ffdadd28d85a9baffb1d3439bf02cce5fc6825b7c8ae45dc16d8b8"
-  },
-  "modules/tracker-cvLNLHG9.js": {
-   "bytes": 539127,
-   "sha256": "a2bc791fc4c730f26ad6c60d00cac7c1b45d8f45c3bd693b184b877cbbbaa23d"
   },
   "modules/tracker-financials-4_2QG0V3.css": {
    "bytes": 6323,
@@ -273,6 +277,10 @@
   "modules/tracker-staffing-Dtgtihmg.js": {
    "bytes": 19734,
    "sha256": "77bc72a42fb96ed8fd8f85389ce7645def4c90af651d10caed5db786f69a90bf"
+  },
+  "modules/tracker-w7jvEsbY.js": {
+   "bytes": 539877,
+   "sha256": "3750e593c51f46c8c0d5e8533a22cddc7ad417dd9b9babfa07a34726b5511a23"
   }
  },
  "modules": {
@@ -319,7 +327,7 @@
    "capability": "crm",
    "css": "modules/crm-Bpkpdi12.css",
    "id": "crm",
-   "js": "modules/crm-BQm9QU5z.js",
+   "js": "modules/crm-2DgRrvBO.js",
    "title": "CRM",
    "widgets": true
   },
@@ -354,12 +362,12 @@
   "help": {
    "budget": {
     "css": 10000,
-    "js": 310000
+    "js": 360000
    },
    "capability": null,
    "css": "modules/help-mFBB5h9M.css",
    "id": "help",
-   "js": "modules/help-CmUXmv4o.js",
+   "js": "modules/help-DPAKwu7q.js",
    "kind": "dialog",
    "title": "Help"
   },
@@ -406,30 +414,30 @@
    "capability": "manage",
    "css": "modules/settings-BV6Ys1xL.css",
    "id": "settings",
-   "js": "modules/settings-Cn8XriFs.js",
+   "js": "modules/settings-DxEgUQEE.js",
    "title": "Settings"
   },
   "tasks": {
    "budget": {
     "css": 26500,
-    "js": 158000
+    "js": 166500
    },
    "capability": "tasks",
-   "css": "modules/tasks-CKMi5KrH.css",
+   "css": "modules/tasks-PNOu2Eoz.css",
    "id": "tasks",
-   "js": "modules/tasks-DKQ5PS_-.js",
+   "js": "modules/tasks-DYrM3-4Z.js",
    "title": "Tasks",
    "widgets": true
   },
   "tasks-calendar": {
    "budget": {
     "css": 9000,
-    "js": 23400
+    "js": 25000
    },
    "capability": "tasks",
-   "css": "modules/tasks-calendar-SW9jhd0N.css",
+   "css": "modules/tasks-calendar-UAvDFukS.css",
    "id": "tasks-calendar",
-   "js": "modules/tasks-calendar-B71oIKLR.js",
+   "js": "modules/tasks-calendar-X7JKJO90.js",
    "kind": "dialog",
    "title": "Tasks calendar"
   },
@@ -439,9 +447,9 @@
     "js": 14800
    },
    "capability": "tasks",
-   "css": "modules/tasks-dashboard-C0Bq7sss.css",
+   "css": "modules/tasks-dashboard-WWvIMq-e.css",
    "id": "tasks-dashboard",
-   "js": "modules/tasks-dashboard-BtiNljbx.js",
+   "js": "modules/tasks-dashboard-DIl5rfI6.js",
    "kind": "dialog",
    "title": "Tasks project dashboard"
   },
@@ -465,7 +473,7 @@
    "capability": "tasks",
    "css": "modules/tasks-filter-CNWr9JEw.css",
    "id": "tasks-filter",
-   "js": "modules/tasks-filter-zOkk46eh.js",
+   "js": "modules/tasks-filter-CoHP7cyK.js",
    "kind": "dialog",
    "title": "Tasks filter, sort and group"
   },
@@ -477,7 +485,7 @@
    "capability": "tasks",
    "css": "modules/tasks-import-DxotbgxI.css",
    "id": "tasks-import",
-   "js": "modules/tasks-import-6LqgxZLv.js",
+   "js": "modules/tasks-import-Crx_85LO.js",
    "kind": "dialog",
    "title": "Import tasks from a CSV file"
   },
@@ -525,7 +533,7 @@
    "capability": "tasks",
    "css": "modules/tasks-timeline-OBNvAwlA.css",
    "id": "tasks-timeline",
-   "js": "modules/tasks-timeline-BiJ82YKS.js",
+   "js": "modules/tasks-timeline-BxRX-tcw.js",
    "kind": "dialog",
    "title": "Timeline"
   },
@@ -535,9 +543,9 @@
     "js": 66000
    },
    "capability": "tasks",
-   "css": "modules/tasks-workshop-f0u-Q5_X.css",
+   "css": "modules/tasks-workshop-D_9HCUzh.css",
    "id": "tasks-workshop",
-   "js": "modules/tasks-workshop-C-ZowqLn.js",
+   "js": "modules/tasks-workshop-Cf1qFicw.js",
    "kind": "dialog",
    "title": "Workshop"
   },
@@ -547,11 +555,23 @@
     "js": 42000
    },
    "capability": "tasks",
-   "css": "modules/tasks-workshop-hours-CoSMO8gq.css",
+   "css": "modules/tasks-workshop-hours-5pJxeA2v.css",
    "id": "tasks-workshop-hours",
-   "js": "modules/tasks-workshop-hours-rUWwY055.js",
+   "js": "modules/tasks-workshop-hours-BZ_6qTkM.js",
    "kind": "dialog",
    "title": "Workshop hours and set-up"
+  },
+  "tasks-workshop-huddle": {
+   "budget": {
+    "css": 6000,
+    "js": 30000
+   },
+   "capability": "tasks",
+   "css": "modules/tasks-workshop-huddle-BcsDs2hz.css",
+   "id": "tasks-workshop-huddle",
+   "js": "modules/tasks-workshop-huddle-6HkK8q3I.js",
+   "kind": "dialog",
+   "title": "Workshop huddle"
   },
   "tasks-workshop-import": {
    "budget": {
@@ -561,7 +581,7 @@
    "capability": "tasks",
    "css": "modules/tasks-workshop-import-DDkXOtsP.css",
    "id": "tasks-workshop-import",
-   "js": "modules/tasks-workshop-import-B8akz5el.js",
+   "js": "modules/tasks-workshop-import-Bg0oIorL.js",
    "kind": "dialog",
    "title": "Import a workshop schedule"
   },
@@ -571,9 +591,9 @@
     "js": 51000
    },
    "capability": "tasks",
-   "css": "modules/tasks-workshop-schedule-BXzAwneo.css",
+   "css": "modules/tasks-workshop-schedule-DyppgOMG.css",
    "id": "tasks-workshop-schedule",
-   "js": "modules/tasks-workshop-schedule-Bhqo5jmN.js",
+   "js": "modules/tasks-workshop-schedule-D7j9DMMb.js",
    "kind": "dialog",
    "title": "Workshop schedule and calendar"
   },
@@ -585,7 +605,7 @@
    "capability": null,
    "css": "modules/tracker-DGdWduHp.css",
    "id": "tracker",
-   "js": "modules/tracker-cvLNLHG9.js",
+   "js": "modules/tracker-w7jvEsbY.js",
    "title": "Budget Tracker"
   },
   "tracker-budget": {

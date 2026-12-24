@@ -929,7 +929,7 @@ Click any figure in the Pivot, or a bar, point or slice in the Graph, to open th
 
 - [Pipeline, List and Calendar](?help=crm-pipeline)
 - [Activities, Forecast and Reports](?help=crm-activities)
-`,xe=`---
+`,Me=`---
 keys:
   - crm/settings
 title: CRM settings
@@ -977,7 +977,7 @@ a refusal shows its reason under the control.
 - [The CRM](?help=crm)
 - [Drive folders](?help=crm-drive)
 - [Automations](?help=automations)
-`,Me=`---
+`,xe=`---
 keys:
 title: The CRM
 chain: CRM
@@ -1355,7 +1355,7 @@ assistant behind **Ask** reads the table but does not change it.
 - [Estimator settings](?help=estimator-settings)
 - [Equipment types](?help=estimator-settings-types)
 - [Using Claude with SyncOS](?help=shell-claude)
-`,Le=`---
+`,We=`---
 keys:
   - estimator/settings/types
 title: Equipment types
@@ -1423,7 +1423,7 @@ New equipment added after a change takes the new version.
 
 - [Estimator settings](?help=estimator-settings)
 - [Library, materials and labour norms](?help=estimator-library)
-`,We=`---
+`,Le=`---
 keys:
   - estimator/settings
   - estimator/file
@@ -1811,7 +1811,7 @@ chain: Settings, Data
 tool: settings
 views:
 ask: a holder of the manage right
-reviewed: v3.87
+reviewed: v3.93
 sources:
   - src/modules/settings/index.js
   - src/modules/settings/data/*
@@ -1931,7 +1931,7 @@ chain: Settings, Permissions
 tool: settings
 views:
 ask: a holder of Approve on Users and permissions
-reviewed: v3.87
+reviewed: v3.93
 sources:
   - src/modules/settings/index.js
   - src/modules/settings/permissions/*.js
@@ -2129,7 +2129,7 @@ chain: The platform, Asking the assistant
 tool: shell
 views:
 ask: a group admin
-reviewed: v3.92
+reviewed: v3.93
 sources:
   - src/shell/assistant.js
   - src/shell/header.js
@@ -2244,7 +2244,7 @@ chain: The platform, Using Claude
 tool: shell
 views:
 ask: a group admin
-reviewed: v3.92
+reviewed: v3.93
 sources:
   - src/shell/header.js
   - src/consent/*
@@ -2503,7 +2503,7 @@ chain: The platform, Getting around
 tool: shell
 views:
 ask: a group admin
-reviewed: v3.92
+reviewed: v3.93
 sources:
   - src/shell/rail.js
   - src/shell/registry.js
@@ -2683,7 +2683,7 @@ tool: shell
 views:
   - group-admin
 ask: a group admin
-reviewed: v3.89
+reviewed: v3.93
 sources:
   - src/shell/users.js
   - src/modules/tracker/dialogs/lookups.js
@@ -2768,7 +2768,7 @@ tool: shell
 views:
   - group-admin
 ask: a group admin
-reviewed: v3.87
+reviewed: v3.93
 sources:
   - src/shell/users.js
   - src/shell/audit.js
@@ -2791,8 +2791,8 @@ Each row is one person: name, email, and three settings.
   figures. An admin also manages settings, and with group scope manages this panel.
 - **Scope**: group, act or nsw. Group covers both branches; act or nsw limits the person to that branch's figures.
 - **Views**: the tools and tabs they get: Budget, Monthly, Invoicing, OPEX, Financials, Estimating, Estimating admin,
-  CRM and Automations. OPEX opens the account-level detail inside the Budget. Estimating admin needs Estimating as
-  well, and everyone needs at least one view.
+  CRM, Automations and Workshop. OPEX opens the account-level detail inside the Budget. Estimating admin needs
+  Estimating as well, and everyone needs at least one view.
 
 A change saves the moment you make it ("Updated." confirms it) and takes effect at once: the person's tabs and tools
 change without them signing in again, and a tool they lose is replaced by "You don't have access to this tool". You
@@ -2899,7 +2899,7 @@ chain: The platform, Getting started
 tool: shell
 views:
 ask: a group admin
-reviewed: v3.91
+reviewed: v3.93
 sources:
   - src/shell/signin.js
   - src/shell/identity.js
@@ -2925,8 +2925,9 @@ see the No access card whichever way you signed in.
 
 ## When you get in
 
-The app opens on the tool your link pointed at, or on the Budget Tracker. The rail lists only the tools your access
-opens, and the header shows your name. To find your way around, see [Getting around](?help=shell-frame).
+The app opens on the tool your link pointed at, or on the Budget Tracker (Home if you have none of its tabs). The rail
+lists only the tools your access opens, and the header shows your name. To find your way around, see
+[Getting around](?help=shell-frame).
 
 ## The cards you may see instead
 
@@ -2962,7 +2963,7 @@ chain: Tasks, a project, Calendar
 tool: tasks
 views:
 ask: a group admin
-reviewed: v3.91
+reviewed: v3.93
 sources:
   - src/modules/tasks-calendar/screens/view.js
   - src/modules/tasks-calendar/screens/days-off.js
@@ -2972,18 +2973,18 @@ sources:
 # Calendar and days off
 
 The **Calendar** tab shows a project's tasks and milestones on the day each is due; a task with only a start date sits
-on its start. Subtasks are not shown. Anyone who can see the project sees it; moving a date needs the right to
-change that task.
+on its start. **Options**, **Include subtasks** adds subtasks, dashed. Anyone who can see the project sees it; moving
+a date needs the right to change that task.
 
 ## Month and week
 
 **Month** shows the weeks that touch the month, Monday first, and **Week** one week with taller days. **Today** and the
-two arrows move between periods, and the calendar keeps your place while you switch tabs. Weekends and days off are
-shaded and a day off shows its name. A month day shows three tasks; **+2 more** (or however many) lists the rest.
+two arrows move between periods; your place is kept while you switch tabs. Weekends and days off are shaded and a
+day off shows its name. A month day shows three tasks; **+2 more** lists the rest.
 
 A task shows a round tick, a milestone a green diamond, then the name and the champion's initials. A finished task is
 grey, a late one red, and a waiting one shows a lock. Click a task to open it. Click an empty day and choose
-**Add a task due** to go to the List tab and add it there.
+**Add a task due** to add it on the List tab.
 
 ## Moving a task to another day
 
@@ -2996,7 +2997,8 @@ working days. When nothing else has to move, the change is made at once. When ta
 
 Any Tasks approver sees **Days off**. It lists the year's public holidays and company days off for the project's
 branch, with the branch each applies to. Under **Add a day off**, give a date, a label and this branch or every branch,
-then press **Add**; **Remove** takes one away. Other people see the days off but cannot change them.
+then press **Add**; **Remove** takes one away. Other people see the days off but cannot change them. Only an admin
+can set a day off for every branch; a branch's Tasks approvers set their own branch's.
 
 Adding a day off moves no task. To push waiting tasks past it, use **Reschedule all** on the Timeline tab.
 
@@ -3059,7 +3061,7 @@ chain: Tasks, a project, Dashboard
 tool: tasks
 views:
 ask: a group admin
-reviewed: v3.91
+reviewed: v3.93
 sources:
   - src/modules/tasks-dashboard/screens/dashboard.js
   - src/modules/tasks-dashboard/lib/charts.js
@@ -3070,7 +3072,8 @@ sources:
 # Dashboard and key resources
 
 The **Dashboard** tab sums up a project at a glance for anyone who can see it. It counts the project's tasks and
-milestones; subtasks are not counted.
+milestones; subtasks are not counted unless you tick **Include subtasks**, which counts each subtask in its task's
+section. Your choice is remembered on this browser.
 
 ## The four numbers
 
@@ -3108,7 +3111,7 @@ chain: Tasks, a project, List
 tool: tasks
 views:
 ask: a group admin
-reviewed: v3.92
+reviewed: v3.93
 sources:
   - src/modules/tasks-fields/screens/fields.js
   - src/modules/tasks-filter/screens/bar.js
@@ -3161,7 +3164,7 @@ chain: Tasks, Import
 tool: tasks
 views:
 ask: a group admin
-reviewed: v3.91
+reviewed: v3.93
 sources:
   - src/modules/tasks-import/screens/dialog.js
   - src/modules/tasks-import/screens/log.js
@@ -3201,7 +3204,7 @@ chain: Tasks, My work
 tool: tasks
 views:
 ask: a group admin
-reviewed: v3.92
+reviewed: v3.93
 sources:
   - src/modules/tasks/screens/my-work.js
   - src/modules/tasks/screens/all-tasks.js
@@ -3263,7 +3266,7 @@ chain: Tasks, a project
 tool: tasks
 views:
 ask: a group admin
-reviewed: v3.92
+reviewed: v3.93
 sources:
   - src/modules/tasks/screens/project.js
   - src/modules/tasks/screens/list.js
@@ -3315,6 +3318,9 @@ removes it; a deleted task can be restored from its page.
 
 The Overview holds the description, the linked opportunity (**Link an opportunity** or **Unlink**), the job number,
 dates, hours, the owner, the team, the business unit, **Who can see it** and the members. **Activity** lists the project's changes.
+A job number can be on more than one project; you are told when another project already uses it. An opportunity has
+one live project: linking needs CRM edit for the opportunity, and is refused while another active or on-hold project
+holds it.
 A date typed into a date box is saved when you leave the box, and only a whole date with a year from 1900.
 
 ## When someone else changed it
@@ -3384,7 +3390,7 @@ chain: Tasks, a project, Timeline
 tool: tasks
 views:
 ask: a group admin
-reviewed: v3.92
+reviewed: v3.93
 sources:
   - src/modules/tasks-timeline/screens/timeline.js
   - src/modules/tasks-timeline/lib/map.js
@@ -3400,8 +3406,8 @@ when and what waits on what. Anyone who can see the project sees it; moving a da
 Each section is a row you can close and open. A milestone is a diamond and arrows join a task to the tasks waiting on
 it. A finished task is green, a late one red, and a task waiting on an unfinished task is amber with a lock before its
 name. Weekends and days off are shaded and a line marks today. **Days**, **Weeks** and **Months** zoom, **Today**
-comes back to today and the two arrows move a screen earlier or later. **Options** turns subtasks and the arrows
-on or off. Click a task to open it.
+comes back to today and the two arrows move a screen earlier or later. **Options** turns **Include subtasks** and
+the arrows on or off. Click a task to open it.
 
 ## Moving a task
 
@@ -3484,7 +3490,7 @@ chain: Tasks, Workshop, Boards
 tool: tasks
 views:
 ask: a group admin
-reviewed: v3.92
+reviewed: v3.93
 sources:
   - src/modules/tasks-workshop/screens/boards.js
   - src/modules/tasks-workshop/screens/panel.js
@@ -3557,7 +3563,7 @@ chain: Tasks, Workshop, Hours
 tool: tasks
 views:
 ask: a group admin
-reviewed: v3.92
+reviewed: v3.93
 sources:
   - src/modules/tasks-workshop-hours/screens/hours.js
   - src/modules/tasks-workshop-hours/screens/my-leave.js
@@ -3638,7 +3644,7 @@ chain: Tasks, Workshop, Set-up, Import a schedule
 tool: tasks
 views:
 ask: a group admin
-reviewed: v3.92
+reviewed: v3.93
 sources:
   - src/modules/tasks-workshop-import/index.js
   - src/modules/tasks-workshop-hours/screens/setup.js
@@ -3674,8 +3680,10 @@ The rest are optional:
 
 Each job becomes a full project made from the import's template (Synchronous Project unless a supervisor chose another
 in Set-up), with one switchboard section for each of the job's boards; the other sections arrive open and unassigned. A
-board whose job already has a live project you can edit is added to that project instead. A row for a project you
-cannot edit is skipped, without saying whether it exists.
+row with a **project_ref**, or the exact name of a live project of the same company that you can edit, is added to that
+project instead; the job number alone never chooses a project. A row for a project you cannot edit is skipped, without
+saying whether it exists. A row whose job number another project already uses is still imported; the line shows a
+warning.
 
 ## The template check
 
@@ -3715,7 +3723,7 @@ chain: Tasks, Workshop
 tool: tasks
 views:
 ask: a group admin
-reviewed: v3.92
+reviewed: v3.93
 sources:
   - src/modules/tasks-workshop/index.js
   - src/modules/tasks-workshop-schedule/index.js
@@ -3723,15 +3731,15 @@ sources:
 ---
 # The Workshop schedule
 
-**Workshop**, under Deliver in the menu, is the switchboard workshop's schedule: which board is built by whom, on which
-days, how far along it is and when it leaves. Everyone with Tasks sees it. The workshop list and Switchboards approvers
+**Workshop**, under Deliver in the menu, is the switchboard workshop's schedule: who builds each board, on which days,
+how far along it is and when it leaves. Everyone with Tasks sees it. The workshop list and Switchboards approvers
 (Tasks approvers in the Switchboards business unit) see every board, the builders, leave and hours; anyone else sees
-only the boards of projects they can open, by board. On trial, the old Workshop Dashboard stays the live schedule.
+only the boards of projects they can open, by board.
 
 ## Where the boards come from
 
-A board is a switchboard section of a Tasks project. A project made from a template with switchboards, such as
-Synchronous Project, puts one section here for each board you named when you made it. A board's build dates and
+A board is a switchboard section of a Tasks project. A project made from a template with switchboards puts one
+section here for each board named when it was made. A board's build dates and
 builder are the dates and the assignee of its Board Manufacturing task, so the project and the schedule always agree.
 
 ## The tabs
@@ -3742,6 +3750,7 @@ builder are the dates and the assignee of its Board Manufacturing task, so the p
 - **Dispatch** lists when boards leave the workshop.
 - **Hours** compares each builder's booked hours with their time available. See
   [Hours, leave and people](?help=tasks-workshop-hours).
+- **Huddle** is the morning huddle: the agenda, each builder's yesterday and today, and open issues.
 - **Set-up** is shown to supervisors and Switchboards approvers.
 
 ## Reading the schedule
@@ -3758,7 +3767,7 @@ dates wait under **No dates**. Click a bar for its details.
 ## Moving a board
 
 Press and hold a bar until it lifts, then drag it to other days or, by builder, to another person's row; drag its right
-end to change the finish. The **Move** window then shows the change, the tasks that move with it and any caution, such
+end to change the finish. The **Move** window shows the change, the tasks that move with it and any caution, such
 as leave or a full month. **Move the board** saves it; **Cancel** puts the bar back.
 
 Without a drag, open the board and press **Change dates or builder**. A delivered or built board does not lift.
@@ -3769,21 +3778,46 @@ Without a drag, open the board and press **Change dates or builder**. A delivere
 - Supervisors and the project's editors can also change a board's allocated hours, job number and delivery date.
 - Supervisors and Switchboards approvers keep the workshop list, leave and the settings. Only a Switchboards approver
   makes someone a supervisor or chooses the Chat space. Approvers in other units have no workshop powers.
-- Someone on the workshop list but not on the project sees the board and its panel, not the project.
-- With View in Tasks, or while viewing as someone else, nothing can be changed.
+- On the workshop list but not the project: the board and its panel only.
+- A members-only project's board goes only to a builder who is a member: an editor's move adds them; else its
+  owner or an editor adds them in **Project roles**.
+- **Workshop access** alone: see below.
+- With View in Tasks nothing can be changed; viewing as a workshop person shows their Workshop, read only.
+
+## Workshop access
+
+A builder who only needs the Workshop can be given **Workshop access** instead of a SyncOS view and a Tasks seat. With
+it alone you sign in straight to the Workshop: the schedule, calendar, boards, dispatch, the huddle and your Hours. In
+Tasks you get only **My work**, which lists your build tasks; each opens its board. On a board you are building you can
+set the stage, tick its tasks and add comments; on other boards you see the stages only. You cannot move a board, set
+dispatch or open projects. Home, the Budget Tracker, the CRM, Ask and the Claude connector are not included.
+
+Admins give it in **Settings > Permissions > People**, with a reason. Supervisors and Switchboards approvers give it in
+**Workshop > Set-up**, and the person is then offered in **Add a person**.
+
+Viewing as a workshop person shows their own Workshop, Hours and huddle included, read only.
 
 ## Alerts
 
 The alerts chip counts the boards that need a look: not approved with the build about to start, not started with
-delivery close, overdue, and a builder away during a build. Open it to see each one, the most urgent first.
+delivery close, overdue, and a builder away during a build. Open it for each, most urgent first.
 
-A morning post of these alerts to a Google Chat space is not switched on yet. Supervisors and Switchboards approvers
-see in the Alerts panel what it would post now. A leave clash names only the builder and the dates.
+A morning post of these alerts to a Google Chat space is not switched on yet. The Alerts panel shows supervisors
+what it would post. A leave clash names only the builder and the dates.
+
+## The morning huddle
+
+**Huddle** holds one entry a day. Its agenda comes from the schedule at the first save: deliveries and dispatches in
+the next 7 days, stage changes since the last huddle, boards with no builder, who is away and who is over hours. Each
+builder has **Done yesterday** and **Plan for today**, beside the last plan with **Carry over**. Open issues carry
+forward until closed; **Make a task** adds one to the board's project.
+
+Supervisors and Switchboards approvers write it; everyone on the workshop list reads it, including a builder with only
+Workshop access. Only today's huddle can be started, so a missed day cannot be filled in afterwards; an earlier day's
+huddle needs **Reopen** to change it.
 
 ## Related
 
-- [Switchboards and stages](?help=tasks-workshop-boards)
-- [Hours, leave and people](?help=tasks-workshop-hours)
 - [Import a workshop schedule](?help=tasks-workshop-import)
 `,yn=`---
 keys:
@@ -3794,7 +3828,7 @@ chain: Tasks, Projects
 tool: tasks
 views:
 ask: a group admin
-reviewed: v3.92
+reviewed: v3.93
 sources:
   - src/modules/tasks/index.js
   - src/modules/tasks/screens/projects.js
@@ -4344,7 +4378,7 @@ tool: tracker
 views:
   - invoicing
 ask: a finance admin
-reviewed: v3.89
+reviewed: v3.92.1
 sources:
   - src/modules/tracker-import/index.js
   - src/modules/tracker/deps.js
@@ -4825,7 +4859,7 @@ See [Automations](?help=automations) and [Chat messages from automations](?help=
 - [Adding a job](?help=tracker-add-job)
 - [On track](?help=tracker-invoicing-ontrack)
 - [Stock materials](?help=tracker-invoicing-stock)
-`,xn=`---
+`,Mn=`---
 keys:
   - tracker/job
 title: The job window
@@ -4945,7 +4979,7 @@ At the foot of the window:
 - [Labour hours and the branch rate](?help=tracker-labour)
 - [Job statuses and claim statuses](?help=tracker-statuses)
 - [Lists: job types and PMs](?help=shell-users-lists)
-`,Mn=`---
+`,xn=`---
 keys:
 title: Labour hours and the branch rate
 chain: Budget Tracker, Labour
@@ -5242,7 +5276,7 @@ tool: tracker
 views:
   - invoicing
 ask: a finance admin
-reviewed: v3.89
+reviewed: v3.93
 sources:
   - src/modules/tracker/dialogs/lookups.js
   - src/modules/tracker/inv-data.js
@@ -5317,7 +5351,7 @@ chain: Budget Tracker
 tool: tracker
 views:
 ask: a finance admin
-reviewed: v3.78
+reviewed: v3.92.1
 sources:
   - src/modules/tracker/index.js
   - src/modules/tracker/router.js
@@ -5342,7 +5376,7 @@ The tabs sit in the header once the tracker is open. You see only the tabs your 
   [the invoicing schedule](?help=tracker-invoicing).
 - **Financials**: the P&L from Xero, its tiles and the month close. See [Financials](?help=tracker-financials).
 
-If your account has no tab at all, the tracker says "No views enabled". Ask a group admin to give you a view in Users.
+With no tab at all you start on Home and the tracker is left out of your menu. Ask a group admin for a view in Users.
 
 ## Who sees what
 
@@ -5392,10 +5426,10 @@ hold is simply ignored.
 - [Job statuses and claim statuses](?help=tracker-statuses)
 - [Labour hours and the branch rate](?help=tracker-labour)
 - [Users: views, levels and scopes](?help=shell-users)
-`,Y=Object.freeze(["keys","views","sources"]),ue=Object.freeze(["title","chain","tool","ask","reviewed"]),Pn=Object.freeze(["stub"]),Ln=Object.freeze([...Y,...ue,...Pn]),Wn=Object.freeze([...Y,...ue]);class pe extends Error{constructor(a){super(a),this.name="HelpFormatError"}}const he="---",Dn=/^([a-z]+):(?:[ \t]+(.*?))?[ \t]*$/,Nn=/^ {2}- (\S.*?)[ \t]*$/;function Bn(l,a){const o=`page ${a}`,n=(d,p)=>{throw new pe(`${o}: line ${d}: ${p}`)},h=String(l).replace(/\r\n?/g,`
+`,Y=Object.freeze(["keys","views","sources"]),ue=Object.freeze(["title","chain","tool","ask","reviewed"]),Pn=Object.freeze(["stub"]),Wn=Object.freeze([...Y,...ue,...Pn]),Ln=Object.freeze([...Y,...ue]);class pe extends Error{constructor(a){super(a),this.name="HelpFormatError"}}const he="---",Dn=/^([a-z]+):(?:[ \t]+(.*?))?[ \t]*$/,Nn=/^ {2}- (\S.*?)[ \t]*$/;function Bn(l,a){const o=`page ${a}`,n=(d,p)=>{throw new pe(`${o}: line ${d}: ${p}`)},h=String(l).replace(/\r\n?/g,`
 `).split(`
-`);h[0]!==he&&n(1,"the page must start with a front matter fence (---)");const c={};let t=1,r=null;for(;t<h.length;t++){const d=h[t],p=t+1;if(d===he)break;d.trim()===""&&n(p,"a blank line inside the front matter");const m=Nn.exec(d);if(m){r||n(p,"a list item with no list field above it"),(/^-\s/.test(m[1])||/^[a-z]+:(\s|$)/.test(m[1]))&&n(p,"a nested list (one list level only)"),c[r].push(m[1]);continue}/^\s/.test(d)&&n(p,"an indented line that is not a two-space list item (one list level only)");const y=Dn.exec(d);y||n(p,`not a "key: value" line: ${d.slice(0,40)}`);const[,e,f]=y;if(Ln.includes(e)||n(p,`an unknown field "${e}"`),Object.prototype.hasOwnProperty.call(c,e)&&n(p,`the field "${e}" twice`),Y.includes(e)){f!==void 0&&f!==""&&n(p,`"${e}" is a list: put each item on its own "  - " line`),c[e]=[],r=e;continue}if(r=null,(f===void 0||f==="")&&n(p,`"${e}" is empty`),e==="stub"){f!=="true"&&n(p,'"stub" is true or absent'),c.stub=!0;continue}c[e]=f}t>=h.length&&n(h.length,"the front matter is never closed (---)");for(const d of Wn)Object.prototype.hasOwnProperty.call(c,d)||n(t+1,`the field "${d}" is missing`);return c.sources.length||n(t+1,'"sources" names no file (at least one)'),c.stub!==!0&&(c.stub=!1),{slug:a,meta:c,body:h.slice(t+1).join(`
+`);h[0]!==he&&n(1,"the page must start with a front matter fence (---)");const c={};let t=1,r=null;for(;t<h.length;t++){const d=h[t],p=t+1;if(d===he)break;d.trim()===""&&n(p,"a blank line inside the front matter");const m=Nn.exec(d);if(m){r||n(p,"a list item with no list field above it"),(/^-\s/.test(m[1])||/^[a-z]+:(\s|$)/.test(m[1]))&&n(p,"a nested list (one list level only)"),c[r].push(m[1]);continue}/^\s/.test(d)&&n(p,"an indented line that is not a two-space list item (one list level only)");const y=Dn.exec(d);y||n(p,`not a "key: value" line: ${d.slice(0,40)}`);const[,e,f]=y;if(Wn.includes(e)||n(p,`an unknown field "${e}"`),Object.prototype.hasOwnProperty.call(c,e)&&n(p,`the field "${e}" twice`),Y.includes(e)){f!==void 0&&f!==""&&n(p,`"${e}" is a list: put each item on its own "  - " line`),c[e]=[],r=e;continue}if(r=null,(f===void 0||f==="")&&n(p,`"${e}" is empty`),e==="stub"){f!=="true"&&n(p,'"stub" is true or absent'),c.stub=!0;continue}c[e]=f}t>=h.length&&n(h.length,"the front matter is never closed (---)");for(const d of Ln)Object.prototype.hasOwnProperty.call(c,d)||n(t+1,`the field "${d}" is missing`);return c.sources.length||n(t+1,'"sources" names no file (at least one)'),c.stub!==!0&&(c.stub=!1),{slug:a,meta:c,body:h.slice(t+1).join(`
 `),bodyLine:t+2}}const me=/^[a-z0-9-]{1,64}$/,Fn=/^#([a-z][a-z0-9-]*)((?:\/[A-Za-z0-9._-]+)*)$/,qn=/^(#{1,3}) (\S.*)$/,de=/^- (\S.*)$/,le=/^[0-9]{1,2}\. (\S.*)$/;function Un(l,a){l.includes("`")&&a("a code span (backtick) is outside the subset"),/<[A-Za-z/!?]/.test(l)&&a("HTML is outside the subset"),l.includes("![")&&a("an image is outside the subset");const o=[];let n=l;const h=(c,t,r)=>{t&&o.push({t:c,v:t,...r||{}})};for(;n.length;){const c=n.indexOf("**"),t=n.indexOf("["),r=[c,t].filter(e=>e>=0).sort((e,f)=>e-f)[0];if(r===void 0){h("text",n);break}if(h("text",n.slice(0,r)),n=n.slice(r),n.startsWith("**")){const e=n.indexOf("**",2);e<0&&a("a ** with no closing **");const f=n.slice(2,e);(!f.trim()||/[[\]]/.test(f))&&a("bold must hold plain words"),h("b",f),n=n.slice(e+2);continue}const d=/^\[([^\][]+)\]\(([^()\s]+)\)/.exec(n);d||a("a [ that is not a link [text](?help=slug) or [text](#tool/path)");const[p,m,y]=d;if(y.startsWith("?help=")){const e=y.slice(6);me.test(e)||a(`a page link to "${e}" is not a page slug`),h("help",m,{slug:e})}else{const e=Fn.exec(y);e||a(`a link to "${y}" is neither ?help=<slug> nor #<tool>/<path> (no external links)`),h("screen",m,{tool:e[1],path:e[2]?e[2].slice(1).split("/"):[]})}n=n.slice(p.length)}for(const c of o)c.t==="text"&&/[*\]]/.test(c.v)&&a("a stray * or ] (only **bold** and links are in the subset)");return o}function Hn(l,a="?",o=1){const n=String(l).replace(/\r\n?/g,`
 `).split(`
 `),h=[];let c=null,t=null,r=null;const d=()=>{c=null,t=null,r=null};for(let p=0;p<n.length;p++){const m=n[p],y=o+p,e=b=>{throw new pe(`page ${a}: line ${y}: ${b}`)},f=b=>Un(b,e);if(!m.trim()){d();continue}if(/[ \t]+$/.test(m)&&e("trailing spaces"),/\t/.test(m)&&e("a tab character"),/^ /.test(m)){r||e("an indented line outside a list (code blocks and nesting are outside the subset)");const b=m.replace(/^ {2}/,"");/^ /.test(b)&&e("a line indented by more than two spaces (nesting is outside the subset)"),(de.test(b)||le.test(b)||/^[*+] /.test(b))&&e("a nested list (one level only)"),r.src+=" "+b,r.inl=f(r.src);continue}if(/^#{4,}/.test(m)&&e("a heading deeper than ### is outside the subset"),/^#/.test(m)){const b=qn.exec(m);b||e('a heading is "#", "##" or "###", a space, then words'),d(),h.push({t:"h",level:b[1].length,inl:f(b[2]),line:y});continue}/^\|/.test(m)&&e("a table is outside the subset"),/^>/.test(m)&&e("a block quote is outside the subset"),/^(?:-{3,}|\*{3,}|_{3,})$/.test(m)&&e("a horizontal rule is outside the subset"),/^[*+] /.test(m)&&e('a list item starts with "- " (or "1. "), never * or +');const A=de.exec(m),P=le.exec(m);if(A||P){const b=A?"ul":"ol";c=null,(!t||t.t!==b)&&(t={t:b,items:[],line:y},h.push(t)),r={src:(A||P)[1],inl:null},r.inl=f(r.src),t.items.push(r);continue}if(t&&e("a paragraph line straight after a list item: indent it by two spaces, or leave a blank line"),c){c.src+=" "+m,c.inl=f(c.src);continue}c={t:"p",src:m,inl:f(m),line:y},h.push(c)}return h.map(p=>p.t==="h"?p:p.t==="p"?{t:"p",inl:p.inl,line:p.line}:{t:p.t,items:p.items.map(m=>m.inl),line:p.line})}function H(l,a=!1){return l.map(o=>a&&o.t==="help"?`${o.v} [${o.slug}]`:o.v).join("")}function Yn(l){return l.filter(a=>a.t==="h").map(a=>({level:a.level,text:H(a.inl)}))}function Gn(l,a=!1){const o=[];for(const n of l)if(n.t==="h"||n.t==="p")o.push(H(n.inl,a));else for(const h of n.items)o.push("- "+H(h,a));return o.join(`
-`)}function Jn(l,a){const o=(h,c)=>{for(const t of c){if(t.t==="text"){h.append(a.text?a.text(t.v):t.v);continue}if(t.t==="b"){const d=a.el("strong");d.textContent=t.v,h.append(d);continue}const r=a.el("button","hp-link");r.type="button",r.textContent=t.v,t.t==="help"?(r.dataset.help=t.slug,r.addEventListener("click",()=>a.onHelp(t.slug,t.v))):(r.dataset.screen=t.tool+(t.path.length?"/"+t.path.join("/"):""),r.addEventListener("click",()=>a.onScreen(t.tool,t.path,t.v))),h.append(r)}},n=[];for(const h of l){if(h.t==="h"){const t=a.el("h"+(h.level+2),"hp-h"+h.level);o(t,h.inl),n.push(t);continue}if(h.t==="p"){const t=a.el("p");o(t,h.inl),n.push(t);continue}const c=a.el(h.t);for(const t of h.items){const r=a.el("li");o(r,t),c.append(r)}n.push(c)}return n}const W=Object.freeze({title:8,chain:6,heading:4,body:1}),Vn=3,$n=8,zn=10,we=120;function Xn(l){return String(l||"").toLowerCase().replace(/([a-z0-9])[-&](?=[a-z0-9])/g,"$1")}function C(l){return Xn(l).match(/[a-z0-9]+/g)||[]}function Qn(l){return l.map((a,o)=>({slug:a.slug,title:a.title,chain:a.chain,order:o,title_t:new Set(C(a.title)),chain_t:new Set([...C(a.chain),...(a.keys||[]).flatMap(n=>C(String(n).replace(/[/-]/g," ")))]),heads:(a.headings||[]).map(n=>({text:n.text,t:new Set(C(n.text))})),body_t:new Set(C(a.body))}))}function Kn(l,a){const o=[{words:[l],prefix:l.length>=Vn}],n=Object.prototype.hasOwnProperty.call(a||{},l)?String(a[l]):"";for(const h of n.split(",")){const c=C(h);c.length&&!(c.length===1&&c[0]===l)&&o.push({words:c,prefix:!1})}return o}const Zn=(l,a,o)=>{if(l.has(a))return!0;if(o){for(const n of l)if(n.startsWith(a))return!0}return!1};function D(l,a){return a.some(o=>o.words.every(n=>Zn(l,n,o.prefix)))}function et(l,a,o,n=$n){const h=[...new Set(C(String(a||"").slice(0,we)))].slice(0,zn);if(!h.length)return[];const c=h.map(r=>Kn(r,o)),t=[];for(const r of l){let d=0;for(const y of c)D(r.title_t,y)&&(d+=W.title),D(r.chain_t,y)&&(d+=W.chain),D(r.body_t,y)&&(d+=W.body);let p=null,m=0;r.heads.forEach((y,e)=>{let f=0;for(const A of c)D(y.t,A)&&(f+=W.heading);f>m&&(m=f,p=e)}),d+=m,d>0&&t.push({slug:r.slug,title:r.title,chain:r.chain,heading:p==null?null:r.heads[p].text,score:d,order:r.order})}return t.sort((r,d)=>d.score-r.score||r.order-d.order),t.slice(0,n).map(({order:r,...d})=>d)}function nt(l){const a=new Map;for(const o of l)for(const n of o.keys||[])a.has(n)||a.set(n,o.slug);return a}function tt(l,a){const o=String(l||"");if(!o)return null;if(a.has(o))return{key:o,slug:a.get(o),fallback:!1};const n=o.split("/");for(;n.length>1;){n.pop();const h=n.join("/");if(a.has(h))return{key:o,slug:a.get(h),fallback:!0}}return null}const at=["start","shell-frame","shell-account","shell-help","shell-feedback","shell-whatsnew","shell-notify","shell-users","shell-users-lists","shell-apps","shell-claude","shell-assistant","home","tracker","tracker-invoicing","tracker-invoicing-stock","tracker-invoicing-ontrack","tracker-job","tracker-add-job","tracker-import-jobs","tracker-import-estimate","tracker-conflict","tracker-labour","tracker-statuses","tracker-budget","tracker-monthly","tracker-financials","tracker-financials-import","tracker-financials-settings","tracker-financials-staffing","estimator","estimator-editor","estimator-library","estimator-handovers","estimator-settings","estimator-settings-types","estimator-settings-connections","crm","crm-pipeline","crm-pivot","crm-deal","crm-drive","crm-contacts","crm-activities","crm-metrics","crm-links","crm-settings","automations","automations-approvals","automations-chat","reports","reports-graph","tasks","tasks-project","tasks-my-work","tasks-templates","tasks-timeline","tasks-dashboard","tasks-calendar","tasks-fields","tasks-waiting","tasks-comments","tasks-import","tasks-workshop","tasks-workshop-boards","tasks-workshop-hours","tasks-workshop-import","settings-permissions","settings-data"],st={pages:at},ot={claim:"invoice",claims:"invoice",invoice:"claim",invoices:"claim",invoicing:"claim",rate:"labour rate",overhead:"on track",stale:"re-price",reprice:"re-price, stale",kit:"assembly",kits:"assembly",assembly:"kit",deal:"opportunity",deals:"opportunity",opportunity:"deal",opportunities:"deal",pl:"profit loss, financials",profit:"financials",loss:"financials",xero:"financials import, import a month",ontrack:"on track",breakeven:"on track",hours:"labour",timesheet:"labour hours, ascora",ascora:"labour",lists:"lists, job types",jobtype:"job type, lists",status:"statuses",statuses:"status",estimate:"estimator",quote:"estimator, estimate",price:"estimator, re-price",contact:"contacts",client:"company, contacts",customer:"company, contacts",approve:"approvals",workflow:"automations",rule:"automations",bell:"notifications",alert:"notifications",bug:"feedback",request:"feedback",login:"signing in, getting started",signin:"signing in, getting started",password:"signing in, getting started",access:"users, views",permission:"users, views",role:"users",invite:"users",claude:"connected apps, claude",stock:"stock materials",materials:"stock",wizard:"adding a job",csv:"import, export",budget:"budget, opex",opex:"budget"},rt={map:ot},it=Object.assign({"./pages/automations-approvals.md":fe,"./pages/automations-chat.md":be,"./pages/automations.md":ke,"./pages/crm-activities.md":ve,"./pages/crm-contacts.md":je,"./pages/crm-deal.md":Ae,"./pages/crm-drive.md":Te,"./pages/crm-links.md":Se,"./pages/crm-metrics.md":Ce,"./pages/crm-pipeline.md":Oe,"./pages/crm-pivot.md":Ee,"./pages/crm-settings.md":xe,"./pages/crm.md":Me,"./pages/estimator-editor.md":_e,"./pages/estimator-handovers.md":Ie,"./pages/estimator-library.md":Re,"./pages/estimator-settings-connections.md":Pe,"./pages/estimator-settings-types.md":Le,"./pages/estimator-settings.md":We,"./pages/estimator.md":De,"./pages/home.md":Ne,"./pages/reports-graph.md":Be,"./pages/reports.md":Fe,"./pages/settings-data.md":qe,"./pages/settings-permissions.md":Ue,"./pages/shell-account.md":He,"./pages/shell-apps.md":Ye,"./pages/shell-assistant.md":Ge,"./pages/shell-claude.md":Je,"./pages/shell-feedback.md":Ve,"./pages/shell-frame.md":$e,"./pages/shell-help.md":ze,"./pages/shell-notify.md":Xe,"./pages/shell-users-lists.md":Qe,"./pages/shell-users.md":Ke,"./pages/shell-whatsnew.md":Ze,"./pages/start.md":en,"./pages/tasks-calendar.md":nn,"./pages/tasks-comments.md":tn,"./pages/tasks-dashboard.md":an,"./pages/tasks-fields.md":sn,"./pages/tasks-import.md":on,"./pages/tasks-my-work.md":rn,"./pages/tasks-project.md":hn,"./pages/tasks-templates.md":dn,"./pages/tasks-timeline.md":ln,"./pages/tasks-waiting.md":cn,"./pages/tasks-workshop-boards.md":un,"./pages/tasks-workshop-hours.md":pn,"./pages/tasks-workshop-import.md":mn,"./pages/tasks-workshop.md":wn,"./pages/tasks.md":yn,"./pages/tracker-add-job.md":gn,"./pages/tracker-budget.md":fn,"./pages/tracker-conflict.md":bn,"./pages/tracker-financials-import.md":kn,"./pages/tracker-financials-settings.md":vn,"./pages/tracker-financials-staffing.md":jn,"./pages/tracker-financials.md":An,"./pages/tracker-import-estimate.md":Tn,"./pages/tracker-import-jobs.md":Sn,"./pages/tracker-invoicing-ontrack.md":Cn,"./pages/tracker-invoicing-stock.md":On,"./pages/tracker-invoicing.md":En,"./pages/tracker-job.md":xn,"./pages/tracker-labour.md":Mn,"./pages/tracker-monthly.md":_n,"./pages/tracker-statuses.md":In,"./pages/tracker.md":Rn}),U="shell",ht=2;let R=null;function dt(){if(R)return R;const l=Date.now(),a=new Map;for(const[h,c]of Object.entries(it)){const t=h.replace(/^.*\/([^/]+)\.md$/,"$1");try{const r=Bn(c,t),d=Hn(r.body,t,r.bodyLine);a.set(t,{slug:t,...r.meta,blocks:d,headings:Yn(d),body:Gn(d)})}catch(r){console.warn(`help: ${r&&r.message?r.message:"a page did not parse"}`)}}const o=(st.pages||[]).filter(h=>a.has(h));for(const h of[...a.keys()].sort())o.includes(h)||o.push(h);const n=o.map(h=>a.get(h));return R={pages:n,bySlug:a,byKey:nt(n),index:Qn(n),buildMs:0},R.buildMs=Date.now()-l,R}const ce=new Set;let v=null;const lt={id:"help",kind:"dialog",open(l,a){if(v)return v.show(a||{}),v.api;const o=l,n=dt(),h=document,c=window.SBA.viewkit.el,t=(s,i)=>c(s,i),r=s=>h.createTextNode(String(s)),d=(s,i,u)=>{const w=t(s,i);return w.textContent=String(u),w},p=(s,i,u)=>{const w=d("button",i,s);return w.type="button",w.addEventListener("click",u),w},m=Array.isArray(o.tools)?o.tools.slice():[],y=o.member||null,e={handle:null,mode:"centre",slug:null,key:null,fallback:!1,unresolved:null,notice:!1,back:[]},f=()=>v===e&&o.live(),A=(s,i)=>{const u=typeof o.can=="function"?o.can(s):null;return u===!0||u===!1?u:i};function P(s){if(s.tool!==U&&!m.includes(s.tool))return!1;const i=y&&Array.isArray(y.views)?y.views:[];return(s.views||[]).every(u=>u==="admin"?A("lists.write",!!y&&y.role==="admin"):u==="group-admin"?A("users.write",!!y&&y.role==="admin"&&y.scope==="group"):i.includes(u))}const b=t("div","hp-root"),G=t("div","hp-top"),J=p("Back","btn hp-back",()=>ye()),k=t("input","hp-search");k.type="search",k.placeholder="Search help",k.ariaLabel="Search help",k.autocomplete="off",k.maxLength=we;const N=p("x","btn hp-close",()=>I());N.ariaLabel="Close help",N.title="Close help",G.append(J,k,N);const T=t("div","hp-results");T.hidden=!0,T.role="listbox";const V=t("div","hp-crumb"),O=t("div","hp-body"),$=t("div","hp-foot"),z=p("All help","btn hp-all",()=>{L(),x(null)}),X=p("Copy link","btn hp-copylink",()=>ge()),Q=p("Send feedback","btn hp-feedback",()=>K()),B=t("span","hp-updated"),j=t("input","hp-copybox");j.readOnly=!0,j.hidden=!0,j.ariaLabel="The link to this page",$.append(z,X,Q,B),o.env&&o.env.demo&&(Q.hidden=!0),b.append(G,T,V,O,$,j);function I(){e.handle&&e.handle.close()}function K(){I();try{o.feedback()}catch{}}function L(){e.back.push(e.mode==="page"?{mode:"page",slug:e.slug,notice:e.notice}:{mode:"centre",unresolved:e.unresolved})}function ye(){const s=e.back.pop();s&&(s.mode==="page"?E(s.slug,s.notice):x(s.unresolved))}function Z(){J.hidden=e.back.length===0;const s=e.mode==="page";X.hidden=!s,B.hidden=!s,z.hidden=!s,j.hidden=!0,b.dataset.mode=e.mode,b.dataset.slug=s?e.slug:""}function ee(s){const i=String(s||"").split(",").map(u=>u.trim()).filter(Boolean);V.replaceChildren(...i.map((u,w)=>d("span",w===i.length-1?"hp-crumb-seg hp-crumb-last":"hp-crumb-seg",u)))}function E(s,i,u){const w=n.bySlug.get(s);if(!w){x(s);return}e.mode="page",e.slug=s,e.notice=!!i&&!P(w),ee(w.chain);const _=[];if(e.notice&&_.push(d("p","hp-notice",`You do not have this tool. Ask ${w.ask}.`)),_.push(...Jn(w.blocks,{el:t,text:r,onHelp:g=>{L(),E(g,!0)},onScreen:(g,S)=>{I(),o.nav.go(g,S)}})),O.replaceChildren(..._),B.textContent=`Updated in ${w.reviewed}`,Z(),O.scrollTop=0,u){const g=[...O.querySelectorAll("h3, h4, h5")].find(S=>S.textContent===u);g&&typeof g.scrollIntoView=="function"&&g.scrollIntoView({block:"start"})}}function ne(s){const i=t("ul","hp-list");for(const u of s){const w=t("li");w.append(p(u.title,"hp-link hp-page",()=>{L(),E(u.slug,!0)})),w.lastChild.dataset.slug=u.slug,i.append(w)}return i}function te(s){const i=n.pages.filter(w=>w.tool===s);if(!i.length)return null;const u=t("section","hp-tool");return u.dataset.tool=s,u.append(d("h4","hp-tool-h",String(i[0].chain).split(",")[0].trim()),ne(i)),u}function x(s){e.mode="centre",e.slug=null,e.notice=!1,e.unresolved=s||null,ee("All help");const i=[];if(s){const g=t("div","hp-missing");g.append(d("p","","No help page for this screen yet."),d("small","hp-key",String(s))),i.push(g)}const u=t("section","hp-group hp-mine");u.append(d("h3","","Your tools"));for(const g of m){const S=te(g);S&&u.append(S)}i.push(u);const w=[];for(const g of n.pages)g.tool!==U&&!m.includes(g.tool)&&!w.includes(g.tool)&&w.push(g.tool);if(w.length){const g=t("details","hp-group hp-others");g.append(d("summary","","Other tools"),d("p","hp-muted","Pages for tools you do not have"));for(const S of w){const ie=te(S);ie&&g.append(ie)}i.push(g)}const _=n.pages.filter(g=>g.tool===U);if(_.length){const g=t("section","hp-group hp-platform");g.append(d("h3","","The platform"),ne(_)),i.push(g)}O.replaceChildren(...i),Z(),O.scrollTop=0}let M=[];function ae(){const s=k.value;if(s.trim().length<ht){M=[],T.hidden=!0,T.replaceChildren();return}if(M=et(n.index,s,rt.map||{}),M.length)T.replaceChildren(...M.map(i=>{const u=t("button","hp-result");return u.type="button",u.role="option",u.dataset.slug=i.slug,u.append(d("span","hp-result-t",i.title),d("span","hp-result-c",i.heading?`${i.chain}: ${i.heading}`:i.chain)),u.addEventListener("click",()=>se(i)),u}));else{const i=t("p","hp-none");i.append(r(`Nothing found for ${s.trim()}: try another word`+(o.env&&o.env.demo?".":", or "))),o.env&&o.env.demo||i.append(p("send feedback","hp-link",()=>K())),T.replaceChildren(i)}T.hidden=!1}function F(){k.value="",ae()}function se(s){F(),L(),E(s.slug,!0,s.heading)}k.addEventListener("input",ae),k.addEventListener("keydown",s=>{s.key==="Enter"&&M.length&&(s.preventDefault(),se(M[0]))});function ge(){if(e.mode!=="page")return;const s=location.origin+location.pathname+"?help="+e.slug,i=()=>{if(f()){j.value=s,j.hidden=!1;try{j.focus(),j.select()}catch{}}};let u=null;try{u=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(s):null}catch{u=null}if(!u){i();return}u.then(()=>{f()&&o.toast&&o.toast.show("Link copied.",!0)},i)}function q(s){if(e.back=[],e.key=s.key||null,e.fallback=!1,e.unresolved=null,s.slug!=null){const i=String(s.slug);me.test(i)&&n.bySlug.has(i)?E(i,!0):x(i||"?")}else if(s.key){const i=tt(s.key,n.byKey);i?(e.fallback=i.fallback,i.fallback&&!ce.has(i.key)&&(ce.add(i.key),console.warn(`help: fallback ${i.key} to ${i.slug}`)),E(i.slug,!1)):x(s.key)}else x(null);if(F(),e.handle)try{k.focus()}catch{}}const oe=Object.freeze({close:I,isOpen:()=>v===e,show:s=>{v===e&&q(s||{})},state:()=>({open:v===e,mode:e.mode,key:e.key,slug:e.slug,fallback:e.fallback,unresolved:e.unresolved,notice:e.notice,back:e.back.length,pages:n.pages.length,buildMs:n.buildMs})});e.show=q,e.api=oe,v=e;let re=()=>{};try{q(a||{}),e.handle=o.modal.open({title:"Help",size:"lg",content:b,backdropClose:!0,canClose:()=>k.value?(F(),!1):!0,onClose:()=>{v===e&&(v=null);try{re()}catch{}if(typeof o.closed=="function")try{o.closed()}catch{}}})}catch(s){throw v===e&&(v=null),s}try{const s=o.onLeave(()=>I());typeof s=="function"&&(re=s)}catch{}return oe}};export{lt as default};
+`)}function Jn(l,a){const o=(h,c)=>{for(const t of c){if(t.t==="text"){h.append(a.text?a.text(t.v):t.v);continue}if(t.t==="b"){const d=a.el("strong");d.textContent=t.v,h.append(d);continue}const r=a.el("button","hp-link");r.type="button",r.textContent=t.v,t.t==="help"?(r.dataset.help=t.slug,r.addEventListener("click",()=>a.onHelp(t.slug,t.v))):(r.dataset.screen=t.tool+(t.path.length?"/"+t.path.join("/"):""),r.addEventListener("click",()=>a.onScreen(t.tool,t.path,t.v))),h.append(r)}},n=[];for(const h of l){if(h.t==="h"){const t=a.el("h"+(h.level+2),"hp-h"+h.level);o(t,h.inl),n.push(t);continue}if(h.t==="p"){const t=a.el("p");o(t,h.inl),n.push(t);continue}const c=a.el(h.t);for(const t of h.items){const r=a.el("li");o(r,t),c.append(r)}n.push(c)}return n}const L=Object.freeze({title:8,chain:6,heading:4,body:1}),Vn=3,$n=8,zn=10,we=120;function Xn(l){return String(l||"").toLowerCase().replace(/([a-z0-9])[-&](?=[a-z0-9])/g,"$1")}function C(l){return Xn(l).match(/[a-z0-9]+/g)||[]}function Qn(l){return l.map((a,o)=>({slug:a.slug,title:a.title,chain:a.chain,order:o,title_t:new Set(C(a.title)),chain_t:new Set([...C(a.chain),...(a.keys||[]).flatMap(n=>C(String(n).replace(/[/-]/g," ")))]),heads:(a.headings||[]).map(n=>({text:n.text,t:new Set(C(n.text))})),body_t:new Set(C(a.body))}))}function Kn(l,a){const o=[{words:[l],prefix:l.length>=Vn}],n=Object.prototype.hasOwnProperty.call(a||{},l)?String(a[l]):"";for(const h of n.split(",")){const c=C(h);c.length&&!(c.length===1&&c[0]===l)&&o.push({words:c,prefix:!1})}return o}const Zn=(l,a,o)=>{if(l.has(a))return!0;if(o){for(const n of l)if(n.startsWith(a))return!0}return!1};function D(l,a){return a.some(o=>o.words.every(n=>Zn(l,n,o.prefix)))}function et(l,a,o,n=$n){const h=[...new Set(C(String(a||"").slice(0,we)))].slice(0,zn);if(!h.length)return[];const c=h.map(r=>Kn(r,o)),t=[];for(const r of l){let d=0;for(const y of c)D(r.title_t,y)&&(d+=L.title),D(r.chain_t,y)&&(d+=L.chain),D(r.body_t,y)&&(d+=L.body);let p=null,m=0;r.heads.forEach((y,e)=>{let f=0;for(const A of c)D(y.t,A)&&(f+=L.heading);f>m&&(m=f,p=e)}),d+=m,d>0&&t.push({slug:r.slug,title:r.title,chain:r.chain,heading:p==null?null:r.heads[p].text,score:d,order:r.order})}return t.sort((r,d)=>d.score-r.score||r.order-d.order),t.slice(0,n).map(({order:r,...d})=>d)}function nt(l){const a=new Map;for(const o of l)for(const n of o.keys||[])a.has(n)||a.set(n,o.slug);return a}function tt(l,a){const o=String(l||"");if(!o)return null;if(a.has(o))return{key:o,slug:a.get(o),fallback:!1};const n=o.split("/");for(;n.length>1;){n.pop();const h=n.join("/");if(a.has(h))return{key:o,slug:a.get(h),fallback:!0}}return null}const at=["start","shell-frame","shell-account","shell-help","shell-feedback","shell-whatsnew","shell-notify","shell-users","shell-users-lists","shell-apps","shell-claude","shell-assistant","home","tracker","tracker-invoicing","tracker-invoicing-stock","tracker-invoicing-ontrack","tracker-job","tracker-add-job","tracker-import-jobs","tracker-import-estimate","tracker-conflict","tracker-labour","tracker-statuses","tracker-budget","tracker-monthly","tracker-financials","tracker-financials-import","tracker-financials-settings","tracker-financials-staffing","estimator","estimator-editor","estimator-library","estimator-handovers","estimator-settings","estimator-settings-types","estimator-settings-connections","crm","crm-pipeline","crm-pivot","crm-deal","crm-drive","crm-contacts","crm-activities","crm-metrics","crm-links","crm-settings","automations","automations-approvals","automations-chat","reports","reports-graph","tasks","tasks-project","tasks-my-work","tasks-templates","tasks-timeline","tasks-dashboard","tasks-calendar","tasks-fields","tasks-waiting","tasks-comments","tasks-import","tasks-workshop","tasks-workshop-boards","tasks-workshop-hours","tasks-workshop-import","settings-permissions","settings-data"],st={pages:at},ot={claim:"invoice",claims:"invoice",invoice:"claim",invoices:"claim",invoicing:"claim",rate:"labour rate",overhead:"on track",stale:"re-price",reprice:"re-price, stale",kit:"assembly",kits:"assembly",assembly:"kit",deal:"opportunity",deals:"opportunity",opportunity:"deal",opportunities:"deal",pl:"profit loss, financials",profit:"financials",loss:"financials",xero:"financials import, import a month",ontrack:"on track",breakeven:"on track",hours:"labour",timesheet:"labour hours, ascora",ascora:"labour",lists:"lists, job types",jobtype:"job type, lists",status:"statuses",statuses:"status",estimate:"estimator",quote:"estimator, estimate",price:"estimator, re-price",contact:"contacts",client:"company, contacts",customer:"company, contacts",approve:"approvals",workflow:"automations",rule:"automations",bell:"notifications",alert:"notifications",bug:"feedback",request:"feedback",login:"signing in, getting started",signin:"signing in, getting started",password:"signing in, getting started",access:"users, views",permission:"users, views",role:"users",invite:"users",claude:"connected apps, claude",stock:"stock materials",materials:"stock",wizard:"adding a job",csv:"import, export",budget:"budget, opex",opex:"budget"},rt={map:ot},it=Object.assign({"./pages/automations-approvals.md":fe,"./pages/automations-chat.md":be,"./pages/automations.md":ke,"./pages/crm-activities.md":ve,"./pages/crm-contacts.md":je,"./pages/crm-deal.md":Ae,"./pages/crm-drive.md":Te,"./pages/crm-links.md":Se,"./pages/crm-metrics.md":Ce,"./pages/crm-pipeline.md":Oe,"./pages/crm-pivot.md":Ee,"./pages/crm-settings.md":Me,"./pages/crm.md":xe,"./pages/estimator-editor.md":_e,"./pages/estimator-handovers.md":Ie,"./pages/estimator-library.md":Re,"./pages/estimator-settings-connections.md":Pe,"./pages/estimator-settings-types.md":We,"./pages/estimator-settings.md":Le,"./pages/estimator.md":De,"./pages/home.md":Ne,"./pages/reports-graph.md":Be,"./pages/reports.md":Fe,"./pages/settings-data.md":qe,"./pages/settings-permissions.md":Ue,"./pages/shell-account.md":He,"./pages/shell-apps.md":Ye,"./pages/shell-assistant.md":Ge,"./pages/shell-claude.md":Je,"./pages/shell-feedback.md":Ve,"./pages/shell-frame.md":$e,"./pages/shell-help.md":ze,"./pages/shell-notify.md":Xe,"./pages/shell-users-lists.md":Qe,"./pages/shell-users.md":Ke,"./pages/shell-whatsnew.md":Ze,"./pages/start.md":en,"./pages/tasks-calendar.md":nn,"./pages/tasks-comments.md":tn,"./pages/tasks-dashboard.md":an,"./pages/tasks-fields.md":sn,"./pages/tasks-import.md":on,"./pages/tasks-my-work.md":rn,"./pages/tasks-project.md":hn,"./pages/tasks-templates.md":dn,"./pages/tasks-timeline.md":ln,"./pages/tasks-waiting.md":cn,"./pages/tasks-workshop-boards.md":un,"./pages/tasks-workshop-hours.md":pn,"./pages/tasks-workshop-import.md":mn,"./pages/tasks-workshop.md":wn,"./pages/tasks.md":yn,"./pages/tracker-add-job.md":gn,"./pages/tracker-budget.md":fn,"./pages/tracker-conflict.md":bn,"./pages/tracker-financials-import.md":kn,"./pages/tracker-financials-settings.md":vn,"./pages/tracker-financials-staffing.md":jn,"./pages/tracker-financials.md":An,"./pages/tracker-import-estimate.md":Tn,"./pages/tracker-import-jobs.md":Sn,"./pages/tracker-invoicing-ontrack.md":Cn,"./pages/tracker-invoicing-stock.md":On,"./pages/tracker-invoicing.md":En,"./pages/tracker-job.md":Mn,"./pages/tracker-labour.md":xn,"./pages/tracker-monthly.md":_n,"./pages/tracker-statuses.md":In,"./pages/tracker.md":Rn}),U="shell",ht=2;let R=null;function dt(){if(R)return R;const l=Date.now(),a=new Map;for(const[h,c]of Object.entries(it)){const t=h.replace(/^.*\/([^/]+)\.md$/,"$1");try{const r=Bn(c,t),d=Hn(r.body,t,r.bodyLine);a.set(t,{slug:t,...r.meta,blocks:d,headings:Yn(d),body:Gn(d)})}catch(r){console.warn(`help: ${r&&r.message?r.message:"a page did not parse"}`)}}const o=(st.pages||[]).filter(h=>a.has(h));for(const h of[...a.keys()].sort())o.includes(h)||o.push(h);const n=o.map(h=>a.get(h));return R={pages:n,bySlug:a,byKey:nt(n),index:Qn(n),buildMs:0},R.buildMs=Date.now()-l,R}const ce=new Set;let v=null;const lt={id:"help",kind:"dialog",open(l,a){if(v)return v.show(a||{}),v.api;const o=l,n=dt(),h=document,c=window.SBA.viewkit.el,t=(s,i)=>c(s,i),r=s=>h.createTextNode(String(s)),d=(s,i,u)=>{const w=t(s,i);return w.textContent=String(u),w},p=(s,i,u)=>{const w=d("button",i,s);return w.type="button",w.addEventListener("click",u),w},m=Array.isArray(o.tools)?o.tools.slice():[],y=o.member||null,e={handle:null,mode:"centre",slug:null,key:null,fallback:!1,unresolved:null,notice:!1,back:[]},f=()=>v===e&&o.live(),A=(s,i)=>{const u=typeof o.can=="function"?o.can(s):null;return u===!0||u===!1?u:i};function P(s){if(s.tool!==U&&!m.includes(s.tool))return!1;const i=y&&Array.isArray(y.views)?y.views:[];return(s.views||[]).every(u=>u==="admin"?A("lists.write",!!y&&y.role==="admin"):u==="group-admin"?A("users.write",!!y&&y.role==="admin"&&y.scope==="group"):i.includes(u))}const b=t("div","hp-root"),G=t("div","hp-top"),J=p("Back","btn hp-back",()=>ye()),k=t("input","hp-search");k.type="search",k.placeholder="Search help",k.ariaLabel="Search help",k.autocomplete="off",k.maxLength=we;const N=p("x","btn hp-close",()=>I());N.ariaLabel="Close help",N.title="Close help",G.append(J,k,N);const T=t("div","hp-results");T.hidden=!0,T.role="listbox";const V=t("div","hp-crumb"),O=t("div","hp-body"),$=t("div","hp-foot"),z=p("All help","btn hp-all",()=>{W(),M(null)}),X=p("Copy link","btn hp-copylink",()=>ge()),Q=p("Send feedback","btn hp-feedback",()=>K()),B=t("span","hp-updated"),j=t("input","hp-copybox");j.readOnly=!0,j.hidden=!0,j.ariaLabel="The link to this page",$.append(z,X,Q,B),o.env&&o.env.demo&&(Q.hidden=!0),b.append(G,T,V,O,$,j);function I(){e.handle&&e.handle.close()}function K(){I();try{o.feedback()}catch{}}function W(){e.back.push(e.mode==="page"?{mode:"page",slug:e.slug,notice:e.notice}:{mode:"centre",unresolved:e.unresolved})}function ye(){const s=e.back.pop();s&&(s.mode==="page"?E(s.slug,s.notice):M(s.unresolved))}function Z(){J.hidden=e.back.length===0;const s=e.mode==="page";X.hidden=!s,B.hidden=!s,z.hidden=!s,j.hidden=!0,b.dataset.mode=e.mode,b.dataset.slug=s?e.slug:""}function ee(s){const i=String(s||"").split(",").map(u=>u.trim()).filter(Boolean);V.replaceChildren(...i.map((u,w)=>d("span",w===i.length-1?"hp-crumb-seg hp-crumb-last":"hp-crumb-seg",u)))}function E(s,i,u){const w=n.bySlug.get(s);if(!w){M(s);return}e.mode="page",e.slug=s,e.notice=!!i&&!P(w),ee(w.chain);const _=[];if(e.notice&&_.push(d("p","hp-notice",`You do not have this tool. Ask ${w.ask}.`)),_.push(...Jn(w.blocks,{el:t,text:r,onHelp:g=>{W(),E(g,!0)},onScreen:(g,S)=>{I(),o.nav.go(g,S)}})),O.replaceChildren(..._),B.textContent=`Updated in ${w.reviewed}`,Z(),O.scrollTop=0,u){const g=[...O.querySelectorAll("h3, h4, h5")].find(S=>S.textContent===u);g&&typeof g.scrollIntoView=="function"&&g.scrollIntoView({block:"start"})}}function ne(s){const i=t("ul","hp-list");for(const u of s){const w=t("li");w.append(p(u.title,"hp-link hp-page",()=>{W(),E(u.slug,!0)})),w.lastChild.dataset.slug=u.slug,i.append(w)}return i}function te(s){const i=n.pages.filter(w=>w.tool===s);if(!i.length)return null;const u=t("section","hp-tool");return u.dataset.tool=s,u.append(d("h4","hp-tool-h",String(i[0].chain).split(",")[0].trim()),ne(i)),u}function M(s){e.mode="centre",e.slug=null,e.notice=!1,e.unresolved=s||null,ee("All help");const i=[];if(s){const g=t("div","hp-missing");g.append(d("p","","No help page for this screen yet."),d("small","hp-key",String(s))),i.push(g)}const u=t("section","hp-group hp-mine");u.append(d("h3","","Your tools"));for(const g of m){const S=te(g);S&&u.append(S)}i.push(u);const w=[];for(const g of n.pages)g.tool!==U&&!m.includes(g.tool)&&!w.includes(g.tool)&&w.push(g.tool);if(w.length){const g=t("details","hp-group hp-others");g.append(d("summary","","Other tools"),d("p","hp-muted","Pages for tools you do not have"));for(const S of w){const ie=te(S);ie&&g.append(ie)}i.push(g)}const _=n.pages.filter(g=>g.tool===U);if(_.length){const g=t("section","hp-group hp-platform");g.append(d("h3","","The platform"),ne(_)),i.push(g)}O.replaceChildren(...i),Z(),O.scrollTop=0}let x=[];function ae(){const s=k.value;if(s.trim().length<ht){x=[],T.hidden=!0,T.replaceChildren();return}if(x=et(n.index,s,rt.map||{}),x.length)T.replaceChildren(...x.map(i=>{const u=t("button","hp-result");return u.type="button",u.role="option",u.dataset.slug=i.slug,u.append(d("span","hp-result-t",i.title),d("span","hp-result-c",i.heading?`${i.chain}: ${i.heading}`:i.chain)),u.addEventListener("click",()=>se(i)),u}));else{const i=t("p","hp-none");i.append(r(`Nothing found for ${s.trim()}: try another word`+(o.env&&o.env.demo?".":", or "))),o.env&&o.env.demo||i.append(p("send feedback","hp-link",()=>K())),T.replaceChildren(i)}T.hidden=!1}function F(){k.value="",ae()}function se(s){F(),W(),E(s.slug,!0,s.heading)}k.addEventListener("input",ae),k.addEventListener("keydown",s=>{s.key==="Enter"&&x.length&&(s.preventDefault(),se(x[0]))});function ge(){if(e.mode!=="page")return;const s=location.origin+location.pathname+"?help="+e.slug,i=()=>{if(f()){j.value=s,j.hidden=!1;try{j.focus(),j.select()}catch{}}};let u=null;try{u=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(s):null}catch{u=null}if(!u){i();return}u.then(()=>{f()&&o.toast&&o.toast.show("Link copied.",!0)},i)}function q(s){if(e.back=[],e.key=s.key||null,e.fallback=!1,e.unresolved=null,s.slug!=null){const i=String(s.slug);me.test(i)&&n.bySlug.has(i)?E(i,!0):M(i||"?")}else if(s.key){const i=tt(s.key,n.byKey);i?(e.fallback=i.fallback,i.fallback&&!ce.has(i.key)&&(ce.add(i.key),console.warn(`help: fallback ${i.key} to ${i.slug}`)),E(i.slug,!1)):M(s.key)}else M(null);if(F(),e.handle)try{k.focus()}catch{}}const oe=Object.freeze({close:I,isOpen:()=>v===e,show:s=>{v===e&&q(s||{})},state:()=>({open:v===e,mode:e.mode,key:e.key,slug:e.slug,fallback:e.fallback,unresolved:e.unresolved,notice:e.notice,back:e.back.length,pages:n.pages.length,buildMs:n.buildMs})});e.show=q,e.api=oe,v=e;let re=()=>{};try{q(a||{}),e.handle=o.modal.open({title:"Help",size:"lg",content:b,backdropClose:!0,canClose:()=>k.value?(F(),!1):!0,onClose:()=>{v===e&&(v=null);try{re()}catch{}if(typeof o.closed=="function")try{o.closed()}catch{}}})}catch(s){throw v===e&&(v=null),s}try{const s=o.onLeave(()=>I());typeof s=="function"&&(re=s)}catch{}return oe}};export{lt as default};
