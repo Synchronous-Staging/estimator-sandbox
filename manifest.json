@@ -1,8 +1,8 @@
 {
- "version": "v3.93",
+ "version": "v3.95",
  "env": "sandbox",
- "built_at": "2026-12-24T17:04:49.745Z",
- "closure_sha256": "294d5f6fed17f0da48c900881616300e5cfb72c3786ac3fc8c9f4a82e3ef068a",
+ "built_at": "2026-12-26T05:46:58.932Z",
+ "closure_sha256": "324510bfc0eaf9446cb7af72aeb7d3ff13f2a92447784211ae4c71c1af451302",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -15,8 +15,8 @@
    "sha256": "9cdf5918d75e3c5e5a0cc9366f6d83725bbfbfd11b05391c99e9669dca5c477b"
   },
   "index.html": {
-   "bytes": 363841,
-   "sha256": "0667e41b6f81e867c25261816b63241d2828e8f70924c26ea70b38e308f5e128"
+   "bytes": 364704,
+   "sha256": "5b65b40d6dab87f403bd7492ac523356ebebc5bdf16eb781c3e121a6cc5f376e"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
@@ -66,9 +66,9 @@
    "bytes": 1866,
    "sha256": "771fed281eeb499b287144a060218555ecc0f4d7c4282eadc233e17dc6f7d11d"
   },
-  "modules/help-DPAKwu7q.js": {
-   "bytes": 311433,
-   "sha256": "ff86baeff164754e4e9d27ee63814e0cc28735f621d346d2e8b74a5a0a2e68e3"
+  "modules/help-Bx59DkA9.js": {
+   "bytes": 313255,
+   "sha256": "6ba621fdf2ea68f979c3a6ca8ef84c8ebd354da768baac4e643056382198899e"
   },
   "modules/help-mFBB5h9M.css": {
    "bytes": 3059,
@@ -106,9 +106,9 @@
    "bytes": 108037,
    "sha256": "a0678898fc9b808f5fce02e6f2042f54de6fe7911afb3c1e3f5cbf597d57b7d0"
   },
-  "modules/tasks-DYrM3-4Z.js": {
-   "bytes": 149626,
-   "sha256": "52302c4fd33e6eeafafa5831ef68fc42ad2c96bd47b3e6885e3b6aaac7755e98"
+  "modules/tasks-BzjsrhHk.js": {
+   "bytes": 149715,
+   "sha256": "658b5fa0c6d93ae863e64f9843f7f1ee74f61797e3291599713a10f201332b63"
   },
   "modules/tasks-PNOu2Eoz.css": {
    "bytes": 26380,
@@ -186,33 +186,33 @@
    "bytes": 22826,
    "sha256": "914a30668da03ecad0648b70549e5795f28c813f66cada767f9eb7799886845e"
   },
-  "modules/tasks-workshop-Cf1qFicw.js": {
-   "bytes": 39564,
-   "sha256": "e41db2530f4de7eda5d895fbc870e9b0c14df554df2547831b2f243199f0ff62"
+  "modules/tasks-workshop-CjIPHEOt.css": {
+   "bytes": 10010,
+   "sha256": "953b94b23ddd40685ae7e1982ec468df0f9b48d39af1c0c55035bd844ed64c69"
   },
-  "modules/tasks-workshop-D_9HCUzh.css": {
-   "bytes": 9810,
-   "sha256": "ee44b05d2a2a6652777586243a72af9b888860325bb0ca5f41d1fac83f927ff2"
+  "modules/tasks-workshop-a9s0I23i.js": {
+   "bytes": 40059,
+   "sha256": "6940bcdb51353a0f5e9a226056140db9a9e64038cc3ca43fa0f55c1dae90824f"
   },
   "modules/tasks-workshop-hours-5pJxeA2v.css": {
    "bytes": 6207,
    "sha256": "424fbaa6fb287b9fa5bb89e5618c87cd7bc3f0a4bb806438090fbf3b6c0d9d8d"
   },
-  "modules/tasks-workshop-hours-BZ_6qTkM.js": {
-   "bytes": 33292,
-   "sha256": "8370334ba25342da30513f8d651a79b2111597ac53be2c8cb2d0ec437a06ab2e"
+  "modules/tasks-workshop-hours-BHtTKkVq.js": {
+   "bytes": 33287,
+   "sha256": "32de46981a99d923382954e824d59f4201aeb03b893b25fe2d7b4aed7b9fc138"
   },
-  "modules/tasks-workshop-huddle-6HkK8q3I.js": {
-   "bytes": 16477,
-   "sha256": "df75993b398bd423b031bfec4ead183575361936a41793e794d9ef1f65e44b41"
+  "modules/tasks-workshop-huddle-BcGrGJFG.js": {
+   "bytes": 16835,
+   "sha256": "ae5ae2efb16bf808876fc218a2c3ede00272458b6c29fb917a55eabef0be202a"
   },
   "modules/tasks-workshop-huddle-BcsDs2hz.css": {
    "bytes": 4470,
    "sha256": "24bbbbd4d7d18cb685e58f009207154a15b57be4558eee27e057b8e8ca4ececb"
   },
-  "modules/tasks-workshop-import-Bg0oIorL.js": {
-   "bytes": 11047,
-   "sha256": "40fa24f08aa83d6c0f1e70515cb775ed4b5592147643d82771ef34c552ea4b37"
+  "modules/tasks-workshop-import-B2cdAO4B.js": {
+   "bytes": 11113,
+   "sha256": "ade560a29dc6ae231cd54ab2dd908486668ac56f0a8ab78805b628e0d6a3fe77"
   },
   "modules/tasks-workshop-import-DDkXOtsP.css": {
    "bytes": 1656,
@@ -225,6 +225,14 @@
   "modules/tasks-workshop-schedule-DyppgOMG.css": {
    "bytes": 13227,
    "sha256": "3b3fbecf035b00343c0db93badc7f9043332d9a831b010db60b8971873a90502"
+  },
+  "modules/tasks-workshop-screen-FC7e5uZg.css": {
+   "bytes": 3338,
+   "sha256": "649e8f4d81b1593227746d13b0c498b2caca458f35735f07c9dd7bfd4323599d"
+  },
+  "modules/tasks-workshop-screen-kNIn7ova.js": {
+   "bytes": 14773,
+   "sha256": "b954cc99f8b4f6a8a95f8bb5fbb38a6172a3173ba0631675b5c77239389a60db"
   },
   "modules/tracker-DGdWduHp.css": {
    "bytes": 22184,
@@ -367,7 +375,7 @@
    "capability": null,
    "css": "modules/help-mFBB5h9M.css",
    "id": "help",
-   "js": "modules/help-DPAKwu7q.js",
+   "js": "modules/help-Bx59DkA9.js",
    "kind": "dialog",
    "title": "Help"
   },
@@ -425,7 +433,7 @@
    "capability": "tasks",
    "css": "modules/tasks-PNOu2Eoz.css",
    "id": "tasks",
-   "js": "modules/tasks-DYrM3-4Z.js",
+   "js": "modules/tasks-BzjsrhHk.js",
    "title": "Tasks",
    "widgets": true
   },
@@ -543,9 +551,9 @@
     "js": 66000
    },
    "capability": "tasks",
-   "css": "modules/tasks-workshop-D_9HCUzh.css",
+   "css": "modules/tasks-workshop-CjIPHEOt.css",
    "id": "tasks-workshop",
-   "js": "modules/tasks-workshop-Cf1qFicw.js",
+   "js": "modules/tasks-workshop-a9s0I23i.js",
    "kind": "dialog",
    "title": "Workshop"
   },
@@ -557,7 +565,7 @@
    "capability": "tasks",
    "css": "modules/tasks-workshop-hours-5pJxeA2v.css",
    "id": "tasks-workshop-hours",
-   "js": "modules/tasks-workshop-hours-BZ_6qTkM.js",
+   "js": "modules/tasks-workshop-hours-BHtTKkVq.js",
    "kind": "dialog",
    "title": "Workshop hours and set-up"
   },
@@ -569,7 +577,7 @@
    "capability": "tasks",
    "css": "modules/tasks-workshop-huddle-BcsDs2hz.css",
    "id": "tasks-workshop-huddle",
-   "js": "modules/tasks-workshop-huddle-6HkK8q3I.js",
+   "js": "modules/tasks-workshop-huddle-BcGrGJFG.js",
    "kind": "dialog",
    "title": "Workshop huddle"
   },
@@ -581,7 +589,7 @@
    "capability": "tasks",
    "css": "modules/tasks-workshop-import-DDkXOtsP.css",
    "id": "tasks-workshop-import",
-   "js": "modules/tasks-workshop-import-Bg0oIorL.js",
+   "js": "modules/tasks-workshop-import-B2cdAO4B.js",
    "kind": "dialog",
    "title": "Import a workshop schedule"
   },
@@ -596,6 +604,18 @@
    "js": "modules/tasks-workshop-schedule-D7j9DMMb.js",
    "kind": "dialog",
    "title": "Workshop schedule and calendar"
+  },
+  "tasks-workshop-screen": {
+   "budget": {
+    "css": 3850,
+    "js": 18300
+   },
+   "capability": "tasks",
+   "css": "modules/tasks-workshop-screen-FC7e5uZg.css",
+   "id": "tasks-workshop-screen",
+   "js": "modules/tasks-workshop-screen-kNIn7ova.js",
+   "kind": "dialog",
+   "title": "Workshop screen"
   },
   "tracker": {
    "budget": {
