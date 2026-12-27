@@ -1,8 +1,8 @@
 {
- "version": "v3.95",
+ "version": "v3.96",
  "env": "sandbox",
- "built_at": "2026-12-26T05:46:58.932Z",
- "closure_sha256": "324510bfc0eaf9446cb7af72aeb7d3ff13f2a92447784211ae4c71c1af451302",
+ "built_at": "2026-12-27T04:04:29.877Z",
+ "closure_sha256": "8d9a32fb0df7a5eba55e64e317478a482193689a16b6712ee137afba0d6059fa",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -16,7 +16,7 @@
   },
   "index.html": {
    "bytes": 364704,
-   "sha256": "5b65b40d6dab87f403bd7492ac523356ebebc5bdf16eb781c3e121a6cc5f376e"
+   "sha256": "261093911d396ceaeb5aaf8cc8be42736a4403c579ad0172f649d925430b1ea7"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
@@ -226,13 +226,13 @@
    "bytes": 13227,
    "sha256": "3b3fbecf035b00343c0db93badc7f9043332d9a831b010db60b8971873a90502"
   },
+  "modules/tasks-workshop-screen-3zryYTZp.js": {
+   "bytes": 15030,
+   "sha256": "68d36023780b6f8c9c46975f509f29e8a024f9b8e47a812a80a67dc20af6dd88"
+  },
   "modules/tasks-workshop-screen-FC7e5uZg.css": {
    "bytes": 3338,
    "sha256": "649e8f4d81b1593227746d13b0c498b2caca458f35735f07c9dd7bfd4323599d"
-  },
-  "modules/tasks-workshop-screen-kNIn7ova.js": {
-   "bytes": 14773,
-   "sha256": "b954cc99f8b4f6a8a95f8bb5fbb38a6172a3173ba0631675b5c77239389a60db"
   },
   "modules/tracker-DGdWduHp.css": {
    "bytes": 22184,
@@ -613,7 +613,7 @@
    "capability": "tasks",
    "css": "modules/tasks-workshop-screen-FC7e5uZg.css",
    "id": "tasks-workshop-screen",
-   "js": "modules/tasks-workshop-screen-kNIn7ova.js",
+   "js": "modules/tasks-workshop-screen-3zryYTZp.js",
    "kind": "dialog",
    "title": "Workshop screen"
   },
