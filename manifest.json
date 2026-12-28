@@ -1,8 +1,8 @@
 {
- "version": "v3.98",
+ "version": "v3.99",
  "env": "sandbox",
- "built_at": "2026-12-28T04:16:37.705Z",
- "closure_sha256": "c34f7b4279f0db6c4d50a779d2cdec8215ba9355ca53fc976d5dd32cddddc2f2",
+ "built_at": "2026-12-28T08:54:48.565Z",
+ "closure_sha256": "b16d2927980ec34aef96ef02069b6332bc81d225d664e0f3d44ee545133be92e",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -16,7 +16,7 @@
   },
   "index.html": {
    "bytes": 364774,
-   "sha256": "61935eff2a36f2329ff6245a15c81ca9c4cc037bed0006653a498037ff64d824"
+   "sha256": "b881ceabc9add37f94ce7de93487bcf1c7c91d3db82fe21545900a3f8f6cebe3"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
@@ -54,9 +54,9 @@
    "bytes": 26373,
    "sha256": "3a2d0e298ff400dfe9b3b9c1cc46ba0a6132cd2b05c4b66aaa081644b25d4c5f"
   },
-  "modules/estimator-e2cebdd3.js": {
-   "bytes": 1230452,
-   "sha256": "e2cebdd3cd1a42ea8a608af01e05695c18fb11b0c706aec5cf8833e35a6a34ee"
+  "modules/estimator-e7c5bd69.js": {
+   "bytes": 1231524,
+   "sha256": "e7c5bd692e86e0d613e9b103a896b87f16e674e62e932e1ff4c9027359808f47"
   },
   "modules/hello-BoVXc-Gi.css": {
    "bytes": 112,
@@ -66,9 +66,9 @@
    "bytes": 1866,
    "sha256": "771fed281eeb499b287144a060218555ecc0f4d7c4282eadc233e17dc6f7d11d"
   },
-  "modules/help-_ZUnFEmQ.js": {
+  "modules/help-Cbx4jG6x.js": {
    "bytes": 316582,
-   "sha256": "d043e22d1d4de30468e0814e558f61b5ca6e7cb49da31b883840c6ece7db0666"
+   "sha256": "fda354aa26845780aa19ca56b2470dc281d6766107d1bb9b8e2755e6568ddcc1"
   },
   "modules/help-mFBB5h9M.css": {
    "bytes": 3059,
@@ -347,13 +347,13 @@
    "capability": "estimating",
    "css": "modules/estimator-3a2d0e29.css",
    "id": "estimator",
-   "js": "modules/estimator-e2cebdd3.js",
+   "js": "modules/estimator-e7c5bd69.js",
    "title": "Estimator",
    "vendored": {
-    "built_at": "2026-11-27T11:40:27.949Z",
-    "source_commit": "3ac5ea3cebdc3a6ad609082940d00a8436b18e23",
+    "built_at": "2026-12-28T07:24:36.621Z",
+    "source_commit": "452aec5a83bfc00b64161f161d81173a14a14889",
     "source_repo": "Synchronous-Building-Automation/estimator",
-    "version": "0.10.0"
+    "version": "0.10.1"
    }
   },
   "hello": {
@@ -375,7 +375,7 @@
    "capability": null,
    "css": "modules/help-mFBB5h9M.css",
    "id": "help",
-   "js": "modules/help-_ZUnFEmQ.js",
+   "js": "modules/help-Cbx4jG6x.js",
    "kind": "dialog",
    "title": "Help"
   },

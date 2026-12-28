@@ -1054,7 +1054,7 @@ tool: estimator
 views:
   - estimating
 ask: a group admin
-reviewed: v3.66
+reviewed: v3.99
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1157,7 +1157,7 @@ tool: estimator
 views:
   - estimating
 ask: a group admin
-reviewed: v3.66
+reviewed: v3.99
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1193,7 +1193,7 @@ tool: estimator
 views:
   - estimating
 ask: a group admin
-reviewed: v3.66
+reviewed: v3.99
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1270,7 +1270,7 @@ tool: estimator
 views:
   - estimating_admin
 ask: an estimating admin
-reviewed: v3.66
+reviewed: v3.99
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1364,7 +1364,7 @@ tool: estimator
 views:
   - estimating_admin
 ask: an estimating admin
-reviewed: v3.66
+reviewed: v3.99
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1433,7 +1433,7 @@ tool: estimator
 views:
   - estimating
 ask: a group admin
-reviewed: v3.66
+reviewed: v3.99
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1491,7 +1491,7 @@ tool: estimator
 views:
   - estimating
 ask: a group admin
-reviewed: v3.66
+reviewed: v3.99
 sources:
   - modules/estimator/MODULE.json
 ---
