@@ -1,8 +1,8 @@
 {
- "version": "v3.100",
+ "version": "v3.101",
  "env": "sandbox",
- "built_at": "2026-12-28T14:48:19.973Z",
- "closure_sha256": "8e9f80f8d89460efbc247b4037b91582529e20dbeee879f0606e6cf113e0ac22",
+ "built_at": "2026-12-28T22:39:01.186Z",
+ "closure_sha256": "5aed7dee69d8a8f2ae4c1163186a9bb79221b580821a35a8cb8ccf03f499b4a8",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -15,16 +15,16 @@
    "sha256": "9cdf5918d75e3c5e5a0cc9366f6d83725bbfbfd11b05391c99e9669dca5c477b"
   },
   "index.html": {
-   "bytes": 364776,
-   "sha256": "1f2fcb6d7b5809c44e526f5404924817f6f3afc62726a6826b9b3165101c947c"
+   "bytes": 364816,
+   "sha256": "b9eb0a524543aeb1bed8720db863921a2e7fa52e4e12f22aa7938cb8d70ef449"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
    "sha256": "9b2bdae92e788e01bd47a88e9f0ef9a4d841b041c9c786377abbb03550f6c60b"
   },
-  "modules/assistant-uQ5utR2C.js": {
-   "bytes": 34341,
-   "sha256": "45559ed89d8a3b5ab1e60cb1d254413408493c8c69a7cb24f6d3cae395ee878a"
+  "modules/assistant-Ct19mfUF.js": {
+   "bytes": 34400,
+   "sha256": "084967c150518cfb6a7024e737ab2c34d3270018320e291de852836db02466d6"
   },
   "modules/automations-CnDeAdv0.js": {
    "bytes": 106631,
@@ -50,13 +50,13 @@
    "bytes": 85973,
    "sha256": "c4bbcccf58692c6d6b6962b9b12cb2bffe62d87a7901b1c9509272798692ae74"
   },
-  "modules/estimator-5f26ab69.css": {
-   "bytes": 26493,
-   "sha256": "5f26ab691978453d3a6f9759afa6addf13c1319606a3ad761a151cad12e4ba2a"
+  "modules/estimator-0b390315.js": {
+   "bytes": 1445511,
+   "sha256": "0b3903153c94137f0370d5f69a738cb3ca1c20892df04d0c2381f5c0d8888df9"
   },
-  "modules/estimator-9adcaa9d.js": {
-   "bytes": 1349917,
-   "sha256": "9adcaa9dfb2e06a17657ff65d4da2ac438ab0a2bce680483126f46004df58f0c"
+  "modules/estimator-e994a7fb.css": {
+   "bytes": 26761,
+   "sha256": "e994a7fbc095a2d0a3cd59686735efcfd9a352591ffa7370bc16567b7ce6693d"
   },
   "modules/hello-BoVXc-Gi.css": {
    "bytes": 112,
@@ -66,9 +66,9 @@
    "bytes": 1866,
    "sha256": "771fed281eeb499b287144a060218555ecc0f4d7c4282eadc233e17dc6f7d11d"
   },
-  "modules/help-BdxY6opq.js": {
-   "bytes": 326862,
-   "sha256": "62e473b0a793fcf5d5a0e3b71c996a7057233be08ba1cfaea633c69c17e36fce"
+  "modules/help-HpPF4j86.js": {
+   "bytes": 339469,
+   "sha256": "e0a57ba50d6cbfc06c0f3b94cc0b440cdf9f0d3969bd8cbd7794a0616bd29ca0"
   },
   "modules/help-mFBB5h9M.css": {
    "bytes": 3059,
@@ -300,7 +300,7 @@
    "capability": null,
    "css": "modules/assistant-2fIZ4Dou.css",
    "id": "assistant",
-   "js": "modules/assistant-uQ5utR2C.js",
+   "js": "modules/assistant-Ct19mfUF.js",
    "kind": "dialog",
    "title": "Ask"
   },
@@ -342,18 +342,18 @@
   "estimator": {
    "budget": {
     "css": 120000,
-    "js": 1360000
+    "js": 1450000
    },
    "capability": "estimating",
-   "css": "modules/estimator-5f26ab69.css",
+   "css": "modules/estimator-e994a7fb.css",
    "id": "estimator",
-   "js": "modules/estimator-9adcaa9d.js",
+   "js": "modules/estimator-0b390315.js",
    "title": "Estimator",
    "vendored": {
-    "built_at": "2026-12-28T12:49:49.483Z",
-    "source_commit": "6f43f643a85c9064f915122545991768379dfe8f",
+    "built_at": "2026-12-28T20:58:30.778Z",
+    "source_commit": "c0cca0c54d42791ec5b0f988b106848edf92c2d3",
     "source_repo": "Synchronous-Building-Automation/estimator",
-    "version": "0.11.0"
+    "version": "0.12.0"
    }
   },
   "hello": {
@@ -375,7 +375,7 @@
    "capability": null,
    "css": "modules/help-mFBB5h9M.css",
    "id": "help",
-   "js": "modules/help-BdxY6opq.js",
+   "js": "modules/help-HpPF4j86.js",
    "kind": "dialog",
    "title": "Help"
   },
