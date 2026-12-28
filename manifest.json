@@ -1,8 +1,8 @@
 {
- "version": "v3.97",
+ "version": "v3.98",
  "env": "sandbox",
- "built_at": "2026-12-28T00:13:08.844Z",
- "closure_sha256": "727bc449ad208c64d70408fe1b80a206c07ec418bfc6a548941c891ea9244d48",
+ "built_at": "2026-12-28T04:16:37.705Z",
+ "closure_sha256": "c34f7b4279f0db6c4d50a779d2cdec8215ba9355ca53fc976d5dd32cddddc2f2",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -15,8 +15,8 @@
    "sha256": "9cdf5918d75e3c5e5a0cc9366f6d83725bbfbfd11b05391c99e9669dca5c477b"
   },
   "index.html": {
-   "bytes": 364704,
-   "sha256": "efe159c839b7f2510f61196fc7f2c44105ffcd29db6b56562bf99ab74f3bf1b7"
+   "bytes": 364774,
+   "sha256": "61935eff2a36f2329ff6245a15c81ca9c4cc037bed0006653a498037ff64d824"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
@@ -66,9 +66,9 @@
    "bytes": 1866,
    "sha256": "771fed281eeb499b287144a060218555ecc0f4d7c4282eadc233e17dc6f7d11d"
   },
-  "modules/help-B0HqJgz1.js": {
-   "bytes": 313255,
-   "sha256": "22d7c030624d8d18289f2f3f84472674be9fc5dce7061660f6be1d5f04e42b83"
+  "modules/help-_ZUnFEmQ.js": {
+   "bytes": 316582,
+   "sha256": "d043e22d1d4de30468e0814e558f61b5ca6e7cb49da31b883840c6ece7db0666"
   },
   "modules/help-mFBB5h9M.css": {
    "bytes": 3059,
@@ -82,13 +82,13 @@
    "bytes": 2460,
    "sha256": "1f012a823c272d173a380cab12eda8f359c5863b03ea79e3294e0102a48638b0"
   },
-  "modules/reports-BSig1ZKS.css": {
-   "bytes": 8044,
-   "sha256": "66759e143384f69b52ef8e7d1cd8d09271062d63d722897b61c5c844df495834"
+  "modules/reports-BNn-cu7Z.css": {
+   "bytes": 8370,
+   "sha256": "edaca7bc92f8fff9105f678bf2101c6d88e4b30843faf1edbf765ad1e2b45ce8"
   },
-  "modules/reports-SrLVmINQ.js": {
-   "bytes": 108986,
-   "sha256": "0d2c0c621c591126d9c75d7ed4d5f5aa49c4a1fab5327fd78e94f88fffb926e5"
+  "modules/reports-DLLnE7b2.js": {
+   "bytes": 112284,
+   "sha256": "50641ad2e4b8ca86a85c242ae00cfa7f85386448cd630b0bcff585f110c936a6"
   },
   "modules/richtext-editor-BIT-x8kO.css": {
    "bytes": 7732,
@@ -98,13 +98,13 @@
    "bytes": 492649,
    "sha256": "3f5edf4fad4965e2593c43088ba6fb5a4cca884c1d2fceb6c3d3f8d077dcc5c5"
   },
+  "modules/settings-B6IVEGtA.js": {
+   "bytes": 115269,
+   "sha256": "a58139a4c4573b73d156c70248f12fd7136ba395d9e38c0598088e3945953bcc"
+  },
   "modules/settings-BV6Ys1xL.css": {
    "bytes": 8628,
    "sha256": "1ae1db234595792802ad2f6936396dec6fcc417ea91fd3fe4eca81c0792bdf57"
-  },
-  "modules/settings-DxEgUQEE.js": {
-   "bytes": 108037,
-   "sha256": "a0678898fc9b808f5fce02e6f2042f54de6fe7911afb3c1e3f5cbf597d57b7d0"
   },
   "modules/tasks-BzjsrhHk.js": {
    "bytes": 149715,
@@ -234,6 +234,10 @@
    "bytes": 3338,
    "sha256": "649e8f4d81b1593227746d13b0c498b2caca458f35735f07c9dd7bfd4323599d"
   },
+  "modules/tracker-C10HqTm7.js": {
+   "bytes": 540182,
+   "sha256": "48c499d17e264693725ce95e9fb3fd429d5ce20c67ca2c072c4cef083e951ff3"
+  },
   "modules/tracker-DGdWduHp.css": {
    "bytes": 22184,
    "sha256": "01744172332a88ae8e3bb2e41c99a77726b5c346ba6ebebe6d2fa4d7d0f0261a"
@@ -285,10 +289,6 @@
   "modules/tracker-staffing-Dtgtihmg.js": {
    "bytes": 19734,
    "sha256": "77bc72a42fb96ed8fd8f85389ce7645def4c90af651d10caed5db786f69a90bf"
-  },
-  "modules/tracker-w7jvEsbY.js": {
-   "bytes": 539877,
-   "sha256": "3750e593c51f46c8c0d5e8533a22cddc7ad417dd9b9babfa07a34726b5511a23"
   }
  },
  "modules": {
@@ -375,7 +375,7 @@
    "capability": null,
    "css": "modules/help-mFBB5h9M.css",
    "id": "help",
-   "js": "modules/help-B0HqJgz1.js",
+   "js": "modules/help-_ZUnFEmQ.js",
    "kind": "dialog",
    "title": "Help"
   },
@@ -396,9 +396,9 @@
     "js": 150000
    },
    "capability": "reports",
-   "css": "modules/reports-BSig1ZKS.css",
+   "css": "modules/reports-BNn-cu7Z.css",
    "id": "reports",
-   "js": "modules/reports-SrLVmINQ.js",
+   "js": "modules/reports-DLLnE7b2.js",
    "title": "Reports",
    "widgets": true
   },
@@ -422,7 +422,7 @@
    "capability": "manage",
    "css": "modules/settings-BV6Ys1xL.css",
    "id": "settings",
-   "js": "modules/settings-DxEgUQEE.js",
+   "js": "modules/settings-B6IVEGtA.js",
    "title": "Settings"
   },
   "tasks": {
@@ -625,7 +625,7 @@
    "capability": null,
    "css": "modules/tracker-DGdWduHp.css",
    "id": "tracker",
-   "js": "modules/tracker-w7jvEsbY.js",
+   "js": "modules/tracker-C10HqTm7.js",
    "title": "Budget Tracker"
   },
   "tracker-budget": {
