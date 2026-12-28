@@ -2247,7 +2247,7 @@ chain: The platform, Using Claude
 tool: shell
 views:
 ask: a group admin
-reviewed: v3.94
+reviewed: v3.97
 sources:
   - src/shell/header.js
   - src/consent/*
