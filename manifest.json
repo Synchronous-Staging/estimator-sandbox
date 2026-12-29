@@ -1,8 +1,8 @@
 {
- "version": "v3.101",
+ "version": "v3.102",
  "env": "sandbox",
- "built_at": "2026-12-28T22:39:01.186Z",
- "closure_sha256": "5aed7dee69d8a8f2ae4c1163186a9bb79221b580821a35a8cb8ccf03f499b4a8",
+ "built_at": "2026-12-29T23:49:41.967Z",
+ "closure_sha256": "4ad839c542cad401a4de3d4de6a149611f30a2dfb6ebeb4c91197e0897f4c750",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -15,8 +15,8 @@
    "sha256": "9cdf5918d75e3c5e5a0cc9366f6d83725bbfbfd11b05391c99e9669dca5c477b"
   },
   "index.html": {
-   "bytes": 364816,
-   "sha256": "b9eb0a524543aeb1bed8720db863921a2e7fa52e4e12f22aa7938cb8d70ef449"
+   "bytes": 365294,
+   "sha256": "7d127a157c803ea8c62f3a5083581bf544784f2aaeedcbc92917d410fafc24fe"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
@@ -50,9 +50,17 @@
    "bytes": 85973,
    "sha256": "c4bbcccf58692c6d6b6962b9b12cb2bffe62d87a7901b1c9509272798692ae74"
   },
-  "modules/estimator-0b390315.js": {
-   "bytes": 1445511,
-   "sha256": "0b3903153c94137f0370d5f69a738cb3ca1c20892df04d0c2381f5c0d8888df9"
+  "modules/equipment-import-62626f45.css": {
+   "bytes": 38,
+   "sha256": "62626f45280c14f11bc296b3491aeb1d98ba34e5117ea220aa839400fe8e98a2"
+  },
+  "modules/equipment-import-ac582dd2.js": {
+   "bytes": 80303,
+   "sha256": "ac582dd277e46530d9935e1739a9c98984723efa08e4e2353f36a1fbcd01fd5c"
+  },
+  "modules/estimator-20acebb3.js": {
+   "bytes": 1373500,
+   "sha256": "20acebb3c208b3f077bedaf8e393b97a125295ca475d5de7c3ff8700391dfe7c"
   },
   "modules/estimator-e994a7fb.css": {
    "bytes": 26761,
@@ -66,9 +74,9 @@
    "bytes": 1866,
    "sha256": "771fed281eeb499b287144a060218555ecc0f4d7c4282eadc233e17dc6f7d11d"
   },
-  "modules/help-HpPF4j86.js": {
-   "bytes": 339469,
-   "sha256": "e0a57ba50d6cbfc06c0f3b94cc0b440cdf9f0d3969bd8cbd7794a0616bd29ca0"
+  "modules/help-DqrisLYY.js": {
+   "bytes": 339683,
+   "sha256": "8b635f892987e6dfa990697821a6b1c0a0ab251ea68c39e139e8236b18653e58"
   },
   "modules/help-mFBB5h9M.css": {
    "bytes": 3059,
@@ -339,6 +347,24 @@
    "title": "CRM",
    "widgets": true
   },
+  "equipment-import": {
+   "budget": {
+    "css": 2000,
+    "js": 110000
+   },
+   "capability": "estimating",
+   "css": "modules/equipment-import-62626f45.css",
+   "id": "equipment-import",
+   "js": "modules/equipment-import-ac582dd2.js",
+   "kind": "dialog",
+   "title": "Import equipment schedule",
+   "vendored": {
+    "built_at": "2026-12-29T23:24:06.610Z",
+    "source_commit": "c37f583cc68abeb9608bb90d5a5403c85fc445fb",
+    "source_repo": "Synchronous-Building-Automation/estimator",
+    "version": "0.12.1"
+   }
+  },
   "estimator": {
    "budget": {
     "css": 120000,
@@ -347,13 +373,13 @@
    "capability": "estimating",
    "css": "modules/estimator-e994a7fb.css",
    "id": "estimator",
-   "js": "modules/estimator-0b390315.js",
+   "js": "modules/estimator-20acebb3.js",
    "title": "Estimator",
    "vendored": {
-    "built_at": "2026-12-28T20:58:30.778Z",
-    "source_commit": "c0cca0c54d42791ec5b0f988b106848edf92c2d3",
+    "built_at": "2026-12-29T23:24:06.610Z",
+    "source_commit": "c37f583cc68abeb9608bb90d5a5403c85fc445fb",
     "source_repo": "Synchronous-Building-Automation/estimator",
-    "version": "0.12.0"
+    "version": "0.12.1"
    }
   },
   "hello": {
@@ -375,7 +401,7 @@
    "capability": null,
    "css": "modules/help-mFBB5h9M.css",
    "id": "help",
-   "js": "modules/help-HpPF4j86.js",
+   "js": "modules/help-DqrisLYY.js",
    "kind": "dialog",
    "title": "Help"
   },

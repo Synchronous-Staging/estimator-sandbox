@@ -1054,7 +1054,7 @@ tool: estimator
 views:
   - estimating
 ask: a group admin
-reviewed: v3.101
+reviewed: v3.102
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1161,7 +1161,7 @@ tool: estimator
 views:
   - estimating
 ask: a group admin
-reviewed: v3.101
+reviewed: v3.102
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1194,7 +1194,7 @@ tool: estimator
 views:
   - estimating
 ask: an estimating admin
-reviewed: v3.101
+reviewed: v3.102
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1251,7 +1251,7 @@ tool: estimator
 views:
   - estimating
 ask: a group admin
-reviewed: v3.101
+reviewed: v3.102
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1333,7 +1333,7 @@ tool: estimator
 views:
   - estimating
 ask: an estimating admin
-reviewed: v3.101
+reviewed: v3.102
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1414,7 +1414,7 @@ tool: estimator
 views:
   - estimating
 ask: an estimating admin
-reviewed: v3.101
+reviewed: v3.102
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1423,7 +1423,9 @@ sources:
 A tender's mechanical equipment schedule can come into an estimate in one go. Open the estimate for editing, then choose
 **Import equipment schedule...** from the **File** menu (on a phone, from **Menu**). It is greyed out, with the reason
 when you point at it, unless you hold the estimate, it is the current revision and it is not handed to Claude. SyncOS
-reads .xlsx and CSV files. A schedule in a PDF or on a drawing is not read here: ask Claude to read it into a
+reads .xlsx and CSV files. The import is fetched the first time you open it, so you may see "Loading..." for a moment. If
+it says it could not be loaded, check the connection and press **Try again**; if that does not help, reload the page. A
+schedule in a PDF or on a drawing is not read here: ask Claude to read it into a
 spreadsheet and import that, or to import the rows for you ([Using Claude with SyncOS](?help=shell-claude)).
 
 1. **File.** Choose the schedule (.xlsx or .csv, up to 5 MB). It is read in your browser, never uploaded or stored. With
@@ -1502,7 +1504,7 @@ tool: estimator
 views:
   - estimating_admin
 ask: an estimating admin
-reviewed: v3.101
+reviewed: v3.102
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1603,7 +1605,7 @@ tool: estimator
 views:
   - estimating_admin
 ask: an estimating admin
-reviewed: v3.101
+reviewed: v3.102
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1673,7 +1675,7 @@ tool: estimator
 views:
   - estimating_admin
 ask: an estimating admin
-reviewed: v3.101
+reviewed: v3.102
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1759,7 +1761,7 @@ tool: estimator
 views:
   - estimating
 ask: a group admin
-reviewed: v3.101
+reviewed: v3.102
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -1818,7 +1820,7 @@ tool: estimator
 views:
   - estimating
 ask: a group admin
-reviewed: v3.101
+reviewed: v3.102
 sources:
   - modules/estimator/MODULE.json
 ---
@@ -2890,7 +2892,7 @@ chain: The platform, Getting around
 tool: shell
 views:
 ask: a group admin
-reviewed: v3.94
+reviewed: v3.102
 sources:
   - src/shell/rail.js
   - src/shell/registry.js
