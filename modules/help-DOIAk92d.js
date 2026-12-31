@@ -2059,7 +2059,7 @@ chain: Reports
 tool: reports
 views:
 ask: a group admin
-reviewed: v3.98
+reviewed: v3.103
 sources:
   - src/modules/reports/*.js
   - src/modules/charts/*.js
@@ -2150,7 +2150,8 @@ Deleting a report moves it out of My reports. It can be restored for 30 days, af
 leaves the company, their reports pass to a new owner after a week.
 
 **Give to** hands a report you own to someone else who has reports. You can keep up to 200 reports. A report someone
-gives you does not count towards your 200 until you save a change to it.
+gives you does not count towards your 200 until you save a change to it. A filter the new owner cannot see is left out
+when they first save.
 
 ## Related
 

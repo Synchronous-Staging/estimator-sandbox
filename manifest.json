@@ -1,8 +1,8 @@
 {
- "version": "v3.102",
+ "version": "v3.103",
  "env": "sandbox",
- "built_at": "2026-12-29T23:49:41.967Z",
- "closure_sha256": "4ad839c542cad401a4de3d4de6a149611f30a2dfb6ebeb4c91197e0897f4c750",
+ "built_at": "2026-12-31T12:15:30.713Z",
+ "closure_sha256": "b3e25f1822bc30f191420da7e5486f014b31d2df4f2bb88c689ef898765f8a33",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -16,7 +16,7 @@
   },
   "index.html": {
    "bytes": 365294,
-   "sha256": "7d127a157c803ea8c62f3a5083581bf544784f2aaeedcbc92917d410fafc24fe"
+   "sha256": "de548281eb7011f12c8083e2b075aa572954e2dcfc14512d2472897c39b17a44"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
@@ -74,9 +74,9 @@
    "bytes": 1866,
    "sha256": "771fed281eeb499b287144a060218555ecc0f4d7c4282eadc233e17dc6f7d11d"
   },
-  "modules/help-DqrisLYY.js": {
-   "bytes": 339683,
-   "sha256": "8b635f892987e6dfa990697821a6b1c0a0ab251ea68c39e139e8236b18653e58"
+  "modules/help-DOIAk92d.js": {
+   "bytes": 339752,
+   "sha256": "263afd0a0ce55b3f7383c0ff8666b4bf0df6a491ea1d94553b4b4e838a913378"
   },
   "modules/help-mFBB5h9M.css": {
    "bytes": 3059,
@@ -94,9 +94,9 @@
    "bytes": 8370,
    "sha256": "edaca7bc92f8fff9105f678bf2101c6d88e4b30843faf1edbf765ad1e2b45ce8"
   },
-  "modules/reports-DLLnE7b2.js": {
-   "bytes": 112284,
-   "sha256": "50641ad2e4b8ca86a85c242ae00cfa7f85386448cd630b0bcff585f110c936a6"
+  "modules/reports-CeuXmiar.js": {
+   "bytes": 112611,
+   "sha256": "e9ac3c99ddda3e38f1e6f34ce039b24dc4afaece0793cf8799c490ec2055c41c"
   },
   "modules/richtext-editor-BIT-x8kO.css": {
    "bytes": 7732,
@@ -401,7 +401,7 @@
    "capability": null,
    "css": "modules/help-mFBB5h9M.css",
    "id": "help",
-   "js": "modules/help-DqrisLYY.js",
+   "js": "modules/help-DOIAk92d.js",
    "kind": "dialog",
    "title": "Help"
   },
@@ -424,7 +424,7 @@
    "capability": "reports",
    "css": "modules/reports-BNn-cu7Z.css",
    "id": "reports",
-   "js": "modules/reports-DLLnE7b2.js",
+   "js": "modules/reports-CeuXmiar.js",
    "title": "Reports",
    "widgets": true
   },
