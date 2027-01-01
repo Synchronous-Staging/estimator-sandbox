@@ -1,8 +1,8 @@
 {
  "version": "v3.103",
  "env": "sandbox",
- "built_at": "2027-01-01T05:54:14.797Z",
- "closure_sha256": "3c6665e21412a601646711937291d1806c82cce0fc52a1ad640af63bc025e0c1",
+ "built_at": "2027-01-01T06:46:38.891Z",
+ "closure_sha256": "7a9ccafae406bed016b57852524c6d4da3da249c4740c568e2ea9a599fd2cae4",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -16,7 +16,7 @@
   },
   "index.html": {
    "bytes": 365294,
-   "sha256": "d346861f5936b57a59dd85afb8b8e17ebf6ed3ba9b610f3c99aaad4dc8937d77"
+   "sha256": "3f3a0baec65c07128abca5e9dd8aee352c895364e2a2643447797691f3603fa0"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
@@ -62,9 +62,9 @@
    "bytes": 28866,
    "sha256": "2bce2d35ab22431253329688ff900c10f48b5152ce442f57120af1f603b81ab5"
   },
-  "modules/estimator-a475a419.js": {
-   "bytes": 1389702,
-   "sha256": "a475a41926f43743ec8c625c37d778e515f2e418b32492dd4d6954cc6c80591e"
+  "modules/estimator-31bac29f.js": {
+   "bytes": 1389995,
+   "sha256": "31bac29ff01e05dffecb69778f10298c27d4d061f450b317f5b77ac8e01431fe"
   },
   "modules/hello-BoVXc-Gi.css": {
    "bytes": 112,
@@ -359,8 +359,8 @@
    "kind": "dialog",
    "title": "Import equipment schedule",
    "vendored": {
-    "built_at": "2027-01-01T05:54:12.374Z",
-    "source_commit": "a750b381b075a72a25beca99076823f0c7fda8ee",
+    "built_at": "2027-01-01T06:46:36.507Z",
+    "source_commit": "0cec0db48bbd97637989ec001175ec267b2667c0",
     "source_repo": "Synchronous-Building-Automation/estimator",
     "version": "0.12.1"
    }
@@ -373,11 +373,11 @@
    "capability": "estimating",
    "css": "modules/estimator-2bce2d35.css",
    "id": "estimator",
-   "js": "modules/estimator-a475a419.js",
+   "js": "modules/estimator-31bac29f.js",
    "title": "Estimator",
    "vendored": {
-    "built_at": "2027-01-01T05:54:12.374Z",
-    "source_commit": "a750b381b075a72a25beca99076823f0c7fda8ee",
+    "built_at": "2027-01-01T06:46:36.507Z",
+    "source_commit": "0cec0db48bbd97637989ec001175ec267b2667c0",
     "source_repo": "Synchronous-Building-Automation/estimator",
     "version": "0.12.1"
    }
