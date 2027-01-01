@@ -1,8 +1,8 @@
 {
  "version": "v3.103",
  "env": "sandbox",
- "built_at": "2027-01-01T07:06:14.763Z",
- "closure_sha256": "941b1fc05781dc737af7706e421f9366d510a8849db90907aca942758c7d151a",
+ "built_at": "2027-01-01T08:00:40.769Z",
+ "closure_sha256": "8c09e85df058c8093c9439f3afb18077e3d25c092ef385529fd2dfab84aebd97",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -16,7 +16,7 @@
   },
   "index.html": {
    "bytes": 365294,
-   "sha256": "ec64d833a3af011cd624cd7e29adaeb5e503ab82469f2a21bc124507b5d04fd5"
+   "sha256": "40ba2e481352f28627e7ea7e9fc4c548d23ec679e0f92a9b87fb956cd52b7f78"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
@@ -58,13 +58,13 @@
    "bytes": 80303,
    "sha256": "ac582dd277e46530d9935e1739a9c98984723efa08e4e2353f36a1fbcd01fd5c"
   },
-  "modules/estimator-236b5d71.js": {
-   "bytes": 1400540,
-   "sha256": "236b5d719f6971d3615aceaf7a6fda5aab06e3e151db62042952175fe52e9855"
+  "modules/estimator-14da325e.css": {
+   "bytes": 28866,
+   "sha256": "14da325ebdffc4b1f0935311af5247d31b3b4201a107f0abff541c35fbcbd558"
   },
-  "modules/estimator-74f25b53.css": {
-   "bytes": 28908,
-   "sha256": "74f25b53528d023626b4bcc629c437790f9f86244e4f3074fb0ceafd6e892e0f"
+  "modules/estimator-5c65e8a7.js": {
+   "bytes": 1407350,
+   "sha256": "5c65e8a79d9fa6933e0951ef032c2f207587a72b65f0dea2cef508e602ff1c57"
   },
   "modules/hello-BoVXc-Gi.css": {
    "bytes": 112,
@@ -359,10 +359,10 @@
    "kind": "dialog",
    "title": "Import equipment schedule",
    "vendored": {
-    "built_at": "2027-01-01T07:06:12.334Z",
-    "source_commit": "a65b0b0007cfc1faeb2af995e7479547ec06b23f",
+    "built_at": "2027-01-01T08:00:38.389Z",
+    "source_commit": "c38e8970687e36fe63f9118908bb7510caa2a7fe",
     "source_repo": "Synchronous-Building-Automation/estimator",
-    "version": "0.12.1"
+    "version": "0.13.0"
    }
   },
   "estimator": {
@@ -371,15 +371,15 @@
     "js": 1450000
    },
    "capability": "estimating",
-   "css": "modules/estimator-74f25b53.css",
+   "css": "modules/estimator-14da325e.css",
    "id": "estimator",
-   "js": "modules/estimator-236b5d71.js",
+   "js": "modules/estimator-5c65e8a7.js",
    "title": "Estimator",
    "vendored": {
-    "built_at": "2027-01-01T07:06:12.334Z",
-    "source_commit": "a65b0b0007cfc1faeb2af995e7479547ec06b23f",
+    "built_at": "2027-01-01T08:00:38.389Z",
+    "source_commit": "c38e8970687e36fe63f9118908bb7510caa2a7fe",
     "source_repo": "Synchronous-Building-Automation/estimator",
-    "version": "0.12.1"
+    "version": "0.13.0"
    }
   },
   "hello": {
