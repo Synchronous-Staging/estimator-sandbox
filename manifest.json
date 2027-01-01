@@ -1,8 +1,8 @@
 {
- "version": "v3.103",
+ "version": "v3.104",
  "env": "sandbox",
- "built_at": "2027-01-01T08:35:02.606Z",
- "closure_sha256": "73749884094384c4f7d5cf193ddc6da6920c0bc82aa4bca65ddc5b6afa778710",
+ "built_at": "2027-01-01T10:03:06.378Z",
+ "closure_sha256": "1eaf80f7f34fa86cc52dc9b36f6c44912033ce3c563fd5737acedf36ae8bd6d4",
  "contract": "1",
  "contract_sha256": "7ad296d9c49f381b841db954b1645ce34e7d18b520b434ab3f7b6e09835c9526",
  "files": {
@@ -16,7 +16,7 @@
   },
   "index.html": {
    "bytes": 365294,
-   "sha256": "5e6e648ba2032080f4e2b33e10d789c223aa1922471980c721336ec64b9eeb08"
+   "sha256": "c36c388c22b73acbc732ef06ce9e73edb9d6a351375e6b0ed69624debbf44e80"
   },
   "modules/assistant-2fIZ4Dou.css": {
    "bytes": 5210,
@@ -74,9 +74,9 @@
    "bytes": 1866,
    "sha256": "771fed281eeb499b287144a060218555ecc0f4d7c4282eadc233e17dc6f7d11d"
   },
-  "modules/help-DOIAk92d.js": {
-   "bytes": 339752,
-   "sha256": "263afd0a0ce55b3f7383c0ff8666b4bf0df6a491ea1d94553b4b4e838a913378"
+  "modules/help-B0uhGfI6.js": {
+   "bytes": 342661,
+   "sha256": "a5ce2c3a7ce5df2331fd7a27912b34710ad3433346953bdd45716df74f0ffed0"
   },
   "modules/help-mFBB5h9M.css": {
    "bytes": 3059,
@@ -359,8 +359,8 @@
    "kind": "dialog",
    "title": "Import equipment schedule",
    "vendored": {
-    "built_at": "2027-01-01T08:34:57.154Z",
-    "source_commit": "1f5dd744ead88a89210a423f233848f38f229881",
+    "built_at": "2027-01-01T08:53:10.191Z",
+    "source_commit": "37e215165af4e1500df7e5be547f89cd6c5e13e2",
     "source_repo": "Synchronous-Building-Automation/estimator",
     "version": "0.13.0"
    }
@@ -376,8 +376,8 @@
    "js": "modules/estimator-eda6a911.js",
    "title": "Estimator",
    "vendored": {
-    "built_at": "2027-01-01T08:34:57.154Z",
-    "source_commit": "1f5dd744ead88a89210a423f233848f38f229881",
+    "built_at": "2027-01-01T08:53:10.191Z",
+    "source_commit": "37e215165af4e1500df7e5be547f89cd6c5e13e2",
     "source_repo": "Synchronous-Building-Automation/estimator",
     "version": "0.13.0"
    }
@@ -401,7 +401,7 @@
    "capability": null,
    "css": "modules/help-mFBB5h9M.css",
    "id": "help",
-   "js": "modules/help-DOIAk92d.js",
+   "js": "modules/help-B0uhGfI6.js",
    "kind": "dialog",
    "title": "Help"
   },
